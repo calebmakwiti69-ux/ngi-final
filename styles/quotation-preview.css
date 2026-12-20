@@ -512,18 +512,70 @@ body[hidden] {
 
 
 .quotelogoContainer {
-    display: flex;
-    width: 100%;
-    padding: 5px;
-    margin: 0 auto 10px auto;  /* ← center horizontally */
-    justify-content: space-between;
-    border-bottom: 1px solid grey;
-    height: 100px;
+  display: flex;
+  width: 100%;
+  min-height: 100px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 10px;
+  padding: 5px 0 12px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.quotelogoContainer > div:first-child {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+}
+
+.quotelogoContainer img {
+  display: block;
+  width: min(250px, 40vw);
+  max-height: 96px;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.addressContainer {
+  max-width: 340px;
+  margin-left: auto;
+  text-align: left;
+}
+
+.addressContainer p {
+  margin: 0 0 3px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.addressContainer p:first-child {
+  color: #12376a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .quotelogoContainer {
+    gap: 12px;
   }
 
-
-  .addressContainer{
-    padding-top: 10px;
-    text-align: start;
-
+  .quotelogoContainer img {
+    width: clamp(90px, 34vw, 160px);
+    max-height: 78px;
   }
+
+  .addressContainer {
+    min-width: 0;
+    max-width: 58%;
+  }
+
+  .addressContainer p {
+    font-size: 10px;
+  }
+
+  .addressContainer p:first-child {
+    font-size: 11px;
+  }
+}

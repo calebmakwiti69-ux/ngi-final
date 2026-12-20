@@ -45,6 +45,12 @@ if (authRequired) {
 
   authClient.auth.onAuthStateChange((event) => {
     if (event === 'SIGNED_OUT') {
+      try {
+        window.sessionStorage.removeItem('ngi_generated_quote');
+        window.sessionStorage.removeItem('ngi_motor_quote_draft');
+      } catch (error) {
+        console.error('Unable to clear the unconfirmed quote from this session:', error);
+      }
       redirectToLogin('session-expired');
     }
   });

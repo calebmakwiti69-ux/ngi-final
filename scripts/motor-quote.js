@@ -787,7 +787,7 @@ function saveGeneratedQuote() {
       generatedAt: new Date().toISOString(),
     }));
     setQuoteNavigationState(true);
-    showInfo('Quote Details Saved. PDF Generation Is Not Connected Yet.');
+    showInfo('Quote Details Saved. Continue To Preview Your Premium Tables.');
   } catch (error) {
     console.error('Unable to save the generated quote:', error);
     setQuoteNavigationState(false);

@@ -437,6 +437,36 @@
     </div>
   </div>
 
+  <!-- Accessible in-page notifications and destructive-action confirmation. -->
+  <div class="workspaceToast" id="workspaceToast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="workspaceToastIcon" id="workspaceToastIcon" aria-hidden="true">
+      <i class="fa-solid fa-circle-info"></i>
+    </span>
+    <div class="workspaceToastContent">
+      <strong class="workspaceToastTitle" id="workspaceToastTitle">Notice</strong>
+      <p class="workspaceToastMessage" id="workspaceToastMessage"></p>
+    </div>
+    <button type="button" class="workspaceToastDismiss" id="workspaceToastDismiss" aria-label="Dismiss notification">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <dialog class="workspaceConfirmDialog" id="workspaceConfirmDialog" aria-labelledby="workspaceConfirmTitle" aria-describedby="workspaceConfirmMessage">
+    <div class="workspaceConfirmContent">
+      <button type="button" class="workspaceConfirmClose" id="workspaceConfirmClose" aria-label="Cancel">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <span class="workspaceConfirmIcon" aria-hidden="true">
+        <i class="fa-solid fa-trash-can"></i>
+      </span>
+      <h2 id="workspaceConfirmTitle">Confirm Action</h2>
+      <p id="workspaceConfirmMessage"></p>
+      <div class="workspaceConfirmActions">
+        <button type="button" class="workspaceConfirmButton secondary" id="workspaceConfirmCancel">Cancel</button>
+        <button type="button" class="workspaceConfirmButton danger" id="workspaceConfirmAccept">Delete</button>
+      </div>
+    </div>
+  </dialog>
 
 </body>
 </html>

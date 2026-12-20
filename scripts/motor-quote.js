@@ -397,6 +397,7 @@ function displaySelectedElements() {
       quotationForm3: 'none',
       toggleCustom: 'none',
       quotationForm2: 'none',
+      vValue: 'none',
     });
     return;
   }
@@ -410,6 +411,7 @@ function displaySelectedElements() {
     quotationForm3: 'flex',
     quotationForm2: 'none',
     notice1: '',
+    vValue: isComp ? '' : 'none',
     toggleCustom: !isYafewa && hasReferral ? 'flex' : 'none',
     trailerOption: isYafewa ? 'none' : '',
     passengerOption: isYafewa ? 'none' : '',
@@ -532,23 +534,324 @@ const quoteTotals = {
   sticker: 0,
 };
 
-
+const MAX_VEHICLES = 10;
 let vehicles = [];
 let currentIndex = 0;
+let vehicleFormStates = [];
 
 /**
  * Ensures the active vehicle entry exists in `vehicles` before mutating it.
  */
 function ensureVehicleState(index = currentIndex) {
   if (!vehicles[index]) {
-    vehicles[index] = {
-      customEnabled: false,
-      trailer: 'no',
-      passenger: 'no',
-      geoExtension: 'no',
-    };
+    vehicles[index] = createVehicleState();
   }
   return vehicles[index];
+}
+
+/**
+ * Captures the active form values separately from validated quote records so
+ * users can move between incomplete vehicle entries without losing their work.
+ */
+function captureVehicleFormState() {
+  const form = document.getElementById('motorQuoteForm');
+  if (!form) throw new Error('Vehicle form is unavailable.');
+
+  return Array.from(form.querySelectorAll('input, select, textarea')).reduce((state, control) => {
+    if (!control.id) return state;
+
+    state[control.id] =
+      control instanceof HTMLInputElement && ['checkbox', 'radio'].includes(control.type)
+        ? { checked: control.checked }
+        : { value: control.value };
+    return state;
+  }, {});
+}
+
+/**
+ * Builds an empty vehicle draft from the form's declared HTML defaults.
+ */
+function createBlankVehicleFormState() {
+  const form = document.getElementById('motorQuoteForm');
+  if (!form) throw new Error('Vehicle form is unavailable.');
+
+  return Array.from(form.querySelectorAll('input, select, textarea')).reduce((state, control) => {
+    if (!control.id) return state;
+
+    if (control instanceof HTMLInputElement && ['checkbox', 'radio'].includes(control.type)) {
+      state[control.id] = { checked: control.defaultChecked };
+    } else if (control instanceof HTMLSelectElement) {
+      const defaultOption = Array.from(control.options).find((option) => option.defaultSelected);
+      const value = ['coverType', 'coverPeriod'].includes(control.id)
+        ? ''
+        : defaultOption?.value ?? control.options[0]?.value ?? '';
+      state[control.id] = { value };
+    } else {
+      state[control.id] = { value: control.defaultValue };
+    }
+
+    return state;
+  }, {});
+}
+
+/**
+ * Restores a draft in dependency order so category, cover, and period options
+ * exist before their saved selections are applied.
+ */
+function restoreVehicleFormState(state) {
+  const form = document.getElementById('motorQuoteForm');
+  if (!form) throw new Error('Vehicle form is unavailable.');
+
+  Array.from(form.querySelectorAll('input, select, textarea')).forEach((control) => {
+    if (control instanceof HTMLInputElement && ['checkbox', 'radio'].includes(control.type)) {
+      control.checked = control.defaultChecked;
+    } else if (control instanceof HTMLSelectElement) {
+      const defaultOption = Array.from(control.options).find((option) => option.defaultSelected);
+      control.value = defaultOption?.value ?? control.options[0]?.value ?? '';
+    } else {
+      control.value = control.defaultValue;
+    }
+  });
+
+  const categoryEl = document.getElementById('vehicleCategory');
+  if (categoryEl) categoryEl.value = state.vehicleCategory?.value ?? '';
+  setCoverOptions();
+
+  const coverTypeEl = document.getElementById('coverType');
+  if (coverTypeEl) coverTypeEl.value = state.coverType?.value ?? '';
+  setCoverPeriod();
+  displaySelectedElements();
+
+  Array.from(form.querySelectorAll('input, select, textarea')).forEach((control) => {
+    if (!control.id || !state[control.id]) return;
+
+    const savedValue = state[control.id];
+    if (control instanceof HTMLInputElement && ['checkbox', 'radio'].includes(control.type)) {
+      control.checked = Boolean(savedValue.checked);
+    } else {
+      control.value = savedValue.value ?? '';
+    }
+  });
+
+  const customToggle = document.getElementById('customToggle');
+  const customSection = document.getElementById('quotationForm2');
+  const customEnabled = customToggle instanceof HTMLInputElement && customToggle.checked;
+  if (customSection && customEnabled) customSection.style.display = 'flex';
+  ensureVehicleState(currentIndex).customEnabled = customEnabled;
+}
+
+/**
+ * Creates a fresh vehicle record without carrying over values from another row.
+ */
+function createVehicleState() {
+  return {
+    customEnabled: false,
+    trailer: 'no',
+    passenger: 'no',
+    geoExtension: 'no',
+  };
+}
+
+let workspaceToastTimer = null;
+let pendingConfirmationAction = null;
+
+/**
+ * Displays an accessible in-page toast instead of a browser alert.
+ */
+function showInfo(message, type = 'info') {
+  const toast = document.getElementById('workspaceToast');
+  const icon = document.getElementById('workspaceToastIcon');
+  const title = document.getElementById('workspaceToastTitle');
+  const messageEl = document.getElementById('workspaceToastMessage');
+  if (!toast || !icon || !title || !messageEl) {
+    throw new Error('Workspace notification elements are unavailable.');
+  }
+
+  const isError = type === 'error';
+  title.textContent = isError ? 'Something Went Wrong' : 'Notice';
+  messageEl.textContent = String(message);
+  const iconElement = document.createElement('i');
+  iconElement.className = `fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-info'}`;
+  icon.replaceChildren(iconElement);
+  toast.classList.toggle('isError', isError);
+  toast.hidden = false;
+
+  window.clearTimeout(workspaceToastTimer);
+  workspaceToastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, isError ? 6500 : 4500);
+}
+
+/**
+ * Dismisses the toast and clears its pending automatic-dismiss timer.
+ */
+function dismissWorkspaceToast() {
+  const toast = document.getElementById('workspaceToast');
+  if (!toast) return;
+
+  window.clearTimeout(workspaceToastTimer);
+  workspaceToastTimer = null;
+  toast.hidden = true;
+}
+
+/**
+ * Opens a custom modal for actions that require explicit user confirmation.
+ */
+function showWorkspaceConfirmation({ title, message, confirmLabel, onConfirm }) {
+  const dialog = document.getElementById('workspaceConfirmDialog');
+  const titleEl = document.getElementById('workspaceConfirmTitle');
+  const messageEl = document.getElementById('workspaceConfirmMessage');
+  const confirmButton = document.getElementById('workspaceConfirmAccept');
+  const cancelButton = document.getElementById('workspaceConfirmCancel');
+  if (
+    !(dialog instanceof HTMLDialogElement) ||
+    !titleEl ||
+    !messageEl ||
+    !confirmButton ||
+    !cancelButton ||
+    typeof dialog.showModal !== 'function'
+  ) {
+    throw new Error('Workspace confirmation dialog is unavailable.');
+  }
+
+  titleEl.textContent = title;
+  messageEl.textContent = message;
+  confirmButton.textContent = confirmLabel;
+  pendingConfirmationAction = onConfirm;
+  dialog.showModal();
+  cancelButton.focus();
+}
+
+/**
+ * Closes the confirmation dialog and runs its action only after acceptance.
+ */
+function resolveWorkspaceConfirmation(confirmed) {
+  const dialog = document.getElementById('workspaceConfirmDialog');
+  if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
+
+  const action = pendingConfirmationAction;
+  pendingConfirmationAction = null;
+  dialog.close();
+  if (confirmed && typeof action === 'function') action();
+}
+
+/**
+ * Binds notification dismissal and confirmation controls once the page is ready.
+ */
+function initializeWorkspaceNotifications() {
+  document.getElementById('workspaceToastDismiss')?.addEventListener('click', dismissWorkspaceToast);
+
+  const dialog = document.getElementById('workspaceConfirmDialog');
+  if (!(dialog instanceof HTMLDialogElement)) {
+    throw new Error('Workspace confirmation dialog is unavailable.');
+  }
+
+  document.getElementById('workspaceConfirmAccept')?.addEventListener('click', () => {
+    resolveWorkspaceConfirmation(true);
+  });
+  document.getElementById('workspaceConfirmCancel')?.addEventListener('click', () => {
+    resolveWorkspaceConfirmation(false);
+  });
+  document.getElementById('workspaceConfirmClose')?.addEventListener('click', () => {
+    resolveWorkspaceConfirmation(false);
+  });
+  dialog.addEventListener('close', () => {
+    pendingConfirmationAction = null;
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) resolveWorkspaceConfirmation(false);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initializeWorkspaceNotifications);
+
+/**
+ * Shows the shared Proper Case notice when the quote reaches its vehicle limit.
+ */
+function showVehicleLimitNotice() {
+  showInfo('A Quote Can Include Up To 10 Vehicles.');
+}
+
+/**
+ * Switches the active vehicle while saving its current draft first.
+ */
+function switchVehicle(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= vehicles.length) return;
+
+  vehicleFormStates[currentIndex] = captureVehicleFormState();
+  currentIndex = index;
+  ensureVehicleState(currentIndex);
+  restoreVehicleFormState(vehicleFormStates[currentIndex] || createBlankVehicleFormState());
+  renderVehiclePagination();
+}
+
+/**
+ * Adds a blank vehicle after the active one, unless the quote is at its limit.
+ */
+function addVehicle() {
+  if (vehicles.length >= MAX_VEHICLES) {
+    showVehicleLimitNotice();
+    return;
+  }
+
+  vehicleFormStates[currentIndex] = captureVehicleFormState();
+  currentIndex += 1;
+  vehicles.splice(currentIndex, 0, createVehicleState());
+  vehicleFormStates.splice(currentIndex, 0, createBlankVehicleFormState());
+  restoreVehicleFormState(vehicleFormStates[currentIndex]);
+  renderVehiclePagination();
+}
+
+/**
+ * Duplicates the active vehicle draft immediately after it and activates the copy.
+ */
+function duplicateVehicle() {
+  if (vehicles.length >= MAX_VEHICLES) {
+    showVehicleLimitNotice();
+    return;
+  }
+
+  const activeFormState = captureVehicleFormState();
+  vehicleFormStates[currentIndex] = activeFormState;
+  const duplicateFormState = Object.fromEntries(
+    Object.entries(activeFormState).map(([id, value]) => [id, { ...value }])
+  );
+  const duplicateVehicleState = { ...ensureVehicleState(currentIndex) };
+
+  currentIndex += 1;
+  vehicles.splice(currentIndex, 0, duplicateVehicleState);
+  vehicleFormStates.splice(currentIndex, 0, duplicateFormState);
+  restoreVehicleFormState(duplicateFormState);
+  renderVehiclePagination();
+}
+
+/**
+ * Deletes the active vehicle; deleting the final entry resets it to a blank draft.
+ */
+function deleteVehicle() {
+  const isOnlyVehicle = vehicles.length === 1;
+  const message = isOnlyVehicle
+    ? 'This Is The Only Vehicle. Remove Its Details And Start Over?'
+    : 'Delete This Vehicle?';
+  showWorkspaceConfirmation({
+    title: 'Delete Vehicle',
+    message,
+    confirmLabel: 'Delete',
+    onConfirm: () => {
+      if (isOnlyVehicle) {
+        vehicles[0] = createVehicleState();
+        vehicleFormStates[0] = createBlankVehicleFormState();
+        currentIndex = 0;
+      } else {
+        vehicles.splice(currentIndex, 1);
+        vehicleFormStates.splice(currentIndex, 1);
+        currentIndex = Math.max(0, currentIndex - 1);
+      }
+
+      restoreVehicleFormState(vehicleFormStates[currentIndex]);
+      renderVehiclePagination();
+    },
+  });
 }
 
 
@@ -683,11 +986,10 @@ function validateForm(currentYear = new Date().getFullYear()) {
     if (firstInvalid instanceof HTMLElement) {
       firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    if (typeof showInfo === 'function') {
-      showInfo(
-        `Please Fix ${errors.length} Highlighted Field${errors.length > 1 ? 's' : ''}: ${errors.join(' • ')}`
-      );
-    }
+    showInfo(
+      `Please Fix ${errors.length} Highlighted Field${errors.length > 1 ? 's' : ''}: ${errors.join(' • ')}`,
+      'error'
+    );
     return null;
   }
 
@@ -703,8 +1005,7 @@ function validateForm(currentYear = new Date().getFullYear()) {
 }
 
 /**
- * Renders a compact numbered window for the saved vehicles around currentIndex.
- * The buttons remain display-only until vehicle switching is implemented.
+ * Renders a compact, interactive numbered window for all vehicles in the quote.
  */
 function renderVehiclePagination() {
   const paginationEl = document.getElementById('quotePagination');
@@ -712,17 +1013,12 @@ function renderVehiclePagination() {
 
   paginationEl.replaceChildren();
 
-  const savedIndexes = vehicles.reduce((indexes, vehicle, index) => {
-    if (vehicle) indexes.push(index);
-    return indexes;
-  }, []);
-
   const maxVisibleButtons = window.matchMedia('(max-width: 680px)').matches ? 5 : 7;
-  const visibleCount = Math.min(maxVisibleButtons, savedIndexes.length);
-  const currentPosition = Math.max(0, savedIndexes.indexOf(currentIndex));
+  const visibleCount = Math.min(maxVisibleButtons, vehicles.length);
+  const currentPosition = Math.max(0, currentIndex);
   const startPosition = Math.max(
     0,
-    Math.min(currentPosition - 1, savedIndexes.length - visibleCount)
+    Math.min(currentPosition - 1, vehicles.length - visibleCount)
   );
   const endPosition = startPosition + visibleCount;
 
@@ -736,11 +1032,12 @@ function renderVehiclePagination() {
 
   if (startPosition > 0) appendEllipsis();
 
-  savedIndexes.slice(startPosition, endPosition).forEach((index) => {
+  vehicles.slice(startPosition, endPosition).forEach((_, offset) => {
+    const index = startPosition + offset;
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = String(index + 1);
-    button.disabled = true;
+    button.dataset.vehicleIndex = String(index);
     button.setAttribute('aria-label', `Vehicle ${index + 1}`);
 
     if (index === currentIndex) {
@@ -751,10 +1048,57 @@ function renderVehiclePagination() {
     paginationEl.appendChild(button);
   });
 
-  if (endPosition < savedIndexes.length) appendEllipsis();
+  if (endPosition < vehicles.length) appendEllipsis();
+
+  const countsEl = document.getElementById('counts');
+  if (countsEl) countsEl.textContent = `${currentIndex + 1} of ${vehicles.length}`;
+
+  const addButton = document.getElementById('addBtn');
+  const duplicateButton = document.getElementById('duplicateBtn');
+  const previousButton = document.getElementById('prevStepBtn');
+  const nextButton = document.getElementById('nextStepBtn');
+  if (addButton) addButton.disabled = vehicles.length >= MAX_VEHICLES;
+  if (duplicateButton) duplicateButton.disabled = vehicles.length >= MAX_VEHICLES;
+  if (previousButton) previousButton.disabled = currentIndex === 0;
+  if (nextButton) nextButton.disabled = currentIndex >= vehicles.length - 1;
 }
 
 window.addEventListener('resize', renderVehiclePagination);
+
+/**
+ * Connects vehicle actions and initializes the first editable vehicle draft.
+ */
+function initializeVehicleActions() {
+  displaySelectedElements();
+  if (vehicles.length === 0) vehicles.push(createVehicleState());
+  if (vehicleFormStates.length === 0) {
+    vehicleFormStates.push(captureVehicleFormState());
+  }
+  ensureVehicleState(0);
+
+  document.getElementById('addBtn')?.addEventListener('click', addVehicle);
+  document.getElementById('deleteBtn')?.addEventListener('click', deleteVehicle);
+  document.getElementById('duplicateBtn')?.addEventListener('click', duplicateVehicle);
+  document.getElementById('prevStepBtn')?.addEventListener('click', () => {
+    switchVehicle(currentIndex - 1);
+  });
+  document.getElementById('nextStepBtn')?.addEventListener('click', () => {
+    switchVehicle(currentIndex + 1);
+  });
+  document.getElementById('quotePagination')?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('button[data-vehicle-index]');
+    if (!button) return;
+
+    switchVehicle(Number(button.dataset.vehicleIndex));
+  });
+
+  renderVehiclePagination();
+}
+
+document.addEventListener('DOMContentLoaded', initializeVehicleActions);
 
 /**
  * Clears hidden optional sections, runs batch validation across all required
@@ -840,6 +1184,7 @@ function saveForm(callback) {
     };
 
     vehicles[currentIndex] = savedVehicle;
+    vehicleFormStates[currentIndex] = captureVehicleFormState();
     renderVehiclePagination();
 
     if (typeof callback === 'function') {
@@ -849,9 +1194,7 @@ function saveForm(callback) {
     return savedVehicle;
   } catch (error) {
     console.error('[saveForm] Failed to save vehicle quote:', error);
-    if (typeof showInfo === 'function') {
-      showInfo('Unable To Save Vehicle Details. Please Check Console.');
-    }
+    showInfo('Unable To Save Vehicle Details. Please Check Console.', 'error');
     return null;
   }
 }

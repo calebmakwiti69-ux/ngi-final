@@ -1,22 +1,6 @@
 
  
 document.addEventListener('DOMContentLoaded', () => {
-    const quotationBackBtn = document.getElementById('quotationBackBtn');
-    const workspaceTopBar = document.getElementById('workspaceTopBar');
-    const quotationTopBar = document.getElementById('quotationTopBar');
-    const motorQuoteForm = document.getElementById('motorQuoteForm');
-    const quotationPreview = document.getElementById('quotationPreview');
-
-    quotationBackBtn?.addEventListener('click', () => {
-      if (!workspaceTopBar || !quotationTopBar || !motorQuoteForm || !quotationPreview) return;
-
-      workspaceTopBar.hidden = false;
-      quotationTopBar.hidden = true;
-      motorQuoteForm.hidden = false;
-      quotationPreview.hidden = true;
-      document.getElementById('vModel')?.focus();
-    });
-
     // Sidebar & mobile drawer controls
     const menuBar = document.getElementById('menuBar');
     const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');

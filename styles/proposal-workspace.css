@@ -23,16 +23,15 @@
   gap: 16px;
 }
 
-.workspaceTopBar.quotationTopBar {
-  grid-template-columns: minmax(0, 1fr) auto;
+.workspaceTopBar.quotationPreviewTopBar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
-.quotationBackBtn {
-  justify-self: start;
-  border:none;
-  color:grey;
-  background:transparent;
-  cursor:pointer;
+.quotationPreviewTopBar h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  text-align: center;
 }
 
 .quotationDownloadBtn {
@@ -40,8 +39,7 @@
 }
 
 .workspaceTopBar[hidden],
-.motorQuoteForm[hidden],
-.quotationPreview[hidden] {
+.motorQuoteForm[hidden] {
   display: none !important;
 }
 
@@ -175,7 +173,7 @@
 .backClassesBtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: left;
   gap: 6px;
   height: 34px;
   padding: 0 14px;
@@ -1016,8 +1014,8 @@
     grid-template-columns: auto 1fr;
   }
 
-  .workspaceTopBar.quotationTopBar {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .workspaceTopBar.quotationPreviewTopBar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .modeSwitchGroup {
@@ -1032,6 +1030,16 @@
     padding: 10px 16px;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 10px;
+  }
+
+  .workspaceTopBar.quotationPreviewTopBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .quotationPreviewTopBar h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
   }
 
   .quotationPdfViewer {

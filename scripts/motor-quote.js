@@ -535,9 +535,12 @@ const quoteTotals = {
 };
 
 const MAX_VEHICLES = 10;
+const MOTOR_QUOTE_DRAFT_KEY = 'ngi_motor_quote_draft';
+const GENERATED_QUOTE_KEY = 'ngi_generated_quote';
 let vehicles = [];
 let currentIndex = 0;
 let vehicleFormStates = [];
+let quoteGenerated = false;
 
 /**
  * Ensures the active vehicle entry exists in `vehicles` before mutating it.
@@ -650,6 +653,193 @@ function createVehicleState() {
     passenger: 'no',
     geoExtension: 'no',
   };
+}
+
+/**
+ * Keeps quote drafts available while moving between the entry and preview pages.
+ */
+function saveMotorQuoteDraft() {
+  try {
+    vehicleFormStates[currentIndex] = captureVehicleFormState();
+    sessionStorage.setItem(MOTOR_QUOTE_DRAFT_KEY, JSON.stringify({
+      vehicles,
+      vehicleFormStates,
+      currentIndex,
+      mode: currentMode,
+    }));
+    return true;
+  } catch (error) {
+    console.error('Unable to save the motor quote draft:', error);
+    showInfo('Unable To Save Quote Details For Navigation. Please Try Again.', 'error');
+    return false;
+  }
+}
+
+/**
+ * Restores a saved quote draft after returning from the standalone preview page.
+ */
+function restoreMotorQuoteDraft() {
+  let rawDraft;
+  try {
+    rawDraft = sessionStorage.getItem(MOTOR_QUOTE_DRAFT_KEY);
+  } catch (error) {
+    console.error('Unable to access the saved motor quote draft:', error);
+    showInfo('Unable To Load Saved Quote Details.', 'error');
+    return false;
+  }
+
+  if (!rawDraft) return false;
+
+  try {
+    const draft = JSON.parse(rawDraft);
+    if (
+      !Array.isArray(draft.vehicles) ||
+      !Array.isArray(draft.vehicleFormStates) ||
+      !Number.isInteger(draft.currentIndex) ||
+      draft.currentIndex < 0 ||
+      draft.currentIndex >= draft.vehicles.length ||
+      draft.currentIndex >= draft.vehicleFormStates.length ||
+      draft.vehicleFormStates.length !== draft.vehicles.length ||
+      draft.vehicles.length === 0 ||
+      draft.vehicles.length > MAX_VEHICLES ||
+      draft.mode !== currentMode
+    ) {
+      throw new Error('Saved quote draft has an invalid structure.');
+    }
+
+    vehicles = draft.vehicles;
+    vehicleFormStates = draft.vehicleFormStates;
+    currentIndex = draft.currentIndex;
+    restoreVehicleFormState(vehicleFormStates[currentIndex]);
+    return true;
+  } catch (error) {
+    console.error('Unable to restore the motor quote draft:', error);
+    try {
+      sessionStorage.removeItem(MOTOR_QUOTE_DRAFT_KEY);
+      sessionStorage.removeItem(GENERATED_QUOTE_KEY);
+    } catch (storageError) {
+      console.error('Unable to clear the invalid motor quote draft:', storageError);
+    }
+    showInfo('Saved Quote Details Could Not Be Restored. Please Enter Them Again.', 'error');
+    return false;
+  }
+}
+
+/**
+ * Updates the dock according to whether the current quote has been generated.
+ */
+function setQuoteNavigationState(isGenerated) {
+  quoteGenerated = isGenerated;
+  const nextButton = document.getElementById('nextStepBtn');
+  if (!nextButton) return;
+
+  nextButton.disabled = !quoteGenerated;
+}
+
+/**
+ * Invalidates a generated quote whenever its source details are edited.
+ */
+function invalidateGeneratedQuote() {
+  if (!quoteGenerated) return;
+
+  try {
+    sessionStorage.removeItem(GENERATED_QUOTE_KEY);
+  } catch (error) {
+    console.error('Unable to invalidate the generated quote:', error);
+    showInfo('Unable To Update Quote Status. Generate The Quote Again Before Continuing.', 'error');
+  }
+  setQuoteNavigationState(false);
+}
+
+/**
+ * Validates and saves every vehicle entry before enabling quote navigation.
+ */
+function saveAllVehiclesForQuote() {
+  const originalIndex = currentIndex;
+  vehicleFormStates[currentIndex] = captureVehicleFormState();
+
+  for (let index = 0; index < vehicles.length; index += 1) {
+    currentIndex = index;
+    restoreVehicleFormState(vehicleFormStates[index] || createBlankVehicleFormState());
+    if (!saveForm()) {
+      renderVehiclePagination();
+      return false;
+    }
+  }
+
+  currentIndex = originalIndex;
+  restoreVehicleFormState(vehicleFormStates[currentIndex]);
+  renderVehiclePagination();
+  return true;
+}
+
+/**
+ * Marks the current validated quote as ready for the standalone preview page.
+ */
+function saveGeneratedQuote() {
+  if (!saveAllVehiclesForQuote()) return;
+  if (!saveMotorQuoteDraft()) return;
+
+  try {
+    sessionStorage.setItem(GENERATED_QUOTE_KEY, JSON.stringify({
+      vehicles,
+      mode: currentMode,
+      generatedAt: new Date().toISOString(),
+    }));
+    setQuoteNavigationState(true);
+    showInfo('Quote Details Saved. PDF Generation Is Not Connected Yet.');
+  } catch (error) {
+    console.error('Unable to save the generated quote:', error);
+    setQuoteNavigationState(false);
+    showInfo('Unable To Save Quote Details. Please Try Again.', 'error');
+  }
+}
+
+/**
+ * Loads generated quote state and binds the quote-step dock navigation.
+ */
+function initializeQuoteNavigation() {
+  const previousButton = document.getElementById('prevStepBtn');
+  const nextButton = document.getElementById('nextStepBtn');
+  if (previousButton) previousButton.disabled = true;
+
+  let generatedQuote = null;
+  try {
+    const storedQuote = sessionStorage.getItem(GENERATED_QUOTE_KEY);
+    generatedQuote = storedQuote ? JSON.parse(storedQuote) : null;
+  } catch (error) {
+    console.error('Unable to read the generated quote state:', error);
+    try {
+      sessionStorage.removeItem(GENERATED_QUOTE_KEY);
+    } catch (storageError) {
+      console.error('Unable to clear the unreadable generated quote:', storageError);
+    }
+  }
+
+  setQuoteNavigationState(
+    Boolean(
+      generatedQuote &&
+      generatedQuote.mode === currentMode &&
+      Array.isArray(generatedQuote.vehicles) &&
+      generatedQuote.vehicles.length
+    )
+  );
+
+  nextButton?.addEventListener('click', () => {
+    if (!quoteGenerated || !saveMotorQuoteDraft()) return;
+    window.location.assign(`quotation-preview.html?mode=${encodeURIComponent(currentMode)}`);
+  });
+
+  document.addEventListener('input', (event) => {
+    if (event.target instanceof Element && event.target.closest('#motorQuoteForm')) {
+      invalidateGeneratedQuote();
+    }
+  });
+  document.addEventListener('change', (event) => {
+    if (event.target instanceof Element && event.target.closest('#motorQuoteForm')) {
+      invalidateGeneratedQuote();
+    }
+  });
 }
 
 let workspaceToastTimer = null;
@@ -794,6 +984,7 @@ function addVehicle() {
     return;
   }
 
+  invalidateGeneratedQuote();
   vehicleFormStates[currentIndex] = captureVehicleFormState();
   currentIndex += 1;
   vehicles.splice(currentIndex, 0, createVehicleState());
@@ -811,6 +1002,7 @@ function duplicateVehicle() {
     return;
   }
 
+  invalidateGeneratedQuote();
   const activeFormState = captureVehicleFormState();
   vehicleFormStates[currentIndex] = activeFormState;
   const duplicateFormState = Object.fromEntries(
@@ -838,6 +1030,7 @@ function deleteVehicle() {
     message,
     confirmLabel: 'Delete',
     onConfirm: () => {
+      invalidateGeneratedQuote();
       if (isOnlyVehicle) {
         vehicles[0] = createVehicleState();
         vehicleFormStates[0] = createBlankVehicleFormState();
@@ -1055,12 +1248,8 @@ function renderVehiclePagination() {
 
   const addButton = document.getElementById('addBtn');
   const duplicateButton = document.getElementById('duplicateBtn');
-  const previousButton = document.getElementById('prevStepBtn');
-  const nextButton = document.getElementById('nextStepBtn');
   if (addButton) addButton.disabled = vehicles.length >= MAX_VEHICLES;
   if (duplicateButton) duplicateButton.disabled = vehicles.length >= MAX_VEHICLES;
-  if (previousButton) previousButton.disabled = currentIndex === 0;
-  if (nextButton) nextButton.disabled = currentIndex >= vehicles.length - 1;
 }
 
 window.addEventListener('resize', renderVehiclePagination);
@@ -1070,21 +1259,16 @@ window.addEventListener('resize', renderVehiclePagination);
  */
 function initializeVehicleActions() {
   displaySelectedElements();
-  if (vehicles.length === 0) vehicles.push(createVehicleState());
-  if (vehicleFormStates.length === 0) {
+  const restoredDraft = restoreMotorQuoteDraft();
+  if (!restoredDraft && vehicles.length === 0) vehicles.push(createVehicleState());
+  if (!restoredDraft && vehicleFormStates.length === 0) {
     vehicleFormStates.push(captureVehicleFormState());
   }
-  ensureVehicleState(0);
+  ensureVehicleState(currentIndex);
 
   document.getElementById('addBtn')?.addEventListener('click', addVehicle);
   document.getElementById('deleteBtn')?.addEventListener('click', deleteVehicle);
   document.getElementById('duplicateBtn')?.addEventListener('click', duplicateVehicle);
-  document.getElementById('prevStepBtn')?.addEventListener('click', () => {
-    switchVehicle(currentIndex - 1);
-  });
-  document.getElementById('nextStepBtn')?.addEventListener('click', () => {
-    switchVehicle(currentIndex + 1);
-  });
   document.getElementById('quotePagination')?.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -1099,6 +1283,7 @@ function initializeVehicleActions() {
 }
 
 document.addEventListener('DOMContentLoaded', initializeVehicleActions);
+document.addEventListener('DOMContentLoaded', initializeQuoteNavigation);
 
 /**
  * Clears hidden optional sections, runs batch validation across all required
@@ -1207,6 +1392,5 @@ document.addEventListener('click', function (e) {
   if (!btn) return;
 
   if (btn.closest('form')) e.preventDefault();
-  console.log("btn clicked")
-  saveForm()
+  saveGeneratedQuote();
 });

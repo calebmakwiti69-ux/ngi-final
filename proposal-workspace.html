@@ -157,17 +157,6 @@
 
       </div>
 
-      <!-- Quotation PDF Header (shown when a generated quote is ready) -->
-      <div class="workspaceTopBar quotationTopBar" id="quotationTopBar" hidden>
-        <button type="button" class="quotationBackBtn" id="quotationBackBtn">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button type="button" class="quotationDownloadBtn dockBtn dockNext" id="quotationDownloadBtn" disabled>
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <span>Download</span>
-        </button>
-      </div>
-
       <!-- Scrollable Workspace Body -->
       <div class="workspaceScroll" id="workspaceScroll">
         <!-- Main action content renders here -->
@@ -413,30 +402,18 @@
 
           </div>
 
-        <!-- Generated quotation PDF viewer -->
-        <div class="quotationPreview" id="quotationPreview" hidden>
-          <div class="quotationPdfViewer" id="quotationPdfViewer" role="region" aria-label="Quotation PDF preview">
-            <div class="quotationPdfWrapper" id="quotationPdfCanvasWrapper">
-              <div class="quotationPdfEmpty" id="quotationPdfEmpty">
-                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-                <h2>Quotation preview</h2>
-                <p>The generated quotation PDF will appear here.</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
 
-      <!-- Sticky Bottom Navigation & Counter Dock -->
-      <footer class="workspaceDock" aria-label="Item Navigation">
+      <!-- Sticky flow navigation; vehicle selection remains in the numbered pagination. -->
+      <footer class="workspaceDock" aria-label="Quotation steps">
         <button type="button" class="dockBtn dockPrev" id="prevStepBtn" disabled>
           <i class="fa-solid fa-arrow-left"></i>
-          <span>Prev</span>
+          <span>Previous</span>
         </button>
 
-        <button type="button" class="dockBtn dockNext" id="nextStepBtn">
-          <span>Next</span>
+        <button type="button" class="dockBtn dockNext" id="nextStepBtn" disabled>
+          <span>View Quote</span>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
       </footer>

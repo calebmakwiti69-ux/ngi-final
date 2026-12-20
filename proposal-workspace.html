@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/proposal-workspace.css">
   <link rel="stylesheet" href="styles/motor-quote-form.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase/auth.js"></script>
   <script defer src="scripts/proposal-workspace.js"></script>
   <script defer src="scripts/motor-quote.js"></script>
 </head>
-<body>
+<body data-auth-required="true" hidden>
 
   <!-- Top Header -->
   <header class="headingContainer">
@@ -110,7 +112,7 @@
     <main class="workspaceMain" id="workspaceMain">
         
       <!-- Sticky Workspace Header -->
-      <div class="workspaceTopBar">
+      <div class="workspaceTopBar" id="workspaceTopBar">
         <a
             href="cover-classes.html?mode=new"
             class="backClassesBtn"
@@ -153,6 +155,17 @@
           </button>
         </div>
 
+      </div>
+
+      <!-- Quotation PDF Header (shown when a generated quote is ready) -->
+      <div class="workspaceTopBar quotationTopBar" id="quotationTopBar" hidden>
+        <button type="button" class="quotationBackBtn" id="quotationBackBtn">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="quotationDownloadBtn dockBtn dockNext" id="quotationDownloadBtn" disabled>
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span>Download</span>
+        </button>
       </div>
 
       <!-- Scrollable Workspace Body -->
@@ -399,6 +412,19 @@
             </div>
 
           </div>
+
+        <!-- Generated quotation PDF viewer -->
+        <div class="quotationPreview" id="quotationPreview" hidden>
+          <div class="quotationPdfViewer" id="quotationPdfViewer" role="region" aria-label="Quotation PDF preview">
+            <div class="quotationPdfWrapper" id="quotationPdfCanvasWrapper">
+              <div class="quotationPdfEmpty" id="quotationPdfEmpty">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <h2>Quotation preview</h2>
+                <p>The generated quotation PDF will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
 

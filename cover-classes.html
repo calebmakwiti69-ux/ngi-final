@@ -6,8 +6,10 @@
   <title>Select Insurance Class | NGI Client Self Service</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles/home.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase/auth.js" defer></script>
 </head>
-<body>
+<body data-auth-required="true" hidden>
 
   <!-- Top Header -->
   <header class="headingContainer">

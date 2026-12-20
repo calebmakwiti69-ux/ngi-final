@@ -1,11 +1,4 @@
-const SUPABASE_URL = 'https://xtrttzrhfzrkndwersll.supabase.co';
-const SUPABASE_ANON_KEY = "sb_publishable_DStMgXNF6BSylQiif8kN_g_eYDeRXkz";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-window.supabaseClient = supabaseClient;
-
-
+const supabaseClient = window.supabaseClient;
 
 const VIEWS = {
   login: 'logincontainer',
@@ -40,6 +33,7 @@ function clearCreateForm() {
   const failIcons = document.getElementsByClassName('c-failure-icon');
   const successIcons = document.getElementsByClassName('c-success-icon');
   const statusPrg = document.getElementById('alreadyPrg');
+  const authError = document.getElementById('createAuthError');
 
   if (emailEl) emailEl.value = '';
   if (passEl) passEl.value = '';
@@ -53,6 +47,7 @@ function clearCreateForm() {
   Array.from(successIcons).forEach((icon) => {
     icon.style.display = 'none';
   });
+  if (authError) authError.textContent = '';
 
   if (statusPrg) {
     statusPrg.textContent = 'Already have an account?';
@@ -284,10 +279,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Wire up Supabase auth handlers in your next step using:
-// #form (submit), #createform (submit), #forgotform (submit), #updateform (submit),
-// #googleSignInBtn (click), and #googleSignUpBtn (click).
-
 // Reusable email dispatcher for any portal event (client or internal Outlook)
 async function sendPortalEmail(emailPayload, accessToken) {
   if (!accessToken) throw new Error('No authenticated session available.');
@@ -373,6 +364,119 @@ document.addEventListener('submit', function (e) {
     }
 
     handleCreateAccount();
+  }
+});
+
+function setLoginError(message, view = 'login') {
+  const errorEl = document.getElementById(view === 'create' ? 'createAuthError' : 'loginAuthError');
+  if (errorEl) errorEl.textContent = message;
+}
+
+function validateLoginForm() {
+  const emailInput = document.getElementById('emailinput');
+  const passwordInput = document.getElementById('passwordinput');
+  const emailError = document.getElementById('loginEmailError');
+  const passwordError = document.getElementById('loginPasswordError');
+  const emailFailIcon = emailInput?.closest('.input-wrapper')?.querySelector('.failure-icon');
+  const passwordFailIcon = passwordInput?.closest('.input-wrapper')?.querySelector('.failure-icon');
+
+  if (!emailInput || !passwordInput) return false;
+
+  const email = emailInput.value.trim();
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const passwordValid = passwordInput.value.length > 0;
+
+  if (emailError) emailError.textContent = emailValid ? '' : 'Enter a valid email address';
+  if (passwordError) passwordError.textContent = passwordValid ? '' : 'Enter your password';
+  if (emailFailIcon) emailFailIcon.style.display = emailValid ? 'none' : 'block';
+  if (passwordFailIcon) passwordFailIcon.style.display = passwordValid ? 'none' : 'block';
+
+  return emailValid && passwordValid;
+}
+
+async function handleLogin() {
+  const email = document.getElementById('emailinput')?.value.trim().toLowerCase() || '';
+  const password = document.getElementById('passwordinput')?.value || '';
+  const loginButton = document.getElementById('loginBtn');
+
+  if (!validateLoginForm()) return;
+
+  setLoginError('');
+  showLoader();
+  if (loginButton) loginButton.disabled = true;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data.user || !data.session) {
+      throw new Error('Sign-in did not return an authenticated session.');
+    }
+
+    window.location.replace('home.html');
+  } catch (error) {
+    console.error('Sign-in error:', error);
+    setLoginError('Unable to sign in. Check your email and password, then try again.');
+  } finally {
+    hideLoader();
+    if (loginButton) loginButton.disabled = false;
+  }
+}
+
+async function startGoogleOAuth(view) {
+  showLoader();
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: new URL('home.html', window.location.href).href },
+    });
+    if (error) throw error;
+  } catch (error) {
+    console.error('Google sign-in error:', error);
+    setLoginError('Google sign-in is unavailable right now. Please try again.', view);
+    hideLoader();
+  }
+}
+
+function handleGoogleSignIn() {
+  return startGoogleOAuth('login');
+}
+
+function handleGoogleSignUp() {
+  return startGoogleOAuth('create');
+}
+
+document.addEventListener('submit', (event) => {
+  if (event.target?.id !== 'form') return;
+  event.preventDefault();
+  handleLogin();
+});
+
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const googleButton = event.target.closest('#googleSignInBtn, #googleSignUpBtn');
+  if (!googleButton) return;
+
+  if (googleButton.id === 'googleSignUpBtn') {
+    setLoginError('', 'create');
+    handleGoogleSignUp();
+  } else {
+    setLoginError('');
+    handleGoogleSignIn();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const reason = new URLSearchParams(window.location.search).get('reason');
+  if (reason === 'session-expired') {
+    setLoginError('Your session expired or you are not signed in. Please sign in to continue.');
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.getUser();
+    if (error) throw error;
+    if (data.user) window.location.replace('home.html');
+  } catch (error) {
+    console.error('Unable to check the current sign-in state:', error);
   }
 });
 

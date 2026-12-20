@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const profilePic = document.getElementById('profilePic');
   const userPanel = document.getElementById('userPanel');
 
+  document.getElementById('sidebarLogoutBtn')?.addEventListener('click', () => {
+    document.getElementById('logoutBtn')?.click();
+  });
+
   function openMobileDrawer() {
     if (!menuBar) return;
     menuBar.classList.remove('collapsed');

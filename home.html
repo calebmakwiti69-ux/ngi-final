@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles/home.css">
+
+  <script src="scripts/home.js" defer></script>
+</head>
+<body>
+
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance">
+      </a>
+    </div>
+
+    <!-- Top-Right User Profile Trigger -->
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar (collapsed by default on desktop) -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem active" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-file-circle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="homeContentContainer" id="homeContentContainer">
+
+      <!-- Welcome Header -->
+      <section class="dashboardHeader">
+        <div>
+          <h1 class="welcomeHeading">Welcome back, <span id="welcomeUserName">Caleb</span></h1>
+          <p class="welcomeSub">Manage your policies, track proposals, and submit claims from one place.</p>
+        </div>
+        <a href="cover-classes.html?mode=new" class="primaryCtaBtn">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Proposal</span>
+        </a>
+      </section>
+
+      <!-- 2x2 Quick Actions -->
+      <section class="dashboardSection">
+        <h2 class="sectionTitle">What would you like to do?</h2>
+
+        <div class="actionGrid">
+          <a href="cover-classes.html?mode=new" class="actionCard">
+            <div class="actionIcon">
+              <i class="fa-solid fa-circle-plus"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Purchase new cover</h3>
+              <p>Start a new insurance proposal.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="cover-classes.html?mode=renew" class="actionCard">
+            <div class="actionIcon">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Renew cover</h3>
+              <p>Renew an existing policy.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="claims.html" class="actionCard">
+            <div class="actionIcon">
+              <i class="fa-solid fa-file-circle-plus"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Register a claim</h3>
+              <p>Report an incident or loss.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="accounts.html" class="actionCard">
+            <div class="actionIcon">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Accounts</h3>
+              <p>Manage accounts and update KYC details.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity Feed -->
+      <section class="dashboardSection">
+        <div class="sectionHeaderRow">
+          <h2 class="sectionTitle">Recent activity</h2>
+          <a href="transactions.html" class="viewAllLink">View all</a>
+        </div>
+
+        <div class="activityList" id="recentActivityList">
+          <article class="activityRow">
+            <div class="activityInfo">
+              <div class="activityTitle">Motor Insurance Proposal</div>
+              <div class="activityMeta">Transaction #T147 · 16 Dec 2026</div>
+            </div>
+            <span class="statusBadge statusPending">Pending</span>
+          </article>
+
+          <article class="activityRow">
+            <div class="activityInfo">
+              <div class="activityTitle">Motor Claim</div>
+              <div class="activityMeta">Claim #C028 · 14 Dec 2026</div>
+            </div>
+            <span class="statusBadge statusProcessed">Processed</span>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loadingAnimation" id="loadingAnimation">
+    <div class="general">
+      <span>N</span><span>I</span><span>C</span><span>O</span>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="customAlert" class="alertBox">
+    <div class="alertcard">
+      <div class="systemName">NGI Client Self Service</div>
+      <div class="actualMessage" id="alertText">Message</div>
+      <div class="alertActions">
+        <button type="button" class="cancelChanges" id="cancelChanges">NO</button>
+        <button type="button" class="closeAlertBtn" id="confirmAlertBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

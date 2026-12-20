@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Insurance Class | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles/home.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance">
+      </a>
+    </div>
+
+    <!-- Top-Right User Profile Trigger -->
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar (collapsed by default on desktop) -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-file-circle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Cover Class Selection Content -->
+    <main class="homeContentContainer" id="coverClassesContainer">
+
+      <a href="home.html" class="backLink">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Home</span>
+      </a>
+
+      <section class="dashboardHeader">
+        <div>
+          <h1 class="welcomeHeading" id="pageTitle">Purchase New Cover</h1>
+          <p class="welcomeSub" id="pageSubtitle">Choose an insurance class to view available products.</p>
+        </div>
+      </section>
+
+      <section class="dashboardSection">
+        <div class="actionGrid classGrid" id="classGrid">
+
+          <a href="proposal-workspace.html?class=motor" class="actionCard classCard" data-class="motor">
+            <div class="actionIcon">
+              <i class="fa-solid fa-car"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Motor</h3>
+              <p>Comprehensive, third party, and commercial vehicles.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="subclasses.html?class=package" class="actionCard classCard" data-class="package">
+            <div class="actionIcon">
+              <i class="fa-solid fa-box-archive"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Package</h3>
+              <p>Bundled home, domestic, and business combined policies.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="subclasses.html?class=fire" class="actionCard classCard" data-class="fire">
+            <div class="actionIcon">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Fire</h3>
+              <p>Buildings, contents, and allied perils protection.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="subclasses.html?class=general-accident" class="actionCard classCard" data-class="general-accident">
+            <div class="actionIcon">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="actionBody">
+              <h3>General Accident</h3>
+              <p>Personal accident, burglary, money, and goods in transit.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+          <a href="subclasses.html?class=liability" class="actionCard classCard" data-class="liability">
+            <div class="actionIcon">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div class="actionBody">
+              <h3>Liability</h3>
+              <p>Public, employers, and professional indemnity cover.</p>
+            </div>
+            <i class="fa-solid fa-arrow-right actionArrow"></i>
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Shared Layout + Mode Handler -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const mode = (params.get('mode') || 'new').toLowerCase();
+
+      const modeLabels = {
+        new: { headingPrefix: 'New Cover', activeNav: 'newCoverBtn' },
+        renew: { headingPrefix: 'Renew Cover', activeNav: 'renewCoverBtn' },
+        keyfacts: { headingPrefix: 'Key Facts', activeNav: 'keyFactsBtn' },
+        claim: { headingPrefix: 'Register Claim', activeNav: 'claimsBtn' }
+      };
+
+      const currentMode = modeLabels[mode] || modeLabels.new;
+
+      const pageTitleEl = document.getElementById('pageTitle');
+      const pageSubtitleEl = document.getElementById('pageSubtitle');
+      if (pageTitleEl) pageTitleEl.textContent = currentMode.headingPrefix;
+      if (pageSubtitleEl) {
+        pageSubtitleEl.textContent = 'Select a cover class to continue.';
+      }
+      document.getElementById(currentMode.activeNav)?.classList.add('active');
+
+      // Shared sidebar, mobile drawer & dropdown controls
+      const menuBar = document.getElementById('menuBar');
+      const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const profilePic = document.getElementById('profilePic');
+      const userPanel = document.getElementById('userPanel');
+
+      function openMobileDrawer() {
+        if (!menuBar) return;
+        menuBar.classList.remove('collapsed');
+        menuBar.classList.add('mobileOpen');
+        sidebarBackdrop?.classList.add('active');
+      }
+
+      function closeMobileDrawer() {
+        if (!menuBar) return;
+        menuBar.classList.remove('mobileOpen');
+        sidebarBackdrop?.classList.remove('active');
+      }
+
+      sidebarToggleBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window.innerWidth <= 900) {
+          closeMobileDrawer();
+        } else {
+          menuBar?.classList.toggle('collapsed');
+        }
+      });
+
+      mobileMenuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!menuBar || !sidebarBackdrop) return;
+        if (menuBar.classList.contains('mobileOpen')) {
+          closeMobileDrawer();
+        } else {
+          openMobileDrawer();
+        }
+      });
+
+      sidebarBackdrop?.addEventListener('click', () => {
+        closeMobileDrawer();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+          menuBar?.classList.remove('mobileOpen');
+          sidebarBackdrop?.classList.remove('active');
+        }
+      });
+
+      document.querySelectorAll('#menuBar .menuBtn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const dropdown = document.getElementById(btn.getAttribute('data-menu'));
+          if (!dropdown) return;
+
+          const isOpen = dropdown.classList.contains('open');
+          if (menuBar?.classList.contains('collapsed')) {
+            menuBar.classList.remove('collapsed');
+          }
+
+          document.querySelectorAll('#menuBar .menuDropdown').forEach((el) => el.classList.remove('open'));
+          document.querySelectorAll('#menuBar .menuBtn').forEach((el) => el.setAttribute('aria-expanded', 'false'));
+
+          if (!isOpen) {
+            dropdown.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.getElementById('sidebarLogoutBtn')?.addEventListener('click', () => {
+        document.getElementById('logoutBtn')?.click();
+      });
+
+      profilePic?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userPanel?.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (userPanel && profilePic && !userPanel.contains(e.target) && !profilePic.contains(e.target)) {
+          userPanel.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

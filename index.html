@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGI Client Self Service | Sign In</title>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/fd1376bf0b.js" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="styles/login-page.css">
+
+  <script src="scripts/login.js" defer></script>
+</head>
+<body>
+
+  <main class="mainContainer">
+    <div class="auth-card">
+
+      <!-- Brand Header -->
+      <header class="brand-header">
+        <img src="..\NGI Final\storage\no words logo.png" class="brand-logo">
+      </header>
+
+      <!-- 1. SIGN IN VIEW -->
+      <section class="auth-view" id="logincontainer">
+        <div class="view-header">
+          <h1 class="title">Welcome Back</h1>
+          <p class="subtitle">Sign in to manage your policies and claims</p>
+        </div>
+
+        <button type="button" class="google-btn" id="googleSignInBtn">
+          <svg class="google-logo-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.95z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" data-no-uppercase="true" name="emailinput" id="emailinput" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+              <i class="fa-solid fa-circle-exclamation status-icon failure-icon"></i>
+            </div>
+            <div class="error"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" name="passwordinput" id="passwordinput" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+              <button type="button" class="toggle-password" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+              <i class="fa-solid fa-circle-exclamation status-icon failure-icon"></i>
+            </div>
+            <div class="forgot-row">
+              <span class="error"></span>
+              <button type="button" class="IntResetBtn" id="IntResetBtn" onclick="resetPassword()">Forgot Password?</button>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn loginBtn" id="loginBtn">Sign In</button>
+        </form>
+
+        <footer class="auth-footer">
+          <p id="dontHavePrg">Don't have an account?</p>
+          <button type="button" class="link-btn signUpBtn" onclick="createAccout()">Create Account</button>
+        </footer>
+      </section>
+
+      <!-- 2. CREATE ACCOUNT VIEW -->
+      <section class="auth-view" id="CreateAcccontainer" style="display: none;">
+        <div class="view-header">
+          <h1 class="title">Create Account</h1>
+          <p class="subtitle">Register for NICO General online access</p>
+        </div>
+
+        <button type="button" class="google-btn" id="googleSignInBtn">
+          <svg class="google-logo-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.95z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+          </svg>
+          <span>Sign up with Google</span>
+        </button>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <form id="createform" novalidate>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" data-no-uppercase="true" name="emailinput" id="c-emailinput" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+              <i class="fa-solid fa-circle-exclamation status-icon c-failure-icon"></i>
+              <i class="fa-solid fa-circle-check status-icon c-success-icon"></i>
+            </div>
+            <div class="error c-error" id="c-email-error"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" name="passwordinput" id="c-passwordinput" placeholder="Create password (min. 6 characters)" aria-label="Create password" autocomplete="new-password" required>
+              <button type="button" class="toggle-password" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+              <i class="fa-solid fa-circle-exclamation status-icon c-failure-icon"></i>
+            </div>
+            <div class="error c-error" id="c-password-error"></div>
+          </div>
+
+          <button type="submit" class="primary-btn createAccBtn" id="createAccBtn">Create Account</button>
+        </form>
+
+        <footer class="auth-footer">
+          <p id="alreadyPrg">Already have an account?</p>
+          <button type="button" class="link-btn signInBtn" onclick="switchlogIn()">Sign In</button>
+        </footer>
+      </section>
+
+      <!-- 3. FORGOT PASSWORD VIEW -->
+      <section class="auth-view" id="forgotPasswordContainer" style="display: none;">
+        <div class="view-header">
+          <h1 class="title">Reset Password</h1>
+          <p class="subtitle">Enter your registered email to receive a reset code</p>
+        </div>
+
+        <form id="forgotform" novalidate>
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" data-no-uppercase="true" name="emailinput" id="f-emailinput" placeholder="Existing email address" aria-label="Existing email address" autocomplete="email" required>
+              <i class="fa-solid fa-circle-exclamation status-icon f-failure-icon"></i>
+            </div>
+            <div class="f-error"></div>
+          </div>
+
+          <button type="submit" class="primary-btn resetBtn" id="resetBtn">Send Reset Code</button>
+        </form>
+
+        <footer class="auth-footer">
+          <p id="rememberPrg">Remember your password?</p>
+          <button type="button" class="link-btn signInBtn" onclick="fswitchlogIn()">Back to Sign In</button>
+        </footer>
+      </section>
+
+      <!-- 4. UPDATE PASSWORD (OTP) VIEW -->
+      <section class="auth-view" id="updatePasswordContainer" style="display: none;">
+        <div class="view-header">
+          <h1 class="title">Verify &amp; Update</h1>
+          <p class="subtitle" id="checkEmail">Enter the 6-digit code sent to your email</p>
+        </div>
+
+        <form id="updateform" novalidate>
+          <div class="form-group">
+            <div class="otp-group">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 1">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 2">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 3">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 4">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 5">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 6">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" name="passwordinput" id="u-passwordinput" placeholder="New password" aria-label="New password" autocomplete="new-password" required>
+              <button type="button" class="toggle-password" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+              <i class="fa-solid fa-circle-exclamation status-icon f-failure-icon"></i>
+            </div>
+            <div class="f-error"></div>
+          </div>
+
+          <button type="submit" class="primary-btn resetBtn" id="pResetBtn">Set New Password</button>
+        </form>
+
+        <footer class="auth-footer">
+          <button type="button" class="link-btn signInBtn" onclick="uSwitchlogIn()">Back to Sign In</button>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loadingAnimation" id="loadingAnimation">
+    <div class="loader-backdrop">
+      <div class="general">
+        <span>N</span><span>I</span><span>C</span><span>O</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

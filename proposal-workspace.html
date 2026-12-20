@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal &amp; Transaction Workspace | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/proposal-workspace.css">
+  <link rel="stylesheet" href="styles/motor-quote-form.css">
+  <script defer src="scripts/proposal-workspace.js"></script>
+  <script defer src="scripts/motor-quote.js"></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance">
+      </a>
+    </div>
+
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar (collapsed by default on desktop) -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem active" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-file-circle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Workspace Main Area -->
+    <main class="workspaceMain" id="workspaceMain">
+        
+      <!-- Sticky Workspace Header -->
+      <div class="workspaceTopBar">
+        <a
+            href="cover-classes.html?mode=new"
+            class="backClassesBtn"
+            id="backToClassesBtn"
+            aria-label="Back to insurance classes"
+            >
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Classes</span>
+        </a>
+     
+        <!-- Account Number Input + Accounts Link -->
+        <div class="accountBar">
+        <input
+            type="text"
+            id="accountNumberInput"
+            class="lookupInput"
+            placeholder="Enter valid account number"
+            title="Enter valid account number"
+            aria-label="Account number"
+            autocomplete="off"
+        >
+        <a href="accounts.html" class="accountsLinkBtn" id="accountsLinkBtn" aria-label="Open Accounts page" data-tooltip="View all accounts">
+            <i class="fa-solid fa-user-group"></i>
+        </a>
+        </div>
+
+        <!-- Workspace Activity Modes -->
+        <div class="modeSwitchGroup" role="tablist" aria-label="Workspace Mode">
+          <button type="button" class="modeBtn active" data-mode="get-quote" role="tab" aria-selected="true">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Get Quote</span>
+          </button>
+          <button type="button" class="modeBtn" data-mode="request-quote" role="tab" aria-selected="false">
+            <i class="fa-solid fa-file-signature"></i>
+            <span>Request Quote</span>
+          </button>
+          <button type="button" class="modeBtn" data-mode="register-transaction" role="tab" aria-selected="false">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Register</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Scrollable Workspace Body -->
+      <div class="workspaceScroll" id="workspaceScroll">
+        <!-- Main action content renders here -->
+        <div id="motorQuoteForm" class="motorQuoteForm">
+
+
+          <div class="guideWrapper">
+            <div class="quoteToolbar">
+              <button
+                type="button"
+                class="guideToggleBtn"
+                id="guideToggleBtn"
+                aria-expanded="false"
+                aria-controls="motorGuidePanel"
+              >
+                <i class="fa-brands fa-readme" aria-hidden="true"></i>
+                <span>Guide</span>
+                <i class="fa-solid fa-chevron-down guideChevron" aria-hidden="true"></i>
+              </button>
+
+              <div class="contextCounter" id="contextCounter" aria-live="polite">
+                <span class="counterLabel" id="labels">Vehicle:</span>
+                <span class="counterValue" id="counts">1 of 1</span>
+              </div>
+              
+            </div>
+
+            <section class="guideBanner" id="motorGuidePanel" aria-hidden="true">
+              <div class="guideNotices">
+                <div class="guideNoticeItem">
+                  <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                  <span><strong>You can add up to 10 vehicles</strong> per quotation.</span>
+                </div>
+                <div class="guideNoticeItem">
+                  <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                  <span>Get Instant quotes for <strong>Third Party</strong> cover; <strong>Request Quote</strong> for <strong>Comprehensive</strong>.</span>
+                </div>
+              </div>
+
+              <div class="guideCategoryGrid">
+                <div class="guideCategoryCard">
+                  <h3>Private</h3>
+                  <p>Personal use vehicles (excluding 3 seater pickups, lorries, trucks, vans, minibuses).</p>
+                </div>
+                <div class="guideCategoryCard">
+                  <h3>Commercial &ndash; Own Use</h3>
+                  <p>All vehicles used to support your business/personal activities, <strong>not for hire</strong>.</p>
+                </div>
+                <div class="guideCategoryCard">
+                  <h3>Commercial &ndash; Hire &amp; Reward</h3>
+                  <p>Paid transport or rental (e.g. taxis, buses, delivery/hired vehicles).</p>
+                </div>
+                <div class="guideCategoryCard">
+                  <h3>Commercial &ndash; Special Types</h3>
+                  <p>Specialised machinery (e.g. tractors, harvesters, forestry &amp; construction gear).</p>
+                </div>
+              </div>
+            </section>
+           </div>
+
+            <!-- Core Vehicle Details -->
+            <div class="fieldGrid3">
+                <div class="quotationDiv">
+                <label for="vModel">Make &amp; Model</label>
+                <input type="text" name="model" id="vModel" placeholder="e.g. Toyota Hilux" maxlength="20">
+                </div>
+
+                <div class="quotationDiv">
+                <label for="regNumber">Registration Number</label>
+                <input type="text" name="regNumber" id="regNumber" placeholder="e.g. BL 1234">
+                </div>
+
+                <div class="quotationDiv">
+                <label for="vehicleBrand">Vehicle Brand</label>
+                <select id="vehicleBrand" name="vehicleBrand">
+                    <option value="" selected disabled>Select brand</option>
+                    <option value="germany">Germany</option>
+                    <option value="non_germany">Non Germany</option>
+                </select>
+                </div>
+            </div>
+
+            <div class="fieldGrid3">
+                <div class="quotationDiv">
+                <label for="vehicleCategory">Vehicle Category</label>
+                <select id="vehicleCategory" name="vehicleCategory">
+                    <option value="" selected disabled>Select category</option>
+                    <option value="private">Private</option>
+                    <option value="commercialownuse">Commercial - Own Use</option>
+                    <option value="commercialhr">Commercial - Hire</option>
+                    <option value="commercialspecial">Commercial - Special</option>
+                </select>
+                </div>
+
+                <div class="quotationDiv">
+                <label for="coverType">Cover Type</label>
+                <select id="coverType">
+                    <option value="">Select category first</option>
+                </select>
+                </div>
+
+                <div class="quotationDiv">
+                <label for="coverPeriod">Cover Period</label>
+                <select name="coverPeriod" id="coverPeriod">
+                    <option value="">Select cover type first</option>
+                </select>
+                </div>
+            </div>
+
+            <div class="fieldGrid3">
+                <div class="quotationDiv" id="yearOfmake">
+                <label for="makeYear">Year of Make</label>
+                <input type="number" name="makeYear" id="makeYear" min="1900" step="1" placeholder="e.g. 2018">
+                </div>
+
+                <div class="quotationDiv" id="seats">
+                <label for="noSeats">Number of Seats</label>
+                <input type="number" name="noSeats" id="noSeats" min="1" placeholder="e.g. 5">
+                </div>
+
+                <div class="quotationDiv" id="vValue">
+                <label for="value">Vehicle Value</label>
+                <input type="text" name="value" id="value" inputmode="numeric" placeholder="e.g. 25,000,000">
+                </div>
+            </div>
+
+            <!-- Customise Toggle -->
+            <div class="toggleCustom" id="toggleCustom" style="display: none;">
+                <label for="customToggle" class="toggleLabel">Customize Quote</label>
+                <input type="checkbox" id="customToggle" class="toggleSwitch">
+            </div>
+
+            <!-- Custom Rates & Discounts -->
+            <div id="quotationForm2" class="customSection" style="display: none;">
+                <div class="fieldGrid3">
+                <div class="quotationDiv" id="customRateDiv">
+                    <label for="customRate">Rate (%)</label>
+                    <input type="text" id="customRate" inputmode="decimal" placeholder="e.g. 4.5">
+                </div>
+
+                <div class="quotationDiv">
+                    <label for="basicDiscount">Discount on Basic</label>
+                    <input type="text" id="basicDiscount" inputmode="decimal" placeholder="0">
+                </div>
+
+                <div class="quotationDiv">
+                    <label for="totalDiscount">Discount on Total</label>
+                    <input type="text" id="totalDiscount" inputmode="decimal" placeholder="0">
+                </div>
+                </div>
+            </div>
+
+            <!-- Optional Features & Liability Limits -->
+            <div id="quotationForm3" class="customSection" style="display: none;">
+                <p class="sectionHint" id="notice1">
+                You may include optional features if required; any added feature(s) will attract extra premium.
+                </p>
+
+                <div class="optionGrid4">
+                <label class="optionTile" id="stickerOption" for="includeStickers">
+                    <input id="includeStickers" type="checkbox" checked>
+                    <span>Include Disc Stickers</span>
+                </label>
+
+                <label class="optionTile" id="trailerOption" for="includeTrailer">
+                    <input id="includeTrailer" type="checkbox">
+                    <span>Include Trailer</span>
+                </label>
+
+                <label class="optionTile" id="passengerOption" for="passengerLiability">
+                    <input id="passengerLiability" type="checkbox">
+                    <span>Passenger Liability</span>
+                </label>
+
+                <label class="optionTile" id="geoExtension" for="geoExtensionCheck">
+                    <input id="geoExtensionCheck" type="checkbox">
+                    <span>Geo Extension</span>
+                </label>
+                </div>
+
+                <p class="sectionHint" id="notice2">
+                You may increase the pre-provided third-party and legal liability limits for extra premium.
+                </p>
+
+                <div class="fieldGrid3">
+                <div class="quotationDiv">
+                    <label for="bodilyInjury">Bodily Injury / Death</label>
+                    <input id="bodilyInjury" type="text" inputmode="numeric" placeholder="Select cover type first...">
+                </div>
+
+                <div class="quotationDiv">
+                    <label for="propertyDamage">Property Damage</label>
+                    <input id="propertyDamage" type="text" inputmode="numeric" placeholder="Select cover type first...">
+                </div>
+
+                <div class="quotationDiv">
+                    <label for="lossOfUse">Loss of Use</label>
+                    <input id="lossOfUse" type="text" inputmode="numeric" placeholder="Select cover type first...">
+                </div>
+                </div>
+
+                <div class="fieldGrid2">
+                <div class="quotationDiv">
+                    <label for="legalDefense">Legal Defense</label>
+                    <input id="legalDefense" type="text" inputmode="numeric" placeholder="Select cover type first...">
+                </div>
+
+                <div class="quotationDiv">
+                    <label for="partyParty">Party and Party Cost</label>
+                    <input id="partyParty" type="text" inputmode="numeric" placeholder="Select cover type first...">
+                </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Row Actions & Generate -->
+            <div class="quoteActionsBar">
+
+              <div id="quotePagination" class="pagination"></div>
+
+            
+              <div class="bottomNavigation" id="bottomNavigation">
+              <button type="button" id="deleteBtn" class="rowActionBtn dangerBtn">
+                  <i class="fa-regular fa-trash-can"></i>
+                  <span>Delete</span>
+              </button>
+              <button type="button" id="duplicateBtn" class="rowActionBtn duplicateBtn">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Duplicate</span>
+              </button>
+              <button type="button" id="addBtn" class="rowActionBtn addBtn">
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Add</span>
+              </button>
+              </div>
+
+              <div class="genQuoteContainer" id="genQuoteContainer">
+              <button type="button" class="genQuoteBtn" id="genQuoteBtn">
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                  <span>Generate</span>
+              </button>
+              </div>
+            </div>
+
+          </div>
+      </div>
+
+
+      <!-- Sticky Bottom Navigation & Counter Dock -->
+      <footer class="workspaceDock" aria-label="Item Navigation">
+        <button type="button" class="dockBtn dockPrev" id="prevStepBtn" disabled>
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Prev</span>
+        </button>
+
+        <button type="button" class="dockBtn dockNext" id="nextStepBtn">
+          <span>Next</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+
+</body>
+</html>

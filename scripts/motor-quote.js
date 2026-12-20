@@ -703,6 +703,60 @@ function validateForm(currentYear = new Date().getFullYear()) {
 }
 
 /**
+ * Renders a compact numbered window for the saved vehicles around currentIndex.
+ * The buttons remain display-only until vehicle switching is implemented.
+ */
+function renderVehiclePagination() {
+  const paginationEl = document.getElementById('quotePagination');
+  if (!paginationEl) return;
+
+  paginationEl.replaceChildren();
+
+  const savedIndexes = vehicles.reduce((indexes, vehicle, index) => {
+    if (vehicle) indexes.push(index);
+    return indexes;
+  }, []);
+
+  const maxVisibleButtons = window.matchMedia('(max-width: 680px)').matches ? 5 : 7;
+  const visibleCount = Math.min(maxVisibleButtons, savedIndexes.length);
+  const currentPosition = Math.max(0, savedIndexes.indexOf(currentIndex));
+  const startPosition = Math.max(
+    0,
+    Math.min(currentPosition - 1, savedIndexes.length - visibleCount)
+  );
+  const endPosition = startPosition + visibleCount;
+
+  const appendEllipsis = () => {
+    const ellipsis = document.createElement('span');
+    ellipsis.className = 'pageEllipsis';
+    ellipsis.setAttribute('aria-hidden', 'true');
+    ellipsis.textContent = '...';
+    paginationEl.appendChild(ellipsis);
+  };
+
+  if (startPosition > 0) appendEllipsis();
+
+  savedIndexes.slice(startPosition, endPosition).forEach((index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(index + 1);
+    button.disabled = true;
+    button.setAttribute('aria-label', `Vehicle ${index + 1}`);
+
+    if (index === currentIndex) {
+      button.classList.add('active');
+      button.setAttribute('aria-current', 'page');
+    }
+
+    paginationEl.appendChild(button);
+  });
+
+  if (endPosition < savedIndexes.length) appendEllipsis();
+}
+
+window.addEventListener('resize', renderVehiclePagination);
+
+/**
  * Clears hidden optional sections, runs batch validation across all required
  * vehicle fields, and persists the normalized vehicle record into
  * `vehicles[currentIndex]`.
@@ -786,10 +840,7 @@ function saveForm(callback) {
     };
 
     vehicles[currentIndex] = savedVehicle;
-
-    if (typeof renderVehiclePagination === 'function') {
-      renderVehiclePagination();
-    }
+    renderVehiclePagination();
 
     if (typeof callback === 'function') {
       callback(savedVehicle);

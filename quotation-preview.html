@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles/quotation-preview.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase/auth.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script defer src="scripts/quotation-preview.js"></script>
 </head>
 <body data-auth-required="true" hidden>
@@ -47,7 +48,12 @@
         </div>
       </div>
 
-      <h1 class="quotationTitle" id="quoteTitle">Motor Vehicle Quotation</h1>
+      <div class="quoteOwnerContainer" id="quoteOwnerContainer">
+        <div id="ourRef">Our Ref:</div>
+        <div id="currentDate"></div>
+        <div>Dear Valued Customer,</div>
+        <div><span id="quoteSubject"></span></div>
+      </div>
 
       <section id="privateContainer" class="quoteCategory" hidden>
         <h2 class="mainHeading">Motor Private</h2>
@@ -70,7 +76,7 @@
                 <th data-key="geoExtension">Geo Extension</th>
                 <th data-key="discount">Discount</th>
                 <th data-key="vat">VAT</th>
-                <th data-key="levy">Levy (3%)</th>
+                <th data-key="levy">Levy</th>
                 <th data-key="totalPremium">Total Premium</th>
               </tr>
             </thead>
@@ -90,9 +96,9 @@
               <caption>Third Party Liability Limits</caption>
               <thead><tr class="subHeads">
                 <th class="vehicleCol">Vehicle No.</th>
-                <th>Third Party Death &amp; Bodily Injury</th>
-                <th>Third Party Property Damage</th>
-                <th>Third Party Loss of Use</th>
+                <th>Death &amp; Bodily Injury</th>
+                <th>Property Damage</th>
+                <th>Loss of Use</th>
               </tr></thead>
               <tbody></tbody>
             </table>
@@ -110,11 +116,11 @@
           </div>
           <div class="quoteTableScroll">
             <table class="detailTable privateExcessTable">
-              <caption>Excess Applicable</caption>
+              <caption>Excess Applicable (Own Damage)</caption>
               <thead><tr class="subHeads">
                 <th class="vehicleCol">Vehicle No.</th>
-                <th>Own Damage - Partial Loss</th>
-                <th>Own Damage - Total Loss</th>
+                <th>Partial Loss</th>
+                <th>Total Loss</th>
                 <th>Glass Contribution</th>
                 <th>Theft of Whole Vehicle</th>
               </tr></thead>
@@ -145,7 +151,7 @@
                 <th data-key="geoExtension">Geo Extension</th>
                 <th data-key="discount">Discount</th>
                 <th data-key="vat">VAT</th>
-                <th data-key="levy">Levy (3%)</th>
+                <th data-key="levy">Levy</th>
                 <th data-key="totalPremium">Total Premium</th>
               </tr>
             </thead>
@@ -165,9 +171,9 @@
               <caption>Third Party Liability Limits</caption>
               <thead><tr class="subHeads">
                 <th class="vehicleCol">Vehicle No.</th>
-                <th>Third Party Death &amp; Bodily Injury</th>
-                <th>Third Party Property Damage</th>
-                <th>Third Party Loss of Use</th>
+                <th>Death &amp; Bodily Injury</th>
+                <th>Property Damage</th>
+                <th>Loss of Use</th>
               </tr></thead>
               <tbody></tbody>
             </table>
@@ -185,11 +191,11 @@
           </div>
           <div class="quoteTableScroll">
             <table class="detailTable commercialExcessTable">
-              <caption>Excess Applicable</caption>
+              <caption>Excess Applicable (Own Damage)</caption>
               <thead><tr class="subHeads">
                 <th class="vehicleCol">Vehicle No.</th>
-                <th>Own Damage - Partial Loss</th>
-                <th>Own Damage - Total Loss</th>
+                <th>Partial Loss</th>
+                <th>Total Loss</th>
                 <th>Glass Contribution</th>
                 <th>Theft of Whole Vehicle</th>
               </tr></thead>
@@ -200,10 +206,7 @@
       </section>
 
       <p class="grandTotal" id="grandTotal"></p>
-      <p class="quotationNote">
-        We look forward to your confirmation of cover and premium payment. This quotation is not evidence
-        of insurance; cover is subject to confirmation by NICO General Insurance.
-      </p>
+
     </article>
   </main>
 </body>

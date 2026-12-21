@@ -109,10 +109,14 @@ body[hidden] {
   font-size: 14px;
   line-height: 1.5;
   text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .quotation {
-  width: min(100%, 1500px);
+  width: fit-content;
+  min-width: min(600px, 100%);
+  max-width: 100%;
   margin: 0 auto;
   padding: 28px clamp(12px, 3vw, 40px) 48px;
   background: #ffffff;
@@ -123,6 +127,36 @@ body[hidden] {
   color: #12376a;
   font-size: 19px;
   text-align: center;
+}
+
+.quoteOwnerContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 14px;
+}
+
+.quoteOwnerContainer #ourRef {
+  font-weight: 600;
+}
+
+.quoteOwnerContainer #currentDate {
+  font-style: italic;
+  text-align: right;
+}
+
+.quoteOwnerContainer > div:nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.quoteOwnerContainer #quoteSubject {
+  color: #12376a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .quotationHeader {
@@ -176,7 +210,6 @@ body[hidden] {
 .mainHeading {
   margin: 0 0 10px;
   padding: 9px 12px;
-  border-left: 5px solid #28a3f2;
   background: #eaf3fb;
   color: #12376a;
   font-size: 16px;
@@ -184,7 +217,8 @@ body[hidden] {
 }
 
 .quoteTableScroll {
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
   margin: 0 0 16px;
   overflow-x: auto;
@@ -214,7 +248,7 @@ body[hidden] {
 .premiumTable,
 .detailTable {
   width: max-content;
-  min-width: 100%;
+  min-width: 600px;
   border-collapse: separate;
   border-spacing: 0;
   background: transparent;
@@ -240,8 +274,7 @@ body[hidden] {
   border-right: 0;
 }
 
-.premiumTable thead th,
-.detailTable thead th {
+.premiumTable thead th {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -256,9 +289,26 @@ body[hidden] {
   vertical-align: bottom;
 }
 
+
+
+.detailTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-width: 88px;
+  max-width: 170px;
+  background: transparent;
+  color: #12376a;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
+}
+
 .premiumTable thead th[data-key="_index"] {
   min-width: 42px;
-  text-align: center;
+  text-align: left;
 }
 
 .premiumTable tbody td,
@@ -303,15 +353,43 @@ body[hidden] {
   text-align: right;
 }
 
+.premiumTable .numeric {
+  text-align: left;
+}
+
 .quoteDetailGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 600px;
+  width: min(600px, 100%);
+  max-width: 600px;
   gap: 12px;
   align-items: start;
   margin-top: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: #94a3b8 #eef2f7;
+  scrollbar-width: thin;
+}
+
+.quoteDetailGrid::-webkit-scrollbar {
+  height: 10px;
+}
+
+.quoteDetailGrid::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+
+.quoteDetailGrid::-webkit-scrollbar-thumb {
+  border: 2px solid #eef2f7;
+  border-radius: 8px;
+  background: #94a3b8;
 }
 
 .quoteDetailGrid .quoteTableScroll {
+  width: 600px;
+  max-width: none;
+  overflow: visible;
   margin-bottom: 0;
 }
 
@@ -322,6 +400,16 @@ body[hidden] {
   font-weight: 700;
   text-align: left;
   caption-side: top;
+}
+
+.detailTable {
+  width: 600px;
+  table-layout: auto;
+}
+
+.detailTable tbody td {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .detailTable thead th {
@@ -438,14 +526,22 @@ body[hidden] {
 
 @page {
   size: landscape;
-  margin: 12mm;
+  margin: 10mm;
 }
 
 @media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   html,
   body {
     width: auto;
     min-width: 0;
+    color: #172033;
     background: #ffffff;
   }
 
@@ -464,34 +560,65 @@ body[hidden] {
     width: auto;
     margin: 0;
     padding: 0;
-    background: transparent;
+    background: #ffffff;
+  }
+
+  .quotelogoContainer,
+  .quoteOwnerContainer {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .quoteTableScroll {
     overflow: visible;
-    border: 0;
-    border-radius: 0;
+    border: 1px solid #d5deea;
+    border-radius: 4px;
+    background: transparent;
   }
 
   .premiumTable,
   .detailTable {
     width: 100%;
     min-width: 0;
-    table-layout: auto;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  .premiumTable thead,
+  .detailTable thead {
+    display: table-header-group;
+  }
+
+  .premiumTable tr,
+  .detailTable tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .premiumTable th,
   .premiumTable td,
   .detailTable th,
   .detailTable td {
-    padding: 4px;
-    font-size: 8pt;
+    padding: 4px 5px;
+    font-size: 7.5pt;
+    line-height: 1.25;
   }
 
   .premiumTable thead th,
   .detailTable thead th {
     position: static;
+    min-width: 0;
     max-width: none;
+  }
+
+  .premiumTable thead th {
+    background: #12376a !important;
+    color: #ffffff !important;
+  }
+
+  .detailTable caption {
+    background: #eaf3fb !important;
+    color: #12376a !important;
   }
 
   .premiumTable tbody td,
@@ -502,11 +629,24 @@ body[hidden] {
 
   .quoteCategory {
     break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  #privateContainer:not([hidden]) + #commercialContainer:not([hidden]) {
+    break-before: page;
+    page-break-before: always;
   }
 
   .mainHeading,
   .detailTable caption {
     break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .grandTotal,
+  .quotationNote {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
@@ -578,4 +718,118 @@ body[hidden] {
   .addressContainer p:first-child {
     font-size: 11px;
   }
+}
+
+.quotation.pdfExport {
+  width: fit-content;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.quotation.pdfExport .quotelogoContainer,
+.quotation.pdfExport .quoteOwnerContainer {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.quotation.pdfExport .quoteTableScroll {
+  width: fit-content;
+  max-width: none;
+  overflow: visible;
+  border: 1px solid #d5deea;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.quotation.pdfExport .premiumTable,
+.quotation.pdfExport .detailTable {
+  border-collapse: collapse;
+}
+
+.quotation.pdfExport .premiumTable {
+  width: max-content;
+  min-width: 600px;
+  table-layout: auto;
+}
+
+.quotation.pdfExport .detailTable {
+  width: fit-content;
+  max-width: 600px;
+  min-width: 0;
+  table-layout: auto;
+}
+
+.quotation.pdfExport .quoteDetailGrid .quoteTableScroll {
+  width: 600px;
+  max-width: none;
+}
+
+.quotation.pdfExport .quoteDetailGrid {
+  width: 600px;
+  max-width: none;
+  overflow: visible;
+}
+
+.quotation.pdfExport .detailTable {
+  width: 600px;
+  min-width: 600px;
+}
+
+.quotation.pdfExport .premiumTable thead,
+.quotation.pdfExport .detailTable thead {
+  display: table-header-group;
+}
+
+.quotation.pdfExport .premiumTable tr,
+.quotation.pdfExport .detailTable tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.quotation.pdfExport .premiumTable th,
+.quotation.pdfExport .premiumTable td,
+.quotation.pdfExport .detailTable th,
+.quotation.pdfExport .detailTable td {
+  padding: 4px 5px;
+  font-size: 7.5pt;
+  line-height: 1.25;
+}
+
+.quotation.pdfExport .premiumTable thead th,
+.quotation.pdfExport .detailTable thead th {
+  position: static;
+  min-width: 0;
+  max-width: none;
+}
+
+.quotation.pdfExport .premiumTable thead th {
+  background: #12376a;
+  color: #ffffff;
+}
+
+.quotation.pdfExport .premiumTable tbody td,
+.quotation.pdfExport .detailTable tbody td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.quotation.pdfExport .quoteCategory {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.quotation.pdfExport #privateContainer:not([hidden]) + #commercialContainer:not([hidden]) {
+  break-before: page;
+  page-break-before: always;
+}
+
+.quotation.pdfExport .mainHeading,
+.quotation.pdfExport .detailTable caption,
+.quotation.pdfExport .grandTotal,
+.quotation.pdfExport .quotationNote {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }

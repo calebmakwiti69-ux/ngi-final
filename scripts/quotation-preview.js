@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const quoteUrl = `proposal-workspace.html?mode=${encodeURIComponent(mode)}`;
 
   if (backToQuoteBtn) backToQuoteBtn.href = quoteUrl;
-  downloadQuoteBtn?.addEventListener('click', () => window.print());
+  downloadQuoteBtn?.addEventListener('click', downloadQuotationPdf);
 
   const premiumColumns = [
     { key: '_index', label: '#' },
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { key: 'totalPremium', label: 'Total Premium', format: 'money' },
   ];
   const alwaysVisibleColumns = new Set([
-    '_index', 'vehicleModel', 'regNumber', 'cover', 'sumInsured',
+    '_index', 'vehicleModel', 'regNumber', 'cover',
     'basicPremium', 'totalPremium',
   ]);
   const coverLabels = {
@@ -44,6 +44,88 @@ document.addEventListener('DOMContentLoaded', () => {
   function setStatus(message, visible = true) {
     statusMessage.textContent = message;
     statusMessage.hidden = !visible;
+  }
+
+  async function downloadQuotationPdf() {
+    if (typeof window.html2pdf !== 'function') {
+      setStatus('PDF download is unavailable. Please reload the page and try again.');
+      return;
+    }
+
+    const originalWidth = quotation.style.width;
+    downloadQuoteBtn.disabled = true;
+    quotation.classList.add('pdfExport');
+    setStatus('Preparing your quotation PDF...');
+
+    try {
+      const tables = [...quotation.querySelectorAll('table')];
+      const visibleTables = tables.filter((table) => table.getClientRects().length > 0);
+      const largestTableWidth = visibleTables.length
+        ? Math.max(...visibleTables.map((table) => table.scrollWidth))
+        : 0;
+      const contentWidth = Math.ceil(Math.max(quotation.scrollWidth, largestTableWidth));
+      quotation.style.width = `${contentWidth}px`;
+
+      const totalRows = tables.length
+        ? Math.max(...tables.map((table) => table.querySelectorAll('tr').length))
+        : 0;
+      const a4WidthPx = (210 * 3.78) - 20;
+      const useA3Height = largestTableWidth > a4WidthPx ||
+        totalRows > 14 ||
+        quotation.scrollHeight > 1200;
+      const margins = [5, 10, 5, 10];
+      const contentWidthMm = (contentWidth * 25.4) / 96;
+      const pageWidthMm = Math.max(
+        210,
+        Math.ceil((contentWidthMm + margins[1] + margins[3] + 2) * 10) / 10,
+      );
+      const pageHeightMm = useA3Height ? 420 : 297;
+      const orientation = pageWidthMm > pageHeightMm ? 'landscape' : 'portrait';
+      const datePart = new Date().toISOString().slice(0, 10);
+      const options = {
+        margin: margins,
+        filename: `NGI-Motor-Vehicle-Quotation-${datePart}.pdf`,
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: Math.max(document.documentElement.scrollWidth, contentWidth),
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: [pageWidthMm, pageHeightMm],
+          orientation,
+          compress: true,
+        },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: [
+            '.quotelogoContainer',
+            '.quoteOwnerContainer',
+            '.mainHeading',
+            '.premiumTable tr',
+            '.detailTable tr',
+            '.detailTable caption',
+            '.grandTotal',
+            '.quotationNote',
+          ],
+        },
+      };
+
+      await window.html2pdf().set(options).from(quotation).save();
+      setStatus('', false);
+    } catch (error) {
+      console.error('Unable to download the quotation PDF:', error);
+      const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
+      setStatus(`Unable to download the quotation PDF: ${message}`);
+    } finally {
+      quotation.classList.remove('pdfExport');
+      quotation.style.width = originalWidth;
+      downloadQuoteBtn.disabled = false;
+    }
   }
 
   function numberValue(value) {
@@ -133,7 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
       column.key,
       alwaysVisibleColumns.has(column.key) || vehicles.some((vehicle) => {
         const value = getPremiumValue(vehicle, column.key);
-        return value != null && value !== '' && value !== 0;
+        if (value == null || value === '') return false;
+        if (column.format === 'money' || column.format === 'percent') {
+          return numberValue(value) !== 0;
+        }
+        return true;
       }),
     ]));
   }
@@ -281,14 +367,32 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('privateContainer').hidden = true;
     document.getElementById('commercialContainer').hidden = true;
 
-    document.getElementById('quoteTitle').textContent = 'Motor Vehicle Quotation';
+    document.getElementById('quoteSubject').textContent = 'Motor Vehicle Quotation for Caleb Makwiti';
     document.getElementById('grandTotal').textContent =
-      `Grand Total Premium Payable: MK ${formatMoney(result.totals.premiumPayable)}`;
+      `Total Premium Payable: MK ${formatMoney(result.totals.premiumPayable)}`;
 
     groupVehicles(result.vehicles, quote.vehicles).forEach(renderGroup);
     quotation.hidden = false;
     if (downloadQuoteBtn) downloadQuoteBtn.disabled = false;
     setStatus('', false);
+  }
+
+  async function getFunctionErrorMessage(error) {
+    const response = error?.context;
+    if (response && typeof response.clone === 'function' && Number.isFinite(response.status)) {
+      const body = await response.clone().text();
+      if (!body) return `HTTP ${response.status}`;
+
+      try {
+        const payload = JSON.parse(body);
+        const detail = payload?.message || payload?.error || payload?.details || payload?.hint;
+        return `HTTP ${response.status}: ${detail || body}`;
+      } catch {
+        return `HTTP ${response.status}: ${body}`;
+      }
+    }
+
+    return error instanceof Error ? error.message : 'An unexpected error occurred.';
   }
 
   function isValidPremiumResult(result, expectedVehicleCount) {
@@ -375,7 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderQuotation(quote, data);
     } catch (error) {
       console.error('Unable to calculate or render the quotation:', error);
-      const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
+      const message = await getFunctionErrorMessage(error);
       setStatus(`Unable to prepare the quotation: ${message}`);
     }
   }

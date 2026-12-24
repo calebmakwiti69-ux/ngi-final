@@ -774,29 +774,41 @@ function saveAllVehiclesForQuote() {
 }
 
 /**
- * Marks the current validated quote as ready for the standalone preview page.
+ * Validates the current vehicles, then generates and displays their quotation.
  */
-function saveGeneratedQuote() {
+async function saveGeneratedQuote() {
   if (!saveAllVehiclesForQuote()) return;
   if (!saveMotorQuoteDraft()) return;
 
+  const generateButton = document.getElementById('genQuoteBtn');
+  if (generateButton) generateButton.disabled = true;
+  setQuoteNavigationState(false);
+
   try {
-    sessionStorage.setItem(GENERATED_QUOTE_KEY, JSON.stringify({
+    const generatedQuote = {
       vehicles,
       mode: currentMode,
       generatedAt: new Date().toISOString(),
-    }));
-    setQuoteNavigationState(true);
-    showInfo('Quote Details Saved. Continue To Preview Your Premium Tables.');
+    };
+    sessionStorage.setItem(GENERATED_QUOTE_KEY, JSON.stringify(generatedQuote));
+
+    if (!window.quotationPreview?.generateQuote) {
+      throw new Error('Quotation preview is unavailable. Please reload and try again.');
+    }
+
+    const generated = await window.quotationPreview.generateQuote(generatedQuote);
+    setQuoteNavigationState(generated);
   } catch (error) {
     console.error('Unable to save the generated quote:', error);
     setQuoteNavigationState(false);
     showInfo('Unable To Save Quote Details. Please Try Again.', 'error');
+  } finally {
+    if (generateButton) generateButton.disabled = false;
   }
 }
 
 /**
- * Loads generated quote state and binds the quote-step dock navigation.
+ * Loads generated quote state and binds in-workspace quotation navigation.
  */
 function initializeQuoteNavigation() {
   const previousButton = document.getElementById('prevStepBtn');
@@ -827,7 +839,7 @@ function initializeQuoteNavigation() {
 
   nextButton?.addEventListener('click', () => {
     if (!quoteGenerated || !saveMotorQuoteDraft()) return;
-    window.location.assign(`quotation-preview.html?mode=${encodeURIComponent(currentMode)}`);
+    window.quotationPreview?.openSavedQuote();
   });
 
   document.addEventListener('input', (event) => {
@@ -842,47 +854,7 @@ function initializeQuoteNavigation() {
   });
 }
 
-let workspaceToastTimer = null;
 let pendingConfirmationAction = null;
-
-/**
- * Displays an accessible in-page toast instead of a browser alert.
- */
-function showInfo(message, type = 'info') {
-  const toast = document.getElementById('workspaceToast');
-  const icon = document.getElementById('workspaceToastIcon');
-  const title = document.getElementById('workspaceToastTitle');
-  const messageEl = document.getElementById('workspaceToastMessage');
-  if (!toast || !icon || !title || !messageEl) {
-    throw new Error('Workspace notification elements are unavailable.');
-  }
-
-  const isError = type === 'error';
-  title.textContent = isError ? 'Something Went Wrong' : 'Notice';
-  messageEl.textContent = String(message);
-  const iconElement = document.createElement('i');
-  iconElement.className = `fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-info'}`;
-  icon.replaceChildren(iconElement);
-  toast.classList.toggle('isError', isError);
-  toast.hidden = false;
-
-  window.clearTimeout(workspaceToastTimer);
-  workspaceToastTimer = window.setTimeout(() => {
-    toast.hidden = true;
-  }, isError ? 6500 : 4500);
-}
-
-/**
- * Dismisses the toast and clears its pending automatic-dismiss timer.
- */
-function dismissWorkspaceToast() {
-  const toast = document.getElementById('workspaceToast');
-  if (!toast) return;
-
-  window.clearTimeout(workspaceToastTimer);
-  workspaceToastTimer = null;
-  toast.hidden = true;
-}
 
 /**
  * Opens a custom modal for actions that require explicit user confirmation.
@@ -929,8 +901,6 @@ function resolveWorkspaceConfirmation(confirmed) {
  * Binds notification dismissal and confirmation controls once the page is ready.
  */
 function initializeWorkspaceNotifications() {
-  document.getElementById('workspaceToastDismiss')?.addEventListener('click', dismissWorkspaceToast);
-
   const dialog = document.getElementById('workspaceConfirmDialog');
   if (!(dialog instanceof HTMLDialogElement)) {
     throw new Error('Workspace confirmation dialog is unavailable.');
@@ -1242,9 +1212,6 @@ function renderVehiclePagination() {
   });
 
   if (endPosition < vehicles.length) appendEllipsis();
-
-  const countsEl = document.getElementById('counts');
-  if (countsEl) countsEl.textContent = `${currentIndex + 1} of ${vehicles.length}`;
 
   const addButton = document.getElementById('addBtn');
   const duplicateButton = document.getElementById('duplicateBtn');

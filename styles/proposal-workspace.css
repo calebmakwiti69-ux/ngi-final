@@ -16,11 +16,11 @@
   z-index: 25;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 10px 24px;
+  padding: 12px 28px;
   display: grid;
-  grid-template-columns: auto minmax(200px, 1fr) auto;
+  grid-template-columns: auto minmax(280px, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
 }
 
 .workspaceTopBar.quotationPreviewTopBar {
@@ -154,19 +154,6 @@
   line-height: 1.5;
 }
 
-.workspaceDock {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  padding: 5px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 /* ==========================================================================
    2. Top Bar Controls (Back Link, Account Lookup & Mode Switcher)
    ========================================================================== */
@@ -194,74 +181,116 @@
 .accountBar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   width: 100%;
   min-width: 0;
-  background: var(--bg-canvas);
-  padding: 3px;
-  border-radius: 9px;
-  border: 1px solid var(--border-subtle);
+  height: 40px;
+  padding: 0 14px 0 22px;
+  background: var(--bg-surface);
+  border: 1px solid #dce3ef;
+  border-radius: 17px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.accountBar:focus-within {
+  border-color: var(--brand-blue-accent);
+  box-shadow: 0 0 0 3px rgba(46, 163, 242, 0.12);
+}
+
+.accountLookupGroup {
+  width: 100%;
+  min-width: 0;
+}
+
+.lookupStatus {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 20px 0;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.lookupStatusLabel {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.lookupStatus strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
 }
 
 .lookupInput {
   flex: 1;
   min-width: 0;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  font-size: 13px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  font-size: 17px;
   color: var(--text-primary);
-  background: var(--bg-surface);
+  background: transparent;
 }
 
 .lookupInput:focus {
-  outline: none;
-  border-color: var(--brand-navy);
-  box-shadow: 0 0 0 3px rgba(46, 163, 242, 0.16);
+  border: 0;
+  box-shadow: none;
+}
+
+.lookupInput::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 .accountsLinkBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 28px;
   flex-shrink: 0;
-  border-radius: 6px;
-  background: var(--bg-surface);
+  border-radius: 10px;
+  background: transparent;
   color: var(--brand-navy);
-  border: 1px solid var(--border-strong);
-  font-size: 13px;
-  transition: background var(--transition), border-color var(--transition);
+  border: 0;
+  font-size: 18px;
+  transition: background var(--transition), color var(--transition);
 }
 
 .accountsLinkBtn:hover {
-  border-color: var(--brand-navy);
-  background: rgba(0, 36, 125, 0.06);
+  background: rgba(0, 36, 125, 0.07);
+  color: var(--brand-navy-dark);
 }
 
 .modeSwitchGroup {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   background: var(--bg-canvas);
-  padding: 4px;
-  border-radius: 10px;
+  padding: 5px;
+  border-radius: 13px;
   border: 1px solid var(--border-subtle);
+  justify-self: end;
 }
 
 .modeBtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  height: 34px;
-  padding: 0 13px;
+  height: 30px;
+  padding: 0 15px;
   border: none;
-  border-radius: 7px;
+  border-radius: 9px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -276,44 +305,6 @@
 .modeBtn.active {
   background: var(--brand-navy);
   color: #ffffff;
-}
-
-.dockBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 18px;
-  border-radius: 9px;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background var(--transition), opacity var(--transition);
-}
-
-.dockBtn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.dockPrev {
-  background: var(--bg-canvas);
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-}
-
-.dockPrev:hover:not(:disabled) {
-  background: var(--border-subtle);
-}
-
-.dockNext {
-  background: var(--brand-navy);
-  color: #ffffff;
-}
-
-.dockNext:hover:not(:disabled) {
-  background: var(--brand-navy-dark);
 }
 
 /* ==========================================================================
@@ -344,29 +335,31 @@
   flex-wrap: wrap;
 }
 
-.contextCounter {
+.viewSavedQuoteBtn {
   display: inline-flex;
+  min-height: 34px;
   align-items: center;
-  gap: 6px;
-  height: 32px;
+  justify-content: center;
+  gap: 7px;
   padding: 0 12px;
-  border-radius: 999px;
-  background: rgba(40, 170, 225, 0.12);
-  border: 1px solid rgba(11, 92, 171, 0.2);
-  font-size: 12.5px;
-  line-height: 1;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--brand-navy);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
   white-space: nowrap;
 }
 
-.counterLabel {
-  color: #0b5cab;
-  font-weight: 600;
+.viewSavedQuoteBtn:not(:disabled):hover {
+  background: var(--bg-canvas);
 }
 
-.counterValue {
-  color: var(--brand-navy);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.viewSavedQuoteBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .guideToggleBtn {
@@ -647,18 +640,19 @@
   gap: 8px;
   height: 40px;
   padding: 0 22px;
-  border: none;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--brand-navy);
-  color: #ffffff;
+  background: var(--bg-surface);
+  color: var(--brand-navy);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--transition);
+  transition: background var(--transition), border-color var(--transition);
 }
 
 .genQuoteBtn:hover {
-  background: var(--brand-navy-dark);
+  background: var(--bg-canvas);
+  border-color: var(--brand-navy);
 }
 
 
@@ -723,30 +717,40 @@
 }
 
 .pagination button {
-  min-width: 15px;
-  height: 15px;
-  padding: 0 2px;
-  font-size: 11px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
-  color: var(--bg-surface);
-  border: 1px solid var(--brand-navy);
-  background-color: var(--brand-navy);
-  cursor: default;
-  border-radius: 5px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  border-radius: 7px;
   flex-shrink: 0;
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-  cursor:pointer;
+  cursor: pointer;
 }
 
 .pagination button.active {
   background-color: var(--brand-navy);
   color: #ffffff;
   border-color: var(--brand-navy);
+  box-shadow: 0 2px 5px rgba(0, 36, 125, 0.18);
+}
+
+.pagination button:not(.active):hover {
+  background-color: var(--bg-canvas);
+  border-color: var(--brand-navy);
 }
 
 .pagination button:disabled {
   opacity: 1;
+}
+
+.pagination button:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 2px;
 }
 
 .pagination .pageEllipsis {
@@ -766,10 +770,10 @@
   }
 
   .pagination button {
-    min-width: 15px;
-    height: 15px;
-    padding: 0 2px;
-    font-size: 10px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    font-size: 11px;
   }
 
   .pagination .pageEllipsis {
@@ -781,70 +785,6 @@
 /* ========================================================================
    In-Page Notifications & Confirmation Dialog
    ======================================================================== */
-.workspaceToast {
-  position: fixed;
-  top: calc(var(--header-height) + 16px);
-  right: 24px;
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  width: min(440px, calc(100vw - 32px));
-  padding: 16px;
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--brand-blue-accent);
-  border-radius: 12px;
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  box-shadow: 0 16px 40px rgba(17, 24, 39, 0.18);
-  animation: workspaceToastEnter 0.22s ease-out;
-}
-
-.workspaceToast[hidden] {
-  display: none;
-}
-
-.workspaceToast.isError {
-  border-left-color: #dc2626;
-}
-
-.workspaceToastIcon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(46, 163, 242, 0.12);
-  color: var(--brand-navy);
-}
-
-.workspaceToast.isError .workspaceToastIcon {
-  background: #fef2f2;
-  color: #b91c1c;
-}
-
-.workspaceToastContent {
-  flex: 1;
-  min-width: 0;
-  padding-top: 1px;
-}
-
-.workspaceToastTitle {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.workspaceToastMessage {
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.workspaceToastDismiss,
 .workspaceConfirmClose {
   display: grid;
   place-items: center;
@@ -858,7 +798,6 @@
   cursor: pointer;
 }
 
-.workspaceToastDismiss:hover,
 .workspaceConfirmClose:hover {
   background: var(--bg-canvas);
   color: var(--text-primary);
@@ -967,23 +906,7 @@
   background: #991b1b;
 }
 
-@keyframes workspaceToastEnter {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 480px) {
-  .workspaceToast {
-    top: calc(var(--header-height) + 10px);
-    right: 16px;
-  }
-
   .workspaceConfirmContent {
     padding: 20px 18px;
   }
@@ -993,13 +916,6 @@
     flex: 1;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .workspaceToast {
-    animation: none;
-  }
-}
-
 
 /* ==========================================================================
    5. Responsive Breakpoints
@@ -1011,7 +927,8 @@
   }
 
   .workspaceTopBar {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px 16px;
   }
 
   .workspaceTopBar.quotationPreviewTopBar {
@@ -1020,14 +937,20 @@
 
   .modeSwitchGroup {
     grid-column: 1 / -1;
-    justify-self: start;
+    justify-self: stretch;
+    width: 100%;
     overflow-x: auto;
+    justify-content: space-between;
+  }
+
+  .modeBtn {
+    flex: 1 0 auto;
   }
 }
 
 @media (max-width: 680px) {
   .workspaceTopBar {
-    padding: 10px 16px;
+    padding: 10px 16px 12px;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 10px;
   }
@@ -1059,8 +982,30 @@
     width: 100%;
   }
 
+  .accountBar {
+    height: 54px;
+    padding-left: 16px;
+  }
+
+  .lookupStatus {
+    padding-left: 16px;
+  }
+
+  .lookupInput {
+    font-size: 16px;
+  }
+
   .modeSwitchGroup {
     overflow-x: auto;
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .modeBtn {
+    min-width: max-content;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
   .workspaceScroll,
@@ -1096,10 +1041,26 @@
     justify-content: center;
   }
 
-  .workspaceDock {
-    padding: 12px 16px;
-  }
 }
 
+
+.rowActionBtn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.rowActionBtn:hover {
+  background: #ffffff;
+  border-color: var(--ngi-navy);
+  transform: translateY(-1px);
+}
+
+.primaryOutlineBtn {
+  color: var(--ngi-navy);
+  border-color: rgba(11, 92, 171, 0.35);
+}
 
 

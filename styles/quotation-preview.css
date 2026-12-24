@@ -24,6 +24,7 @@ body[hidden] {
 .quotePreviewApp {
   min-height: 100vh;
   background: #f1f5f9;
+  margin-top: 20px;
 }
 
 .quotePreviewHeader {
@@ -47,7 +48,8 @@ body[hidden] {
   text-align: center;
 }
 
-.quotePreviewHeader a {
+.quotePreviewHeader a,
+.quotePreviewHeader #backToQuoteBtn {
   position: absolute;
   left: 18px;
   color: #28527e;
@@ -56,61 +58,37 @@ body[hidden] {
   text-decoration: none;
 }
 
-.quotePreviewHeader a:hover {
+.quotePreviewHeader #backToQuoteBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.quotePreviewHeader a:hover,
+.quotePreviewHeader #backToQuoteBtn:hover {
   text-decoration: underline;
 }
 
-.downloadQuoteBtn {
-  position: absolute;
-  right: 18px;
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border: 1px solid #28527e;
-  border-radius: 6px;
-  background: #28527e;
-  color: #ffffff;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.downloadQuoteBtn svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
-.downloadQuoteBtn:disabled {
-  cursor: not-allowed;
+.quotePreviewHeader #backToQuoteBtn:disabled {
+  cursor: wait;
   opacity: 0.55;
 }
 
-.downloadQuoteBtn:not(:disabled):hover {
-  background: #1e4169;
+.quotePreviewHeader > div {
+  position: absolute;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.quoteStatus {
-  width: min(100% - 32px, 620px);
-  margin: 32px auto;
-  padding: 16px 18px;
-  border: 1px solid #dce3ec;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #53627b;
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: center;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+
+.embeddedQuotePreview {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - var(--header-height));
 }
 
 .quotation {
@@ -442,8 +420,7 @@ body[hidden] {
 
 .quoteCategory[hidden],
 .quoteTableScroll[hidden],
-.quotation[hidden],
-.quoteStatus[hidden] {
+.quotation[hidden] {
   display: none !important;
 }
 
@@ -462,15 +439,19 @@ body[hidden] {
     font-size: 14px;
   }
 
-  .quotePreviewHeader a {
+  .quotePreviewHeader a,
+  .quotePreviewHeader #backToQuoteBtn {
     left: 10px;
     max-width: 80px;
     font-size: 11px;
     line-height: 1.2;
   }
 
-  .downloadQuoteBtn {
+  .quotePreviewHeader > div {
     right: 10px;
+  }
+
+  .downloadQuoteBtn {
     width: 32px;
     height: 32px;
     padding: 6px;
@@ -548,10 +529,10 @@ body[hidden] {
   .quotePreviewApp {
     min-height: 0;
     background: #ffffff;
+    margin-top: 20px;
   }
 
   .quotePreviewHeader,
-  .quoteStatus,
   .tableScrollHint {
     display: none !important;
   }
@@ -724,7 +705,7 @@ body[hidden] {
   width: fit-content;
   min-width: 0;
   max-width: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   background: transparent;
 }

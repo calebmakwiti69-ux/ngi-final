@@ -1,16 +1,24 @@
-const GENERATED_QUOTE_KEY = 'ngi_generated_quote';
+const PREVIEW_GENERATED_QUOTE_KEY = 'ngi_generated_quote';
+const SAVED_QUOTE_KEY_PREFIX = 'ngi_saved_motor_quote';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const statusMessage = document.getElementById('quotationStatusMessage');
   const quotation = document.getElementById('quotation');
+  const quotePreviewRoot = document.getElementById('quotePreviewRoot');
+  const workspaceMain = document.getElementById('workspaceMain');
   const backToQuoteBtn = document.getElementById('backToQuoteBtn');
   const downloadQuoteBtn = document.getElementById('downloadQuoteBtn');
-  const params = new URLSearchParams(window.location.search);
-  const mode = params.get('mode') || 'new';
-  const quoteUrl = `proposal-workspace.html?mode=${encodeURIComponent(mode)}`;
+  const viewSavedQuoteBtn = document.getElementById('viewSavedQuoteBtn');
+  const mode = typeof currentMode === 'string'
+    ? currentMode
+    : new URLSearchParams(window.location.search).get('mode') || 'new';
 
-  if (backToQuoteBtn) backToQuoteBtn.href = quoteUrl;
+  if (backToQuoteBtn && workspaceMain) {
+    backToQuoteBtn.addEventListener('click', showWorkspaceView);
+  } else if (backToQuoteBtn instanceof HTMLAnchorElement) {
+    backToQuoteBtn.href = `proposal-workspace.html?mode=${encodeURIComponent(mode)}`;
+  }
   downloadQuoteBtn?.addEventListener('click', downloadQuotationPdf);
+  viewSavedQuoteBtn?.addEventListener('click', openSavedQuote);
 
   const premiumColumns = [
     { key: '_index', label: '#' },
@@ -41,21 +49,106 @@ document.addEventListener('DOMContentLoaded', () => {
     yafewa: 'Yafewa Third Party Only',
   };
 
-  function setStatus(message, visible = true) {
-    statusMessage.textContent = message;
-    statusMessage.hidden = !visible;
+  function showQuotationView() {
+    if (!quotePreviewRoot || !workspaceMain) return;
+    workspaceMain.hidden = true;
+    quotePreviewRoot.hidden = false;
+  }
+
+  function showWorkspaceView() {
+    if (!quotePreviewRoot || !workspaceMain) return;
+    quotePreviewRoot.hidden = true;
+    workspaceMain.hidden = false;
+  }
+
+  async function getSavedQuoteKey() {
+    if (!window.supabaseClient?.auth) {
+      throw new Error('Your account could not be verified to access saved quotations.');
+    }
+
+    const { data, error } = await window.supabaseClient.auth.getUser();
+    if (error) throw error;
+    if (!data.user) throw new Error('Sign in to access your saved quotation.');
+
+    return `${SAVED_QUOTE_KEY_PREFIX}:${encodeURIComponent(data.user.id)}:${encodeURIComponent(mode)}`;
+  }
+
+  async function getSavedQuote() {
+    const key = await getSavedQuoteKey();
+    const rawQuote = localStorage.getItem(key);
+    if (!rawQuote) return null;
+
+    const quote = JSON.parse(rawQuote);
+    if (
+      !quote ||
+      quote.mode !== mode ||
+      !Array.isArray(quote.vehicles) ||
+      quote.vehicles.length === 0 ||
+      !isValidPremiumResult({
+        vehicles: quote.premiumVehicles,
+        totals: quote.totals,
+      }, quote.vehicles.length)
+    ) {
+      throw new Error('The saved quotation is incomplete or invalid. Generate a new quote to replace it.');
+    }
+
+    return quote;
+  }
+
+  async function updateSavedQuoteButton() {
+    if (!viewSavedQuoteBtn) return;
+
+    try {
+      viewSavedQuoteBtn.disabled = !(await getSavedQuote());
+    } catch (error) {
+      viewSavedQuoteBtn.disabled = true;
+      console.error('Unable to check for a saved quotation:', error);
+      showInfo('Unable To Check For A Saved Quotation.', 'error');
+    }
+  }
+
+  async function openSavedQuote() {
+    if (!quotePreviewRoot || !workspaceMain) return false;
+
+    showLoader();
+    showQuotationView();
+    quotation.hidden = true;
+    if (downloadQuoteBtn) downloadQuoteBtn.disabled = true;
+    try {
+      const quote = await getSavedQuote();
+      if (!quote) {
+        showInfo('No saved quotation is available. Generate a quote first.');
+        return false;
+      }
+
+      renderQuotation(quote, {
+        vehicles: quote.premiumVehicles,
+        totals: quote.totals,
+      });
+      return true;
+    } catch (error) {
+      console.error('Unable to load the saved quotation:', error);
+      showInfo(`Unable to load the saved quotation: ${error.message}`, 'error');
+      return false;
+    } finally {
+      try {
+        if (quotation.hidden) await updateSavedQuoteButton();
+      } finally {
+        hideLoader();
+      }
+    }
   }
 
   async function downloadQuotationPdf() {
     if (typeof window.html2pdf !== 'function') {
-      setStatus('PDF download is unavailable. Please reload the page and try again.');
+      showInfo('PDF download is unavailable. Please reload the page and try again.', 'error');
       return;
     }
 
     const originalWidth = quotation.style.width;
     downloadQuoteBtn.disabled = true;
     quotation.classList.add('pdfExport');
-    setStatus('Preparing your quotation PDF...');
+    showLoader();
 
     try {
       const tables = [...quotation.querySelectorAll('table')];
@@ -93,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
           scrollX: 0,
           scrollY: 0,
           windowWidth: Math.max(document.documentElement.scrollWidth, contentWidth),
+          ignoreElements: (element) => element.classList.contains('quotePreviewHeader'),
         },
         jsPDF: {
           unit: 'mm',
@@ -116,15 +210,15 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       await window.html2pdf().set(options).from(quotation).save();
-      setStatus('', false);
     } catch (error) {
       console.error('Unable to download the quotation PDF:', error);
       const message = error instanceof Error ? error.message : 'An unexpected error occurred.';
-      setStatus(`Unable to download the quotation PDF: ${message}`);
+      showInfo(`Unable to download the quotation PDF: ${message}`, 'error');
     } finally {
       quotation.classList.remove('pdfExport');
       quotation.style.width = originalWidth;
       downloadQuoteBtn.disabled = false;
+      hideLoader();
     }
   }
 
@@ -373,8 +467,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     groupVehicles(result.vehicles, quote.vehicles).forEach(renderGroup);
     quotation.hidden = false;
+    showQuotationView();
     if (downloadQuoteBtn) downloadQuoteBtn.disabled = false;
-    setStatus('', false);
   }
 
   async function getFunctionErrorMessage(error) {
@@ -418,27 +512,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  async function loadQuotation() {
-    await waitForAuthenticatedPage();
-
-    let storedQuote;
-    try {
-      const rawQuote = sessionStorage.getItem(GENERATED_QUOTE_KEY);
-      storedQuote = rawQuote ? JSON.parse(rawQuote) : null;
-    } catch (error) {
-      console.error('Unable to load the saved quotation details:', error);
-      setStatus('Saved quote details could not be loaded. Return to quote entry and try again.');
-      return;
-    }
-
+  async function calculateAndRenderQuotation(storedQuote, { saveForReturn = false } = {}) {
     if (
       !storedQuote ||
       storedQuote.mode !== mode ||
       !Array.isArray(storedQuote.vehicles) ||
       storedQuote.vehicles.length === 0
     ) {
-      setStatus('No saved quote is available. Return to quote entry and generate a quote first.');
-      return;
+      showInfo('No valid quote details are available. Return to quote entry and try again.', 'error');
+      return false;
     }
 
     if (Array.isArray(storedQuote.premiumVehicles)) {
@@ -447,17 +529,17 @@ document.addEventListener('DOMContentLoaded', () => {
         totals: storedQuote.totals,
       };
       if (isValidPremiumResult(savedResult, storedQuote.vehicles.length)) {
+        if (saveForReturn) await saveQuoteForReturn(storedQuote);
         renderQuotation(storedQuote, savedResult);
-        return;
+        return true;
       }
     }
 
     if (!window.supabaseClient?.functions) {
-      setStatus('The quote service is unavailable. Please reload this page or try again later.');
-      return;
+      showInfo('The quote service is unavailable. Please reload this page or try again later.', 'error');
+      return false;
     }
 
-    setStatus('Getting applicable rates and calculating your premium...');
     try {
       const { data, error } = await window.supabaseClient.functions.invoke(
         'motor-vehicle-premium',
@@ -475,14 +557,64 @@ document.addEventListener('DOMContentLoaded', () => {
         premiumVehicles: data.vehicles,
         totals: data.totals,
       };
-      sessionStorage.setItem(GENERATED_QUOTE_KEY, JSON.stringify(quote));
+      sessionStorage.setItem(PREVIEW_GENERATED_QUOTE_KEY, JSON.stringify(quote));
+      if (saveForReturn) await saveQuoteForReturn(quote);
       renderQuotation(quote, data);
+      return true;
     } catch (error) {
       console.error('Unable to calculate or render the quotation:', error);
       const message = await getFunctionErrorMessage(error);
-      setStatus(`Unable to prepare the quotation: ${message}`);
+      showInfo(`Unable to prepare the quotation: ${message}`, 'error');
+      return false;
     }
   }
 
-  loadQuotation();
+  async function saveQuoteForReturn(quote) {
+    const key = await getSavedQuoteKey();
+    localStorage.setItem(key, JSON.stringify(quote));
+    await updateSavedQuoteButton();
+  }
+
+  async function generateQuote(quote) {
+    if (!quotePreviewRoot || !workspaceMain) return false;
+
+    showQuotationView();
+    quotation.hidden = true;
+    downloadQuoteBtn.disabled = true;
+    if (backToQuoteBtn) backToQuoteBtn.disabled = true;
+    showLoader();
+    try {
+      return await calculateAndRenderQuotation(quote, { saveForReturn: true });
+    } finally {
+      if (backToQuoteBtn) backToQuoteBtn.disabled = false;
+      hideLoader();
+    }
+  }
+
+  async function loadQuotation() {
+    await waitForAuthenticatedPage();
+
+    showLoader();
+    try {
+      const rawQuote = sessionStorage.getItem(PREVIEW_GENERATED_QUOTE_KEY);
+      const storedQuote = rawQuote ? JSON.parse(rawQuote) : null;
+      await calculateAndRenderQuotation(storedQuote);
+    } catch (error) {
+      console.error('Unable to load the saved quotation details:', error);
+      showInfo('Saved quote details could not be loaded. Return to quote entry and try again.', 'error');
+    } finally {
+      hideLoader();
+    }
+  }
+
+  if (quotePreviewRoot) {
+    window.quotationPreview = {
+      generateQuote,
+      openSavedQuote,
+      updateSavedQuoteButton,
+    };
+    waitForAuthenticatedPage().then(updateSavedQuoteButton);
+  } else {
+    loadQuotation();
+  }
 });

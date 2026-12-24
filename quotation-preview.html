@@ -4,13 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quotation Preview | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/quotation-preview.css">
+  <link rel="stylesheet" href="styles/ui-feedback.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase/auth.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="scripts/ui-feedback.js"></script>
   <script defer src="scripts/quotation-preview.js"></script>
 </head>
 <body data-auth-required="true" hidden>
@@ -25,10 +28,6 @@
         <span>Download PDF</span>
       </button>
     </header>
-
-    <p class="quoteStatus" id="quotationStatusMessage" aria-live="polite">
-      Loading your quotation...
-    </p>
 
     <article class="quotation" id="quotation" hidden>
 
@@ -209,5 +208,22 @@
 
     </article>
   </main>
+
+  <div class="loadingAnimation" id="loadingAnimation" role="status" aria-label="Loading">
+    <div class="general"><span>N</span><span>I</span><span>C</span><span>O</span></div>
+  </div>
+
+  <div class="workspaceToast" id="workspaceToast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="workspaceToastIcon" id="workspaceToastIcon" aria-hidden="true">
+      <i class="fa-solid fa-circle-info"></i>
+    </span>
+    <div class="workspaceToastContent">
+      <strong class="workspaceToastTitle" id="workspaceToastTitle">Notice</strong>
+      <p class="workspaceToastMessage" id="workspaceToastMessage"></p>
+    </div>
+    <button type="button" class="workspaceToastDismiss" id="workspaceToastDismiss" aria-label="Dismiss notification">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
 </body>
 </html>

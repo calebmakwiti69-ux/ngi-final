@@ -8,10 +8,15 @@
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/proposal-workspace.css">
   <link rel="stylesheet" href="styles/motor-quote-form.css">
+  <link rel="stylesheet" href="styles/ui-feedback.css">
+  <link rel="stylesheet" href="styles/quotation-preview.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase/auth.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="scripts/ui-feedback.js"></script>
   <script defer src="scripts/proposal-workspace.js"></script>
   <script defer src="scripts/motor-quote.js"></script>
+  <script defer src="scripts/quotation-preview.js"></script>
 </head>
 <body data-auth-required="true" hidden>
 
@@ -124,20 +129,27 @@
         </a>
      
         <!-- Account Number Input + Accounts Link -->
-        <div class="accountBar">
-        <input
-            type="text"
-            id="accountNumberInput"
-            class="lookupInput"
-            placeholder="Enter valid account number"
-            title="Enter valid account number"
-            aria-label="Account number"
-            autocomplete="off"
-        >
-        <a href="accounts.html" class="accountsLinkBtn" id="accountsLinkBtn" aria-label="Open Accounts page" data-tooltip="View all accounts">
-            <i class="fa-solid fa-user-group"></i>
-        </a>
+
+        <div>
+          <div class="accountBar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="accountNumberInput"
+                class="lookupInput"
+                placeholder="Enter valid account number"
+                title="Enter valid account number"
+                aria-label="Account number"
+                autocomplete="off"
+            >
+            <a href="accounts.html" class="accountsLinkBtn" id="accountsLinkBtn" aria-label="Open Accounts page" data-tooltip="View all accounts">
+                <i class="fa-solid fa-user-group"></i>
+            </a>
+          </div>            
         </div>
+
+        
+        
 
         <!-- Workspace Activity Modes -->
         <div class="modeSwitchGroup" role="tablist" aria-label="Workspace Mode">
@@ -175,13 +187,7 @@
                 <i class="fa-brands fa-readme" aria-hidden="true"></i>
                 <span>Guide</span>
                 <i class="fa-solid fa-chevron-down guideChevron" aria-hidden="true"></i>
-              </button>
-
-              <div class="contextCounter" id="contextCounter" aria-live="polite">
-                <span class="counterLabel" id="labels">Vehicle:</span>
-                <span class="counterValue" id="counts">1 of 1</span>
-              </div>
-              
+              </button>              
             </div>
 
             <section class="guideBanner" id="motorGuidePanel" aria-hidden="true">
@@ -390,9 +396,14 @@
                   <i class="fa-solid fa-plus"></i>
                   <span>Add</span>
               </button>
+
+              <button type="button" class="rowActionBtn viewSavedQuoteBtn" id="viewSavedQuoteBtn" disabled>
+                <i class="fa-regular fa-eye"></i>
+              </button>
               </div>
 
               <div class="genQuoteContainer" id="genQuoteContainer">
+
               <button type="button" class="genQuoteBtn" id="genQuoteBtn">
                   <i class="fa-solid fa-file-invoice-dollar"></i>
                   <span>Generate</span>
@@ -404,21 +415,200 @@
 
       </div>
 
-
-      <!-- Sticky flow navigation; vehicle selection remains in the numbered pagination. -->
-      <footer class="workspaceDock" aria-label="Quotation steps">
-        <button type="button" class="dockBtn dockPrev" id="prevStepBtn" disabled>
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Previous</span>
-        </button>
-
-        <button type="button" class="dockBtn dockNext" id="nextStepBtn" disabled>
-          <span>View Quote</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </footer>
-
     </main>
+  <section class="quotePreviewApp embeddedQuotePreview" id="quotePreviewRoot" hidden>
+    
+
+    <article class="quotation" id="quotation" hidden>
+
+      <header class="quotePreviewHeader" id="quotePreviewHeader">
+        <button type="button" id="backToQuoteBtn"><i class="fa-solid fa-arrow-left"></i>Back</button>
+        <div>
+          <button class="rowActionBtn primaryOutlineBtn" id="downloadQuoteBtn" type="button" aria-label="Download quotation as PDF">
+            <i class="fa-solid fa-file-arrow-down"></i>
+          </button>
+          <button class="rowActionBtn primaryOutlineBtn" id="buyCoverBtn" type="button" aria-label="Buy Cover">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="quotelogoContainer" id="quotelogoContainer">
+        <div>
+          <img src="storage/ngi logo.png" alt="">
+        </div>
+
+        <div class="addressContainer">
+          <p>Nico General Insurance Company Limited</p>
+          <p>NICO House</p>
+          <p>3 Stewart Street</p>
+          <p>P.O Box 2592</p>
+          <p>Blantyre-Malawi</p>
+          <p>Tel: +(265) 1 822 363</p>
+          <p>Email: info@nicogeneral.com</p>
+        </div>
+      </div>
+
+      <div class="quoteOwnerContainer" id="quoteOwnerContainer">
+        <div id="ourRef">Our Ref:</div>
+        <div id="currentDate"></div>
+        <div>Dear Valued Customer,</div>
+        <div><span id="quoteSubject"></span></div>
+      </div>
+
+      <section id="privateContainer" class="quoteCategory" hidden>
+        <h2 class="mainHeading">Motor Private</h2>
+        <div class="quoteTableScroll">
+          <table class="premiumTable PrivatePremCompTable">
+            <thead>
+              <tr class="topHead">
+                <th data-key="_index">#</th>
+                <th data-key="vehicleModel">Make &amp; Model</th>
+                <th data-key="regNumber">Reg. No.</th>
+                <th data-key="usage">Usage</th>
+                <th data-key="cover">Cover</th>
+                <th data-key="sumInsured">Sum Insured</th>
+                <th data-key="rate">Rate</th>
+                <th data-key="basicPremium">Basic Premium</th>
+                <th data-key="trailer">Trailers</th>
+                <th data-key="excessBuyBack">Excess BuyBack</th>
+                <th data-key="passengerLiability">Passenger Liability</th>
+                <th data-key="increasedLimits">Increased Limits</th>
+                <th data-key="geoExtension">Geo Extension</th>
+                <th data-key="discount">Discount</th>
+                <th data-key="vat">VAT</th>
+                <th data-key="levy">Levy</th>
+                <th data-key="totalPremium">Total Premium</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr><td class="footerLabel" colspan="16">DMVIC Fee</td><td id="privateTotalDmvic">0</td></tr>
+              <tr><td class="footerLabel" colspan="16">Stamp Duty</td><td id="privateStampDuty">0</td></tr>
+              <tr><td class="footerLabel" colspan="16">Paper Disc Stickers</td><td id="privateTotalSticker">0</td></tr>
+              <tr class="totals"><td class="footerLabel" colspan="16">Premium Payable</td><td id="privateTotalPremium">0</td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="quoteDetailGrid">
+          <div class="quoteTableScroll">
+            <table class="detailTable privateLiabilityTable">
+              <caption>Third Party Liability Limits</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Death &amp; Bodily Injury</th>
+                <th>Property Damage</th>
+                <th>Loss of Use</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="quoteTableScroll">
+            <table class="detailTable privateLegalTable">
+              <caption>Legal Cost Limits</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Defense Cost</th>
+                <th>Party and Party Cost</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="quoteTableScroll">
+            <table class="detailTable privateExcessTable">
+              <caption>Excess Applicable (Own Damage)</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Partial Loss</th>
+                <th>Total Loss</th>
+                <th>Glass Contribution</th>
+                <th>Theft of Whole Vehicle</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="commercialContainer" class="quoteCategory" hidden>
+        <h2 class="mainHeading">Motor Commercial</h2>
+        <div class="quoteTableScroll">
+          <table class="premiumTable commercialPremCompTable">
+            <thead>
+              <tr class="topHead">
+                <th data-key="_index">#</th>
+                <th data-key="vehicleModel">Make &amp; Model</th>
+                <th data-key="regNumber">Reg. No.</th>
+                <th data-key="usage">Usage</th>
+                <th data-key="cover">Cover</th>
+                <th data-key="sumInsured">Sum Insured</th>
+                <th data-key="rate">Rate</th>
+                <th data-key="basicPremium">Basic Premium</th>
+                <th data-key="trailer">Trailers</th>
+                <th data-key="excessBuyBack">Excess BuyBack</th>
+                <th data-key="passengerLiability">Passenger Liability</th>
+                <th data-key="increasedLimits">Increased Limits</th>
+                <th data-key="geoExtension">Geo Extension</th>
+                <th data-key="discount">Discount</th>
+                <th data-key="vat">VAT</th>
+                <th data-key="levy">Levy</th>
+                <th data-key="totalPremium">Total Premium</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr><td class="footerLabel" colspan="16">DMVIC Fee</td><td id="commercialTotalDmvic">0</td></tr>
+              <tr><td class="footerLabel" colspan="16">Stamp Duty</td><td id="commercialStampDuty">0</td></tr>
+              <tr><td class="footerLabel" colspan="16">Paper Disc Stickers</td><td id="commercialTotalSticker">0</td></tr>
+              <tr class="totals"><td class="footerLabel" colspan="16">Premium Payable</td><td id="commercialTotalPremium">0</td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="quoteDetailGrid">
+          <div class="quoteTableScroll">
+            <table class="detailTable commercialLiabilityTable">
+              <caption>Third Party Liability Limits</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Death &amp; Bodily Injury</th>
+                <th>Property Damage</th>
+                <th>Loss of Use</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="quoteTableScroll">
+            <table class="detailTable commercialLegalTable">
+              <caption>Legal Cost Limits</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Defense Cost</th>
+                <th>Party and Party Cost</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="quoteTableScroll">
+            <table class="detailTable commercialExcessTable">
+              <caption>Excess Applicable (Own Damage)</caption>
+              <thead><tr class="subHeads">
+                <th class="vehicleCol">Vehicle No.</th>
+                <th>Partial Loss</th>
+                <th>Total Loss</th>
+                <th>Glass Contribution</th>
+                <th>Theft of Whole Vehicle</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <p class="grandTotal" id="grandTotal"></p>
+    </article>
+  </section>
   </div>
 
   <!-- User Profile Popover -->
@@ -438,6 +628,10 @@
         <span>Log out</span>
       </button>
     </div>
+  </div>
+
+  <div class="loadingAnimation" id="loadingAnimation" role="status" aria-label="Loading">
+    <div class="general"><span>N</span><span>I</span><span>C</span><span>O</span></div>
   </div>
 
   <!-- Accessible in-page notifications and destructive-action confirmation. -->

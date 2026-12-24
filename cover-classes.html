@@ -208,6 +208,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const mode = (params.get('mode') || 'new').toLowerCase();
+      const motorClassLink = document.querySelector('[data-class="motor"]');
+      if (motorClassLink && ['new', 'renew'].includes(mode)) {
+        motorClassLink.href = `proposal-workspace.html?mode=${encodeURIComponent(mode)}&class=motor`;
+      }
 
       const modeLabels = {
         new: { headingPrefix: 'New Cover', activeNav: 'newCoverBtn' },

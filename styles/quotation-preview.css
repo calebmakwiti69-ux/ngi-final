@@ -202,7 +202,6 @@ body[hidden] {
   border: 1px solid #d5deea;
   border-radius: 6px;
   background: transparent;
-  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-color: #94a3b8 #eef2f7;
   scrollbar-width: thin;
@@ -343,7 +342,6 @@ body[hidden] {
   align-items: start;
   margin-top: 16px;
   overflow-x: auto;
-  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-color: #94a3b8 #eef2f7;
   scrollbar-width: thin;

@@ -1,0 +1,604 @@
+:root {
+  color-scheme: light;
+  --brand-navy: #00247d;
+  --brand-navy-dark: #001959;
+  --brand-blue: #0b5cab;
+  --brand-blue-accent: #28aae1;
+  --bg-canvas: #f4f6fb;
+  --bg-surface: #ffffff;
+  --bg-muted: rgba(241, 245, 249, 0.78);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.64);
+  --glass-bg-hover: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.76);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-shadow:
+    0 10px 30px rgba(0, 36, 125, 0.07),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.92));
+  --tooltip-bg: rgba(24, 26, 31, 0.96);
+  --tooltip-border: rgba(255, 255, 255, 0.14);
+  --tooltip-text: #f8fafc;
+  --tooltip-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --text-main: #0f172a;
+  --bg-page: #f4f6fb;
+  --bg-card: var(--glass-bg);
+  --border-color: rgba(15, 23, 42, 0.16);
+  --nico-navy: #00247d;
+  --nico-blue: #0b5cab;
+  --nico-cyan: #28aae1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  accent-color: #6ea8f7;
+  --brand-navy: #9bc4ff;
+  --brand-navy-dark: #000000;
+  --brand-blue: #6ea8f7;
+  --brand-blue-accent: #58c8e8;
+  --bg-canvas: #000000;
+  --bg-surface: #090909;
+  --bg-muted: #151515;
+  --text-primary: #f5f5f7;
+  --text-secondary: #d1d1d6;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --glass-bg: rgba(18, 18, 18, 0.78);
+  --glass-bg-hover: rgba(34, 34, 34, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  --inset-highlight-alpha: 0;
+  --tooltip-bg: rgba(24, 26, 31, 0.96);
+  --tooltip-border: rgba(255, 255, 255, 0.14);
+  --tooltip-text: #f8fafc;
+  --tooltip-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --text-main: #f5f5f7;
+  --bg-page: #000000;
+  --bg-card: var(--glass-bg);
+  --border-color: rgba(255, 255, 255, 0.22);
+  --nico-navy: #9bc4ff;
+  --nico-blue: #6ea8f7;
+  --nico-cyan: #58c8e8;
+}
+
+:root {
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg-canvas);
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(560px circle at 88% 18%, rgba(0, 36, 125, 0.08), transparent 60%),
+    radial-gradient(520px circle at 52% 95%, rgba(11, 92, 171, 0.07), transparent 65%);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #000000;
+  background-image: none;
+}
+
+.headingContainer,
+.workspaceTopBar,
+.workspaceDock,
+.quotePreviewHeader {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.actionCard,
+.activityList,
+.motorQuoteForm,
+.guideBanner,
+.quotationDiv,
+.customSection,
+.optionTile,
+.auth-card,
+.alertcard,
+.workspaceConfirmDialog,
+.workspaceToast {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.auth-card,
+.alertcard,
+.workspaceConfirmDialog,
+.workspaceToast {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.themeToggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.themeToggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-blue-accent, #28aae1);
+  background: var(--glass-bg-hover);
+}
+
+.themeToggle:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(40, 170, 225, 0.45);
+  outline-offset: 3px;
+}
+
+.headerRight {
+  gap: 12px;
+}
+
+.themeToggleFloating {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 100;
+}
+
+.themeToggleFloating:hover {
+  transform: translateY(-1px) rotate(8deg);
+}
+
+.quotePreviewApp {
+  background: transparent;
+}
+
+.quotePreviewHeader {
+  position: sticky;
+}
+
+.quotePreviewHeader .themeToggle {
+  position: absolute;
+  right: 18px;
+  z-index: 1;
+}
+
+.embeddedQuotePreview .quotePreviewHeader > div {
+  right: 72px;
+}
+
+.quotePreviewHeader .downloadQuoteBtn {
+  position: absolute;
+  right: 72px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.downloadQuoteBtn svg {
+  stroke: currentColor;
+}
+
+button[data-app-tooltip]::after {
+  content: attr(data-app-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 2000;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 7px 10px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 9px;
+  color: var(--tooltip-text);
+  background: var(--tooltip-bg);
+  box-shadow: var(--tooltip-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+}
+
+button[data-app-tooltip][data-tooltip-placement="bottom"]::after {
+  top: calc(100% + 9px);
+  right: 0;
+  bottom: auto;
+  left: auto;
+  transform: translateY(-4px);
+}
+
+button[data-app-tooltip]:hover:not([data-tooltip-dismissed])::after,
+button[data-app-tooltip]:focus:not([data-tooltip-dismissed])::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+button[data-app-tooltip][data-tooltip-placement="bottom"]:hover:not([data-tooltip-dismissed])::after,
+button[data-app-tooltip][data-tooltip-placement="bottom"]:focus:not([data-tooltip-dismissed])::after {
+  transform: translateY(0);
+}
+
+button[data-app-tooltip]:hover:not(.themeToggleFloating),
+button[data-app-tooltip]:focus:not(.themeToggleFloating) {
+  z-index: 20;
+}
+
+.menuBar.collapsed button[data-tooltip]:focus:not([data-tooltip-dismissed])::after,
+.menuBar.collapsed button[data-tooltip]:focus:not([data-tooltip-dismissed])::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.menuBar.collapsed [data-tooltip]::after {
+  color: var(--tooltip-text);
+  background: var(--tooltip-bg);
+  border-color: var(--tooltip-border);
+  box-shadow: var(--tooltip-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.menuBar.collapsed [data-tooltip]::before {
+  border-right-color: var(--tooltip-bg);
+}
+
+button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.workspaceConfirmClose):not(.downloadQuoteBtn):not(.themeToggle) {
+  position: relative;
+}
+
+.themeToggle:not(.themeToggleFloating) {
+  position: relative;
+}
+
+.quotePreviewHeader .themeToggle {
+  position: absolute;
+}
+
+.genQuoteBtn {
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.genQuoteBtn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 26px rgba(0, 36, 125, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.3));
+}
+
+.genQuoteBtn:active:not(:disabled) {
+  filter: none;
+  transform: translateY(0) scale(0.99);
+}
+
+:root[data-theme="dark"] .menuBar {
+  background: #000000;
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="dark"] .menuBar .navItem,
+:root[data-theme="dark"] .menuBar .subNavItem {
+  color: rgba(245, 245, 247, 0.82);
+}
+
+:root[data-theme="dark"] .menuBar .navItem:hover,
+:root[data-theme="dark"] .menuBar .subNavItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .menuBar .navItem.active {
+  background: #e8e8ed;
+  color: #101014;
+}
+
+:root[data-theme="dark"] .menuBar.collapsed [data-tooltip]::after {
+  background: var(--tooltip-bg);
+  border-color: var(--tooltip-border);
+}
+
+:root[data-theme="dark"] .menuBar.collapsed [data-tooltip]::before {
+  border-right-color: var(--tooltip-bg);
+}
+
+:root[data-theme="dark"] .userPanel {
+  color: var(--text-primary);
+  background: rgba(9, 9, 9, 0.96);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+:root[data-theme="dark"] .userName,
+:root[data-theme="dark"] .panelBtn {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .userRole,
+:root[data-theme="dark"] .welcomeSub,
+:root[data-theme="dark"] .activityMeta {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .welcomeHeading,
+:root[data-theme="dark"] .sectionTitle,
+:root[data-theme="dark"] .actionBody h3,
+:root[data-theme="dark"] .activityTitle,
+:root[data-theme="dark"] .title,
+:root[data-theme="dark"] .quotationDiv label,
+:root[data-theme="dark"] .toggleLabel,
+:root[data-theme="dark"] .guideCategoryCard h3,
+:root[data-theme="dark"] .systemName,
+:root[data-theme="dark"] .quotePreviewHeader h1 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .counterLabel,
+:root[data-theme="dark"] .counterValue {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .actionIcon {
+  color: #9bc4ff;
+}
+
+:root[data-theme="dark"] .profileTrigger,
+:root[data-theme="dark"] .mobileMenuToggle {
+  color: #9bc4ff;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .google-btn,
+:root[data-theme="dark"] .otp-box,
+:root[data-theme="dark"] .lookupInput,
+:root[data-theme="dark"] .quotationDiv input,
+:root[data-theme="dark"] .quotationDiv select,
+:root[data-theme="dark"] .customSelectTrigger,
+:root[data-theme="dark"] .guideToggleBtn,
+:root[data-theme="dark"] .optionTile,
+:root[data-theme="dark"] .rowActionBtn,
+:root[data-theme="dark"] .pagination button,
+:root[data-theme="dark"] .workspaceConfirmButton.secondary {
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not(:focus),
+:root[data-theme="dark"] select:not(:focus),
+:root[data-theme="dark"] textarea:not(:focus),
+:root[data-theme="dark"] .customSelectTrigger:not(:focus) {
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .modeSwitchGroup,
+:root[data-theme="dark"] .accountBar,
+:root[data-theme="dark"] .guideBanner,
+:root[data-theme="dark"] .guideNoticeItem,
+:root[data-theme="dark"] .guideCategoryCard,
+:root[data-theme="dark"] .customSection,
+:root[data-theme="dark"] .quotationDiv,
+:root[data-theme="dark"] .activityList,
+:root[data-theme="dark"] .motorQuoteForm {
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="dark"] .accountBar {
+  border: none;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .modeBtn:not(.active),
+:root[data-theme="dark"] .viewAllLink,
+:root[data-theme="dark"] .backLink,
+:root[data-theme="dark"] .backClassesBtn,
+:root[data-theme="dark"] .quotePreviewHeader a,
+:root[data-theme="dark"] .quotePreviewHeader #backToQuoteBtn {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .primaryCtaBtn,
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .closeAlertBtn,
+:root[data-theme="dark"] .genQuoteBtn,
+:root[data-theme="dark"] .dockNext,
+:root[data-theme="dark"] .modeBtn.active,
+:root[data-theme="dark"] .pagination button.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #315c99, #235680);
+}
+
+:root[data-theme="dark"] .statusProcessed {
+  color: #86e0a9;
+  background: rgba(22, 101, 52, 0.26);
+}
+
+:root[data-theme="dark"] .statusPending {
+  color: #ffc18b;
+  background: rgba(154, 52, 18, 0.26);
+}
+
+:root[data-theme="dark"] .dangerBtn {
+  color: #ff9a9a;
+  background: rgba(127, 29, 29, 0.26);
+}
+
+:root[data-theme="dark"] .quotationPreview,
+:root[data-theme="dark"] .quotationPdfViewer {
+  background: #000000;
+}
+
+:root[data-theme="dark"] .quotationPdfEmpty {
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="dark"] .quotationPdfEmpty h2 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) {
+  color: var(--text-primary);
+  background: #090909;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quoteOwnerContainer,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .premiumTable,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .detailTable {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quoteOwnerContainer,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quotelogoContainer,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .premiumTable th,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .premiumTable td,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .detailTable th,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .detailTable td {
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .addressContainer p,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quoteOwnerContainer,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quotationNote,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .tableScrollHint {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .addressContainer p:first-child,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .mainHeading,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quoteOwnerContainer #quoteSubject,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .detailTable caption {
+  color: #d5e5ff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .premiumTable thead th {
+  color: #ffffff;
+  background: #171717;
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .detailTable thead th,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .premiumTable tfoot td {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .quotation:not(.pdfExport) .grandTotal {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .themeToggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .themeToggleFloating {
+    top: 12px;
+    right: 12px;
+  }
+
+  .quotePreviewHeader .themeToggle {
+    right: 10px;
+  }
+
+  .quotePreviewHeader .downloadQuoteBtn {
+    right: 54px;
+  }
+
+  .embeddedQuotePreview .quotePreviewHeader > div {
+    right: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] .quotation:not(.pdfExport) {
+    color: #172033;
+    background: #ffffff;
+    border: 0;
+    box-shadow: none;
+  }
+
+  :root[data-theme="dark"] .quotation:not(.pdfExport) .quoteOwnerContainer,
+  :root[data-theme="dark"] .quotation:not(.pdfExport) .addressContainer p,
+  :root[data-theme="dark"] .quotation:not(.pdfExport) .quotationNote {
+    color: #475569;
+  }
+}
+
+button[data-app-tooltip][data-tooltip-dismissed]::after,
+.menuBar.collapsed button[data-tooltip][data-tooltip-dismissed]::after,
+.menuBar.collapsed button[data-tooltip][data-tooltip-dismissed]::before {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}

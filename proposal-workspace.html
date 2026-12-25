@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proposal &amp; Transaction Workspace | NGI Client Self Service</title>
+  <script src="scripts/theme.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/proposal-workspace.css">
+  <link rel="stylesheet" href="styles/liquid-glass-workspace.css">
   <link rel="stylesheet" href="styles/motor-quote-form.css">
   <link rel="stylesheet" href="styles/ui-feedback.css">
   <link rel="stylesheet" href="styles/quotation-preview.css">
+  <link rel="stylesheet" href="styles/theme.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase/auth.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -32,6 +35,9 @@
     </div>
 
     <div class="headerRight">
+      <button type="button" class="themeToggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
       <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
         <i class="fa-solid fa-circle-user"></i>
       </button>
@@ -132,7 +138,6 @@
 
         <div>
           <div class="accountBar">
-            <i class="fa-solid fa-magnifying-glass"></i>
             <input
                 type="text"
                 id="accountNumberInput"
@@ -397,7 +402,7 @@
                   <span>Add</span>
               </button>
 
-              <button type="button" class="rowActionBtn viewSavedQuoteBtn" id="viewSavedQuoteBtn" disabled>
+              <button type="button" class="rowActionBtn viewSavedQuoteBtn" id="viewSavedQuoteBtn" aria-label="View the saved quotation" disabled>
                 <i class="fa-regular fa-eye"></i>
               </button>
               </div>

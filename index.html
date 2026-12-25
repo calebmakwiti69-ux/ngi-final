@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NGI Client Self Service | Sign In</title>
+  <script src="scripts/theme.js"></script>
 
   <!-- Font Awesome -->
   <script src="https://kit.fontawesome.com/fd1376bf0b.js" crossorigin="anonymous"></script>
@@ -18,10 +19,14 @@
   <script src="supabase/auth.js" defer></script>
 
   <link rel="stylesheet" href="styles/login-page.css">
+  <link rel="stylesheet" href="styles/theme.css">
 
   <script src="scripts/login.js" defer></script>
 </head>
 <body>
+  <button type="button" class="themeToggle themeToggleFloating" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+  </button>
 
   <main class="mainContainer">
     <div class="auth-card">

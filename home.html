@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | NGI Client Self Service</title>
+  <script src="scripts/theme.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/theme.css">
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase/auth.js" defer></script>
@@ -25,6 +27,9 @@
 
     <!-- Top-Right User Profile Trigger -->
     <div class="headerRight">
+      <button type="button" class="themeToggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
       <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
         <i class="fa-solid fa-circle-user"></i>
       </button>

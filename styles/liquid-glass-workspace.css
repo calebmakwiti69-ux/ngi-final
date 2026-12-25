@@ -1,0 +1,781 @@
+/* ==========================================================================
+   Workspace & Motor Quote — Apple-Inspired Liquid Glass Edition
+   ========================================================================== */
+
+/* ==========================================================================
+1. Workspace Shell & Sticky Bars
+   ========================================================================== */
+.workspaceMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-height));
+  background: transparent;
+}
+
+.workspaceTopBar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 6px 20px rgba(0, 36, 125, 0.05);
+  padding: 10px 24px;
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.workspaceScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+
+  /* Hide scrollbar while keeping vertical scrolling functional */
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* Legacy Edge / IE */
+}
+
+.workspaceScroll::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Edge, Opera */
+}
+
+.workspaceDock {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -6px 24px rgba(0, 36, 125, 0.06);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================================================
+2. Top Bar Controls (Back Link, Account Lookup & Mode Switcher)
+   ========================================================================== */
+.backClassesBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.backClassesBtn:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: var(--glass-border);
+  color: var(--brand-navy);
+}
+
+.accountBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.85));
+}
+
+.lookupInput {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.78);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.lookupInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+}
+
+.accountsLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--brand-navy);
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+  transition: background var(--transition), transform var(--transition);
+}
+
+.accountsLinkBtn:hover {
+  background: #ffffff;
+  transform: translateY(-0.5px);
+}
+
+.modeSwitchGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.85));
+}
+
+.modeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.modeBtn:hover {
+  color: var(--brand-navy);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.modeBtn.active {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.25));
+}
+
+.dockBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--transition), transform var(--transition), opacity var(--transition), filter var(--transition);
+}
+
+.dockBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dockPrev {
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+}
+
+.dockPrev:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-0.5px);
+}
+
+.dockNext {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.26));
+}
+
+.dockNext:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-0.5px);
+}
+
+/* ==========================================================================
+3. Motor Quote Form, Toolbar Counter & Guide Banner
+   ========================================================================== */
+.motorQuoteForm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--glass-shadow);
+}
+
+.guideWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quoteToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contextCounter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgba(40, 170, 225, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(40, 170, 225, 0.34);
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.counterLabel {
+  color: var(--brand-blue);
+  font-weight: 600;
+}
+
+.counterValue {
+  color: var(--brand-navy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guideToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--brand-navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.guideToggleBtn:hover,
+.guideToggleBtn[aria-expanded="true"] {
+  background: #ffffff;
+  border-color: rgba(40, 170, 225, 0.55);
+}
+
+.guideChevron {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.guideToggleBtn[aria-expanded="true"] .guideChevron {
+  transform: rotate(180deg);
+}
+
+.guideBanner {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+}
+
+.guideBanner.open {
+  display: flex;
+}
+
+.guideNotices,
+.guideCategoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.guideNoticeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--brand-navy);
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.guideNoticeItem i {
+  color: var(--brand-navy);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.guideCategoryCard {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--glass-border);
+}
+
+.guideCategoryCard h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 3px;
+}
+
+.guideCategoryCard p {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+4. Form Grids, Custom Sections & Action Bar
+   ========================================================================== */
+.fieldGrid3,
+.fieldGrid2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.fieldGrid3 > .quotationDiv {
+  flex: 1 1 calc((100% - 28px) / 3);
+  min-width: 220px;
+}
+
+.fieldGrid2 > .quotationDiv {
+  flex: 1 1 calc((100% - 14px) / 2);
+  min-width: 240px;
+}
+
+.quotationDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.quotationDiv label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-navy);
+}
+
+.quotationDiv input,
+.quotationDiv select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.85));
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.quotationDiv input:focus,
+.quotationDiv select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+}
+
+.toggleCustom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.88));
+  cursor: pointer;
+}
+
+.toggleLabel {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-navy);
+  cursor: pointer;
+}
+
+.toggleSwitch {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-navy);
+  cursor: pointer;
+}
+
+.customSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.85));
+}
+
+.sectionHint {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.optionGrid4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.optionGrid4 > .optionTile {
+  flex: 1 1 calc((100% - 30px) / 4);
+  min-width: 190px;
+}
+
+.optionTile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.optionTile:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(40, 170, 225, 0.5);
+}
+
+.optionTile input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-navy);
+  flex-shrink: 0;
+}
+
+.quoteActionsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bottomNavigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rowActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.rowActionBtn:hover {
+  background: #ffffff;
+  border-color: var(--brand-navy);
+  transform: translateY(-1px);
+}
+
+.dangerBtn {
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(254, 242, 242, 0.72);
+}
+
+.dangerBtn:hover {
+  background: rgba(254, 226, 226, 0.9);
+  border-color: #ef4444;
+}
+
+.genQuoteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.28));
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.genQuoteBtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Validation error states (works on native controls, wrappers, or containers) */
+.quotationDiv input.fieldError,
+.quotationDiv select.fieldError,
+.quotationDiv [aria-invalid="true"] {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  background: rgba(255, 250, 250, 0.9);
+}
+
+.quotationDiv .customSelect.fieldError .customSelectTrigger,
+.quotationDiv .customSelect [aria-invalid="true"] ~ .customSelectTrigger {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  background: rgba(255, 250, 250, 0.9);
+}
+
+.quotationDiv.fieldError input,
+.quotationDiv.fieldError select {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.quotationDiv .fieldErrorText {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #dc2626;
+}
+
+/* ==========================================================================
+   Pagination (Top Layer, Search-Engine Windowing)
+   ========================================================================== */
+.pagination {
+  order: -1;
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pagination button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  color: var(--brand-navy);
+  cursor: pointer;
+  border-radius: 9px;
+  flex-shrink: 0;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.pagination button:hover:not(:disabled):not(.active) {
+  background-color: #ffffff;
+  border-color: rgba(40, 170, 225, 0.55);
+}
+
+.pagination button.active {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  cursor: default;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination .pageEllipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 30px;
+  font-size: 12px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+@media (max-width: 680px) {
+  .pagination {
+    justify-content: center;
+  }
+
+  .pagination button {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================================================
+5. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .workspaceMain {
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .workspaceTopBar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .modeSwitchGroup {
+    grid-column: 1 / -1;
+    justify-self: start;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspaceTopBar {
+    padding: 10px 16px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .backClassesBtn {
+    padding: 0 10px;
+  }
+
+  .backClassesBtn span {
+    display: none;
+  }
+
+  .accountBar,
+  .modeSwitchGroup {
+    width: 100%;
+  }
+
+  .modeSwitchGroup {
+    overflow-x: auto;
+  }
+
+  .workspaceScroll,
+  .motorQuoteForm {
+    padding: 16px;
+  }
+
+  .guideNotices,
+  .guideCategoryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fieldGrid3 > .quotationDiv,
+  .fieldGrid2 > .quotationDiv,
+  .optionGrid4 > .optionTile {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .quoteActionsBar,
+  .bottomNavigation,
+  .genQuoteContainer,
+  .genQuoteBtn {
+    width: 100%;
+  }
+
+  .bottomNavigation .rowActionBtn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .genQuoteBtn {
+    justify-content: center;
+  }
+
+  .workspaceDock {
+    padding: 12px 16px;
+  }
+}
+

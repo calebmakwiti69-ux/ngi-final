@@ -187,7 +187,7 @@
   height: 40px;
   padding: 0 14px 0 22px;
   background: var(--bg-surface);
-  border: 1px solid #dce3ef;
+  border: none;
   border-radius: 17px;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
@@ -275,7 +275,7 @@
   background: var(--bg-canvas);
   padding: 5px;
   border-radius: 13px;
-  border: 1px solid var(--border-subtle);
+  border: none;
   justify-self: end;
 }
 
@@ -651,7 +651,6 @@
 }
 
 .genQuoteBtn:hover {
-  background: var(--bg-canvas);
   border-color: var(--brand-navy);
 }
 
@@ -733,14 +732,12 @@
 }
 
 .pagination button.active {
-  background-color: var(--brand-navy);
   color: #ffffff;
   border-color: var(--brand-navy);
   box-shadow: 0 2px 5px rgba(0, 36, 125, 0.18);
 }
 
 .pagination button:not(.active):hover {
-  background-color: var(--bg-canvas);
   border-color: var(--brand-navy);
 }
 
@@ -1049,7 +1046,7 @@
   backdrop-filter: blur(12px);
   border: 1px solid rgba(15, 23, 42, 0.1);
   color: var(--text-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
 }
 
 .rowActionBtn:hover {

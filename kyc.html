@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know Your Customer (KYC) | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/accounts.css" />
+  <link rel="stylesheet" href="styles/kyc.css" />
+
+  <script src="scripts/home.js" defer></script>
+  <script src="scripts/kyc.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+
+    
+
+  <!-- Top Header -->
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance" />
+      </a>
+    </div>
+
+    <!-- Top-Right User Profile Trigger -->
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <a href="accounts.html" id="accountsListBtn" class="navItem active" data-tooltip="Accounts — Manage entities & KYC details">
+          <i class="fa-solid fa-user-group"></i>
+          <span class="navLabel">Accounts</span>
+        </a>
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main KYC Content -->
+    <main class="homeContentContainer" id="homeContentContainer">
+      <header class="accountsHeader">
+        <div class="accountsTitleGroup">
+          <h1 class="welcomeHeading">Know Your Customer (KYC)</h1>
+          <p class="welcomeSub" id="kycAccountContext">Complete Account Verification</p>
+        </div>
+      </header>
+
+      <form id="kycForm" class="KYCPage" novalidate>
+        <!-- Category -->
+        <section class="kycSectionCard">
+          <h2 class="kycSectionTitle">Account Category</h2>
+          <div class="kycChipRow">
+            <label class="kycChip">
+              <input type="radio" name="clientCategory" value="individual" />
+              <span>Individual</span>
+            </label>
+            <label class="kycChip" id="bussCategory">
+              <input type="radio" name="clientCategory" value="business" />
+              <span>Business</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Identity Details -->
+        <section class="kycSectionCard" id="identitySection" hidden>
+          <h2 class="kycSectionTitle" id="identityLabel">Identity Details</h2>
+
+          <div class="kycGrid2" id="identityContainer">
+            <div class="kycField kycSpan2" id="titleContainer">
+              <span class="kycLabel">Title</span>
+              <div class="kycChipRow" id="titleOptionContainer">
+                <label class="kycChip"><input type="radio" name="title" value="Mr" /><span>Mr</span></label>
+                <label class="kycChip"><input type="radio" name="title" value="Mrs" /><span>Mrs</span></label>
+                <label class="kycChip"><input type="radio" name="title" value="Miss" /><span>Miss</span></label>
+                <label class="kycChip"><input type="radio" name="title" value="Other" /><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="kycField kycSpan2">
+              <label for="insuredName" class="kycLabel">Insured Name</label>
+              <input type="text" name="insuredName" id="insuredName" class="kycControl" />
+            </div>
+
+            <div class="kycField">
+              <label for="postalAddress" class="kycLabel">Postal Address</label>
+              <input type="text" name="postalAddress" id="postalAddress" class="kycControl" />
+            </div>
+
+            <div class="kycField">
+              <label for="physicalAddress" class="kycLabel">Physical Address</label>
+              <input type="text" name="physicalAddress" id="physicalAddress" class="kycControl" />
+            </div>
+
+            <div class="kycField" id="mobiles">
+              <label for="mobileNumber" class="kycLabel">Mobile No.</label>
+              <input type="tel" name="mobileNumber" id="mobileNumber" class="kycControl" />
+            </div>
+
+            <div class="kycField">
+              <label for="telephoneNumber" class="kycLabel">Tel No.</label>
+              <input type="tel" name="telephoneNumber" id="telephoneNumber" class="kycControl" />
+            </div>
+
+            <div class="kycField kycSpan2 error-container">
+              <div class="kycError" id="phone-error"></div>
+            </div>
+
+            <div class="kycField" id="indIdContainer">
+              <label for="identityType" class="kycLabel">Identity Type</label>
+              <select id="identityType" name="identityType" class="kycControl">
+                <option value="" selected disabled>Select identity type</option>
+                <option value="NationalID">National ID</option>
+                <option value="Passport">Passport</option>
+                <option value="Licence">Licence</option>
+              </select>
+            </div>
+
+            <div class="kycField">
+              <label for="identityNo" class="kycLabel">Identity No.</label>
+              <input type="text" data-no-uppercase="true" name="identityNo" id="identityNo" class="kycControl" />
+            </div>
+
+            <div class="kycField" id="compCertContainer">
+              <label for="registrationDate" class="kycLabel">Date of Registration</label>
+              <input type="date" name="registrationDate" id="registrationDate" class="kycControl" />
+            </div>
+
+            <div class="kycField">
+              <label for="registrationNumber" class="kycLabel">Registration No.</label>
+              <input type="text" name="registrationNumber" id="registrationNumber" class="kycControl" />
+            </div>
+
+            <!-- Replace #uploadBox inside #identityContainer -->
+            <div class="kycField kycSpan2" id="uploadBox">
+                <div class="kycAttachHeader">
+                    <span class="kycLabel">Attach ID</span>
+                    <div class="kycAttachToolbar">
+                    <button type="button" class="kycMiniBtn" id="kycClearFilesBtn" hidden>
+                        <i class="fa-solid fa-trash"></i> Clear
+                    </button>
+                    <button type="button" class="kycMiniBtn" id="photosBtn">
+                        <i class="fa-solid fa-paperclip"></i> Add Files
+                    </button>
+                    </div>
+                </div>
+
+                <div class="kycDropZone" id="idDropZone" role="button" tabindex="0" aria-label="Attach ID documents by dragging or clicking">
+                    <div id="kycDropEmpty">
+                    <i class="fa-solid fa-cloud-arrow-up kycDropIcon" aria-hidden="true"></i>
+                    <div class="kycDropTitle">Drag &amp; drop ID documents here, or click to browse</div>
+                    <div class="kycDropHint">Supports PDF, JPG, PNG, and WEBP · Click any card to preview · Drag cards to reorder</div>
+                    </div>
+
+                    <div class="kycPreviewGrid" id="fileList" hidden></div>
+                    <div class="kycPreviewList" id="fileListCompact" hidden></div>
+                </div>
+
+                <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,application/pdf" multiple hidden />
+            </div>
+
+            <div class="kycField kycSpan2">
+              <label for="emailAddress" class="kycLabel">Email</label>
+              <input type="email" data-no-uppercase="true" name="emailAddress" id="emailAddress" class="kycControl" />
+              <div class="kycError" id="email-error"></div>
+            </div>
+
+            <div class="kycField kycSpan2">
+              <label for="contactPerson" class="kycLabel">Contact Person</label>
+              <input type="text" name="contactPerson" id="contactPerson" class="kycControl" />
+            </div>
+
+            <div class="kycField">
+              <label for="referredBy" class="kycLabel">Referred by</label>
+              <select id="referredBy" name="referredBy" class="kycControl">
+                <option value="" selected disabled>Select referrer</option>
+                <option value="direct">Direct</option>
+                <option value="broker">Broker</option>
+                <option value="agent">Agent</option>
+              </select>
+            </div>
+
+            <div class="kycField" id="referralCode">
+              <label for="refCode" class="kycLabel" id="referralName">Referral Code</label>
+              <input type="text" name="referralCode" id="refCode" class="kycControl" />
+            </div>
+          </div>
+        </section>
+
+       <!-- Individual Details -->
+        <section class="kycSectionCard individualDetails" id="individualDetlContainer" hidden>
+          <h2 class="kycSectionTitle">Individual Details</h2>
+          <div class="kycGrid2">
+            <!-- Row 1 -->
+            <div class="kycField">
+              <span class="kycLabel">Gender</span>
+              <div class="kycChipRow" id="genderContainer">
+                <label class="kycChip"><input type="radio" name="gender" value="male" /><span>Male</span></label>
+                <label class="kycChip"><input type="radio" name="gender" value="female" /><span>Female</span></label>
+              </div>
+            </div>
+
+            <div class="kycField">
+              <span class="kycLabel">Marital Status</span>
+              <div class="kycChipRow" id="maritalStatus">
+                <label class="kycChip"><input type="radio" name="maritalStatus" value="single" /><span>Single</span></label>
+                <label class="kycChip"><input type="radio" name="maritalStatus" value="married" /><span>Married</span></label>
+                <label class="kycChip"><input type="radio" name="maritalStatus" value="other" /><span>Other</span></label>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="kycField">
+              <span class="kycLabel">Nationality</span>
+              <div class="kycChipRow" id="nationality">
+                <label class="kycChip"><input type="radio" name="nationality" value="malawian" /><span>Malawian</span></label>
+                <label class="kycChip"><input type="radio" name="nationality" value="other" /><span>Other</span></label>
+              </div>
+              <input type="text" name="otherNationality" id="otherNationality" class="kycControl" placeholder="Specify nationality" hidden />
+            </div>
+
+            <div class="kycField">
+              <span class="kycLabel">Occupation</span>
+              <div class="kycChipRow" id="occupation">
+                <label class="kycChip"><input type="radio" name="occupation" value="employed" /><span>Employed</span></label>
+                <label class="kycChip"><input type="radio" name="occupation" value="entrepreneur" /><span>Entrepreneur</span></label>
+                <label class="kycChip"><input type="radio" name="occupation" value="other" /><span>Other</span></label>
+              </div>
+              <input type="text" placeholder="e.g. Marketer" name="otherOccupation" id="otherOccupation" class="kycControl" hidden />
+            </div>
+
+            <!-- Row 3 -->
+            <div class="kycField">
+              <span class="kycLabel">Status</span>
+              <div class="kycChipRow" id="residency">
+                <label class="kycChip"><input type="radio" name="residency" value="resident" /><span>Resident</span></label>
+                <label class="kycChip"><input type="radio" name="residency" value="nonresident" /><span>Non-Resident</span></label>
+              </div>
+            </div>
+
+            <div class="kycField">
+              <label for="dateOfBirth" class="kycLabel">Date of Birth</label>
+              <input type="date" name="dateOfBirth" id="dateOfBirth" class="kycControl" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Business Details -->
+        <section class="kycSectionCard" id="businessDtlContainer" hidden>
+          <h2 class="kycSectionTitle">Business Details</h2>
+          <div class="kycGrid2">
+            <div class="kycField">
+              <label for="organisationType" class="kycLabel">Type</label>
+              <select id="organisationType" name="organisationType" class="kycControl">
+                <option value="" selected disabled>Select Type</option>
+                <option value="individual business">Individual Business</option>
+                <option value="pvt. co. ltd">Pvt. Co. Ltd</option>
+                <option value="corporate body">Corporate Body</option>
+                <option value="partnership">Partnership</option>
+                <option value="public ltd">Public Ltd</option>
+                <option value="society">Society</option>
+                <option value="govt. inst.">Govt. Inst.</option>
+                <option value="trust/charity/ ngo">Trust/Charity/NGO</option>
+                <option value="other">Other</option>
+              </select>
+              <div id="specifyTypeLabel" class="kycLabel" hidden>Specify Type</div>
+              <div id="specifyTypeInput" hidden>
+                <input type="text" name="specifyType" id="specifyType" class="kycControl" />
+              </div>
+            </div>
+
+            <div class="kycField">
+              <label for="industry" class="kycLabel">Industry</label>
+              <select id="industry" name="industry" class="kycControl">
+                <option value="" selected disabled>Select Industry</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="construction">Construction</option>
+                <option value="education">Education</option>
+                <option value="engineering">Engineering</option>
+                <option value="financial">Financial</option>
+                <option value="health care">Health Care</option>
+                <option value="legal">Legal</option>
+                <option value="mining">Mining</option>
+                <option value="retail">Retail</option>
+                <option value="technology">Technology</option>
+                <option value="tourism">Tourism</option>
+                <option value="transportation">Transportation</option>
+                <option value="other">Other</option>
+              </select>
+              <div id="specifyIndustryLabel" class="kycLabel" hidden>Specify Industry</div>
+              <div id="specifyIndustryId" hidden>
+                <input type="text" name="specifyIndustry" id="specifyIndustry" class="kycControl" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banking -->
+       <section class="kycSectionCard" id="bankingSection" hidden>
+          <h2 class="kycSectionTitle">Banking Details</h2>
+          <div class="kycGrid2">
+            <div class="kycField">
+              <label for="bankName" class="kycLabel">Bank Name</label>
+              <input type="text" name="bankName" id="bankName" class="kycControl" />
+            </div>
+            <div class="kycField">
+              <label for="accNumber" class="kycLabel">Account No.</label>
+              <input type="text" name="accNumber" id="accNumber" class="kycControl" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Declaration & Signature -->
+        <section class="kycSectionCard declarationContainer" id="declarationContainer" hidden>
+          <h2 class="kycSectionTitle" id="declarationLabel">Declaration</h2>
+          <ol type="a" class="kycDeclarationList">
+            <li>I/We hereby confirm that all information provided in this form is true, complete and accurate.</li>
+            <li>I/We hereby authorize NICO General Insurance Company Limited and its designated agents and representatives to conduct credit reference checks regarding my/our credit worthiness for the purpose of deciding whether to provide insurance services on credit.</li>
+            <li>I/We further authorize any individual, firm, company, corporation, organization or public body to provide information regarding my/our credit worthiness to NICO General Insurance Company Limited and its designated agents and representatives.</li>
+          </ol>
+
+          <div class="kycSignatoryRow">
+            <div class="kycInlineField kycSignatoryMain">
+              <label for="authorisedSignatory" class="kycInlineLabel">Signed By</label>
+              <input type="text" name="authorisedSignatory" id="authorisedSignatory" class="kycControl" readonly />
+            </div>
+
+            <div class="kycInlineField kycSignatoryCapacity">
+              <label for="signatoryPosition" class="kycInlineLabel">Capacity</label>
+              <input type="text" name="signatoryPosition" id="signatoryPosition" class="kycControl" placeholder="e.g. Managing Director / Broker" />
+            </div>
+          </div>
+
+          <div class="kycSignatureRow">
+            <div class="kycSigControlsCol">
+              <span class="kycInlineLabel">Signature</span>
+              <div class="kycSigTools">
+                <button type="button" class="kycMiniBtn" id="undoSigBtn" onclick="undoSignature()" aria-label="Undo signature">
+                  <i class="fa-solid fa-rotate-left"></i> Undo
+                </button>
+                <button type="button" class="kycMiniBtn" id="clearSigBtn" onclick="clearSignature()" aria-label="Clear signature">
+                  <i class="fa-solid fa-eraser"></i> Clear
+                </button>
+                <button type="button" class="kycMiniBtn" id="uploadSigBtn" onclick="triggerSignatureUpload()" aria-label="Upload signature">
+                  <i class="fa-solid fa-upload"></i> Upload
+                </button>
+                <input type="file" id="sigUploadInput" accept="image/png,image/jpeg,image/webp" hidden onchange="handleSignatureUpload(event)" />
+              </div>
+            </div>
+
+            <div class="kycSigPadCol">
+              <canvas id="signaturePad" height="120"></canvas>
+            </div>
+
+            <div class="kycSigDateCol">
+              <label for="signatureDate" class="kycInlineLabel">Date</label>
+              <input type="text" name="signatureDate" id="signatureDate" class="kycControl" />
+            </div>
+          </div>
+
+          <div class="kycSubmitBar">
+            <button type="button" class="genQuoteBtn" id="submitBtn">
+              Submit
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loadingAnimation" id="loadingAnimation">
+    <div class="general">
+      <span>N</span><span>I</span><span>C</span><span>O</span>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="customAlert" class="alertBox">
+    <div class="alertcard">
+      <div class="systemName">NGI Client Self Service</div>
+      <div class="actualMessage" id="alertText">Message</div>
+      <div class="alertActions">
+        <button type="button" class="cancelChanges" id="cancelChanges">NO</button>
+        <button type="button" class="closeAlertBtn" id="confirmAlertBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add before </body> -->
+    <div class="kycDocModal" id="kycDocModal" hidden aria-modal="true" role="dialog">
+        <div class="kycDocModalCard">
+            <div class="kycDocModalHeader">
+            <div class="kycDocModalMeta">
+                <span class="kycDocBadge" id="kycModalBadge">PDF</span>
+            </div>
+            <div class="kycDocModalActions">
+                <button type="button" class="kycMiniBtn" id="kycZoomOutBtn" title="Zoom out">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <span class="kycDocZoomLabel" id="kycZoomLabel">100%</span>
+                <button type="button" class="kycMiniBtn" id="kycZoomInBtn" title="Zoom in">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button type="button" class="kycRemoveFileBtn kycModalClose" id="kycCloseModalBtn" aria-label="Close preview">
+                <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            </div>
+
+            <div class="kycDocModalBody" id="kycModalBody"></div>
+
+            <div class="kycDocModalFooter" id="kycModalFooter" hidden>
+            <button type="button" class="kycMiniBtn" id="kycPrevPageBtn">
+                <i class="fa-solid fa-arrow-left"></i> Prev
+            </button>
+            <span id="kycPageIndicator">Page 1 of 1</span>
+            <button type="button" class="kycMiniBtn" id="kycNextPageBtn">
+                Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -29,7 +29,7 @@ Agreed with the owner in December 2026. Use together with `ngi-security`. If a r
 ## Sign-up, first sign-in and the KYC lock
 
 1. Sign-up creates the Supabase Auth account only. No `kyc` row, link or account number, because an entity may already exist for that person.
-2. A confirmation email goes out through Resend. Nobody can sign in with a password until the email is confirmed.
+2. A confirmation email goes out through Resend. Nobody can sign in with a password until the email is confirmed. Google sign-up skips this email because Google has already verified the address; the KYC lock still applies.
 3. At sign-in, check whether the UUID has its own account number. If not, the profile status is "none".
 4. While it is "none", show a notification with a 1, "Complete your profile", and lock the services. This applies to everyone, staff and brokers included, so each transaction traces back to a verified person.
 5. Home, the notification, Profile, the theme button and Log Out stay open. Profile (under the profile icon) and the notification open the KYC form.

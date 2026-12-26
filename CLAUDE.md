@@ -21,6 +21,22 @@ Technical rules shared with Copilot: @.github/copilot-instructions.md
 - `ngi-accounts`: who staff, brokers and customers are, KYC, entities, referral codes, and who may see which records.
 - `supabase` and `supabase-postgres-best-practices`: together with `ngi-security` for backend work.
 
+## Where we stopped (26 December 2026)
+
+Done: shared styles, themes, tooltips and sidebar; login check on every portal page; sign-up with a confirmation email, which the owner has tested with real emails.
+
+Next, one piece at a time, each with a plan and approval first:
+
+1. Login: check on the server whether the person has an account number, and whether they are staff, broker or customer. Show their real name.
+2. Notification with a 1, "Complete your profile", and the KYC lock on services. Profile opens the KYC form.
+3. KYC saving: matching check, random 11-digit account number and link.
+
+Before step 2, confirm with the owner that services unlock when KYC is submitted, with cover issued only after staff approve it.
+
+Waiting on the owner: paste the latest `supabase/templates/confirm-signup.html` into Supabase (the version without the long link), share the Binance email they like, and say whether to hide Microsoft Edge's extra show-password button.
+
+Update this section at the end of each session.
+
 ## Roadmap
 
 1. Sign-in and roles (staff, broker or customer, with their real name)
@@ -32,7 +48,7 @@ Technical rules shared with Copilot: @.github/copilot-instructions.md
 7. Claims
 8. Other insurance classes
 
-Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Page design and login check only, with sample data and no saving yet: KYC, accounts, account management. Only login has been migrated to the backend; the premium calculator and email run as Supabase functions whose code is not in this repository.
+Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Page design and login check only, with sample data and no saving yet: KYC, accounts, account management. Only sign-up and login have been migrated to the backend. The premium calculator runs as a Supabase function whose code is not in this repository. The email function is in `supabase/functions/send-custom-email`; nothing calls it at the moment. Supabase itself sends the confirmation email, using `supabase/templates/confirm-signup.html` pasted into its dashboard, so a change to that file does nothing until it is pasted again.
 
 Linked but not built: profile, transactions, receipts, claims, claims history, subclasses.
 

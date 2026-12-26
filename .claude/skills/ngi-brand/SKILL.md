@@ -79,3 +79,9 @@ Published service times (NICO Customer Service Charter, read December 2026; conf
 - Labels and buttons in Proper Case; longer explanations as normal sentences.
 - Money: `MK 1,234,567`. Dates: `26 Dec 2026`.
 - Errors say what happened and what to do, without technical codes.
+- Keep on-screen messages to one short line where possible.
+
+## Emails
+
+- Short and clean, with one clear button. The owner likes Binance's email layout; keep NICO's colours and logo.
+- Do not print long links, which customers take for spam. Do not use link shorteners: they hide the destination and would hold private sign-in links.

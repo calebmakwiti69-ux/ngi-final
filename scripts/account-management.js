@@ -2,7 +2,7 @@
 // Shared Constants & Helpers
 // ============================================================================
 const ACTIVE_ACCOUNT_STORAGE_KEY = 'ngi_active_managed_account';
-const DIRECT_CHANNEL_CODE = 'DC100001';
+const DIRECT_CHANNEL_CODE = 'DIRECT';
 
 function setElementVisible(el, visible, displayValue = '') {
   if (!el) return;
@@ -24,7 +24,7 @@ function escapeHtml(value) {
 // ============================================================================
 function createSessionContext() {
   const MOCK_USER = {
-    referralCode: 'DC100001',
+    referralCode: 'DIRECT',
     userRole: 'direct_admin',
     directAdmin: 'true',
   };
@@ -138,7 +138,7 @@ function applyTabPermissions(ctx, session) {
   // Handlers allowed on any account type for direct admins
   setElementVisible(handlersBtn, ctx.canManageHandlers);
 
-  // D-List gated to DC100001 / direct admin
+  // D-List gated to DIRECT / direct admin
   const canUseDirectTools = session.referralCode === DIRECT_CHANNEL_CODE || session.isDirectAdmin;
   setElementVisible(dListBtn, canUseDirectTools);
   setElementVisible(addNewBtn, true);

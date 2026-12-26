@@ -197,6 +197,12 @@ body {
   padding: 4px;
 }
 
+/* Hide Microsoft Edge's own show-password button; ours works in every browser */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .toggle-password:hover {
   color: var(--nico-navy);
 }
@@ -312,6 +318,71 @@ body {
 .link-btn:hover {
   color: var(--nico-navy);
   text-decoration: underline;
+}
+
+/* Email Confirmation */
+.primary-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.authNotice {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--success-border);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+
+.authNotice:empty,
+.confirmStatus:empty {
+  display: none;
+}
+
+.confirmIcon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--accent-soft-text);
+  background: var(--accent-soft);
+}
+
+#confirmEmailTitle:focus {
+  outline: none;
+}
+
+.confirmAddress {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.confirmHelp {
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.confirmStatus {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--success-text);
+}
+
+.confirmStatus.is-error {
+  color: var(--danger-text);
 }
 
 /* OTP Inputs */

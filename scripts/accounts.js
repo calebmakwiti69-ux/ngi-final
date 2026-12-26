@@ -14,7 +14,7 @@ const ACTIVE_ACCOUNT_STORAGE_KEY = 'ngi_active_managed_account';
 // ============================================================================
 function createSessionContext() {
   const MOCK_USER = {
-    referralCode: 'DC100001', // try 'DC100001' or 'BR-100'
+    referralCode: 'DIRECT', // try 'DIRECT' or 'BR-100'
     userRole: 'direct_admin',
     fullName: 'Caleb Makwiti',
     email: 'caleb@example.com',
@@ -139,7 +139,7 @@ function initAccountSearch() {
 // 3. Account Drawer Module (Summary + Permissions + Inline Actions)
 // ============================================================================
 function initAccountDrawer(session) {
-  const DIRECT_CHANNEL_CODE = 'DC100001';
+  const DIRECT_CHANNEL_CODE = 'DIRECT';
 
   const TYPE_LABELS = {
     personal: 'Personal',

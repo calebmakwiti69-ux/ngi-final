@@ -42,6 +42,7 @@
           <h1 class="title">Welcome Back</h1>
           <p class="subtitle">Sign in to manage your policies and claims</p>
         </div>
+        <div class="authNotice" id="loginNotice" role="status"></div>
 
         <button type="button" class="google-btn" id="googleSignInBtn">
           <svg class="google-logo-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -108,7 +109,6 @@
           </svg>
           <span>Sign up with Google</span>
         </button>
-        <div class="error" id="createAuthError" role="alert" aria-live="polite"></div>
 
         <div class="divider">
           <span>OR</span>
@@ -139,11 +139,31 @@
           </div>
 
           <button type="submit" class="primary-btn createAccBtn" id="createAccBtn">Create Account</button>
+          <div class="error" id="createAuthError" role="alert" aria-live="polite"></div>
         </form>
 
         <footer class="auth-footer">
           <p id="alreadyPrg">Already have an account?</p>
           <button type="button" class="link-btn signInBtn" onclick="switchlogIn()">Sign In</button>
+        </footer>
+      </section>
+
+      <!-- CONFIRM EMAIL VIEW (shown after creating an account) -->
+      <section class="auth-view" id="confirmEmailContainer" style="display: none;">
+        <div class="view-header">
+          <div class="confirmIcon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></div>
+          <h1 class="title" id="confirmEmailTitle" tabindex="-1">Check Your Email</h1>
+          <p class="subtitle" id="confirmEmailMessage">Open the confirmation link we sent to:</p>
+          <p class="confirmAddress" id="confirmEmailAddress"></p>
+        </div>
+
+        <p class="confirmHelp">Can't find it? Check your spam folder.</p>
+
+        <button type="button" class="primary-btn" id="resendConfirmBtn">Resend Email</button>
+        <div class="confirmStatus" id="confirmEmailStatus" role="status"></div>
+
+        <footer class="auth-footer">
+          <button type="button" class="link-btn signInBtn" onclick="confirmSwitchlogIn()">Back to Sign In</button>
         </footer>
       </section>
 

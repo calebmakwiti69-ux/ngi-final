@@ -82,7 +82,7 @@
   // Buttons, plus links that look and act like buttons
   const tooltipTargets = 'button, a.navItem, a.rowActionBtn, a.primaryCtaBtn, a.accountsLinkBtn';
   function syncButtonTooltip(button) {
-    if (button.closest('.workspaceToast, #customAlert, .workspaceConfirmDialog')) {
+    if (button.closest('.workspaceToast, #customAlert, .workspaceConfirmDialog, #confirmEmailContainer')) {
       delete button.dataset.appTooltip;
       button.removeAttribute('title');
       return;

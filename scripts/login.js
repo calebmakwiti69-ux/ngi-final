@@ -5,7 +5,13 @@ const VIEWS = {
   create: 'CreateAcccontainer',
   forgot: 'forgotPasswordContainer',
   update: 'updatePasswordContainer',
+  confirm: 'confirmEmailContainer',
 };
+
+// Supabase allows one confirmation email per address each minute.
+const RESEND_WAIT_SECONDS = 60;
+
+const EMAIL_LIMIT_CODES = ['over_email_send_rate_limit', 'over_request_rate_limit'];
 
 function showView(activeKey) {
   Object.entries(VIEWS).forEach(([key, id]) => {
@@ -104,6 +110,7 @@ function clearLoginForm() {
   Array.from(failIcons).forEach((icon) => {
     icon.style.display = 'none';
   });
+  setLoginNotice('');
   if (footerPrg) {
     footerPrg.textContent = "Don't have an account?";
     footerPrg.style.color = '';
@@ -279,75 +286,141 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Reusable email dispatcher for any portal event (client or internal Outlook)
-async function sendPortalEmail(emailPayload, accessToken) {
-  if (!accessToken) throw new Error('No authenticated session available.');
+// Email confirmation: the address stays in memory only, never in the page address or storage
+let pendingEmail = '';
+let resendTimer = null;
 
-  const { data, error } = await supabaseClient.functions.invoke('send-custom-email', {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    body: emailPayload
-  });
-
-  if (error) {
-    console.error('Email function response:', error.context);
-    if (error.context instanceof Response) {
-      console.error('Response body:', await error.context.clone().text());
-    }
-    throw error;
-  }
-
-  return data;
+// Page the emailed link returns to. It must be listed in Supabase under Redirect URLs.
+function getConfirmRedirectUrl() {
+  return new URL('index.html?confirmed=1', window.location.href).href;
 }
 
+function setConfirmStatus(message, isError = false) {
+  const statusEl = document.getElementById('confirmEmailStatus');
+  if (!statusEl) return;
+  statusEl.textContent = message;
+  statusEl.classList.toggle('is-error', isError);
+}
 
+function startResendWait(seconds = RESEND_WAIT_SECONDS) {
+  const button = document.getElementById('resendConfirmBtn');
+  if (!button) return;
+
+  window.clearInterval(resendTimer);
+  const endsAt = Date.now() + seconds * 1000;
+
+  const update = () => {
+    const left = Math.ceil((endsAt - Date.now()) / 1000);
+    button.disabled = left > 0;
+    button.textContent = left > 0 ? `Resend Email (${left}s)` : 'Resend Email';
+    if (left <= 0) window.clearInterval(resendTimer);
+  };
+
+  update();
+  if (seconds > 0) resendTimer = window.setInterval(update, 1000);
+}
+
+// justSent is false when someone signs in before confirming, so they can resend at once
+function showConfirmEmail(email, justSent) {
+  pendingEmail = email;
+
+  const messageEl = document.getElementById('confirmEmailMessage');
+  const addressEl = document.getElementById('confirmEmailAddress');
+  if (messageEl) {
+    messageEl.textContent = justSent
+      ? 'Open the confirmation link we sent to:'
+      : 'Please confirm your email before signing in. Use the link sent to:';
+  }
+  if (addressEl) addressEl.textContent = email;
+
+  setConfirmStatus('');
+  startResendWait(justSent ? RESEND_WAIT_SECONDS : 0);
+  showView('confirm');
+  document.getElementById('confirmEmailTitle')?.focus();
+}
+
+function confirmSwitchlogIn() {
+  window.clearInterval(resendTimer);
+  pendingEmail = '';
+  clearLoginForm();
+  showView('login');
+}
+
+async function handleResendConfirmation() {
+  if (!pendingEmail) return;
+
+  const button = document.getElementById('resendConfirmBtn');
+  if (button) button.disabled = true;
+  setConfirmStatus('Sending...');
+
+  try {
+    const { error } = await supabaseClient.auth.resend({
+      type: 'signup',
+      email: pendingEmail,
+      options: { emailRedirectTo: getConfirmRedirectUrl() },
+    });
+    if (error) throw error;
+    setConfirmStatus('If this email still needs confirming, a new link is on its way.');
+    startResendWait();
+  } catch (error) {
+    console.error('Resend confirmation error:', error?.code || error?.status || 'unknown');
+    const isLimited = EMAIL_LIMIT_CODES.includes(error?.code);
+    setConfirmStatus(
+      isLimited
+        ? 'Too many emails requested. Please wait a few minutes, then try again.'
+        : 'We could not send the email right now. Please try again.',
+      true
+    );
+    startResendWait(isLimited ? RESEND_WAIT_SECONDS : 0);
+  }
+}
+
+function getCreateAccountError(error) {
+  if (EMAIL_LIMIT_CODES.includes(error?.code)) {
+    return 'Too many attempts right now. Please wait a few minutes, then try again.';
+  }
+  if (error?.code === 'weak_password') {
+    return 'This password is too easy to guess. Please choose a stronger one.';
+  }
+  if (error?.code === 'email_address_invalid') {
+    return 'This email address cannot be used. Please check it or use another one.';
+  }
+  return 'We could not create your account right now. Please try again later.';
+}
 
 async function handleCreateAccount() {
   const email = document.getElementById('c-emailinput')?.value.trim().toLowerCase() || '';
   const password = document.getElementById('c-passwordinput')?.value || '';
-  const statusEl = document.getElementById('alreadyPrg');
+  const createButton = document.getElementById('createAccBtn');
 
-  const setStatus = (msg, color) => {
-    if (!statusEl) return;
-    statusEl.textContent = msg;
-    statusEl.style.color = color;
-  };
-
-  if (!email || !password) {
-    setStatus('Email and password are required.', '#dc2626');
-    return;
-  }
-
+  setLoginError('', 'create');
   showLoader();
+  if (createButton) createButton.disabled = true;
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: getConfirmRedirectUrl() },
+    });
 
-    if (error) throw error;
+    // Treat a registered email like a new one, so nobody can test who has an account.
+    if (error && error.code !== 'user_already_exists') throw error;
 
-    if (!data.user) {
-      throw new Error('Account creation could not be confirmed.');
+    // A session here means email confirmation is switched off in Supabase.
+    if (data?.session) {
+      window.location.replace('home.html');
+      return;
     }
 
-    try {
-      if (!data.session?.access_token) {
-        throw new Error('Account created, but no active session was returned. Check Supabase email confirmation settings.');
-      }
-
-      await sendPortalEmail({
-        to: email,
-        templateId: 'welcome-email' 
-      }, data.session.access_token);
-
-      setStatus('Account created and welcome email sent.', '#16a34a');
-    } catch (emailErr) {
-      console.error('Welcome email error:', emailErr);
-      setStatus('Account created successfully.', '#d97706');
-    }
-  } catch (err) {
-    console.error('Create account error:', err);
-    setStatus(err.message || 'Failed to create account. Please try again.', '#dc2626');
+    clearCreateForm();
+    showConfirmEmail(email, true);
+  } catch (error) {
+    console.error('Create account error:', error?.code || error?.status || 'unknown');
+    setLoginError(getCreateAccountError(error), 'create');
   } finally {
     hideLoader();
+    if (createButton) createButton.disabled = false;
   }
 }
 
@@ -370,6 +443,11 @@ document.addEventListener('submit', function (e) {
 function setLoginError(message, view = 'login') {
   const errorEl = document.getElementById(view === 'create' ? 'createAuthError' : 'loginAuthError');
   if (errorEl) errorEl.textContent = message;
+}
+
+function setLoginNotice(message) {
+  const noticeEl = document.getElementById('loginNotice');
+  if (noticeEl) noticeEl.textContent = message;
 }
 
 function validateLoginForm() {
@@ -402,6 +480,7 @@ async function handleLogin() {
   if (!validateLoginForm()) return;
 
   setLoginError('');
+  setLoginNotice('');
   showLoader();
   if (loginButton) loginButton.disabled = true;
 
@@ -414,6 +493,10 @@ async function handleLogin() {
 
     window.location.replace('home.html');
   } catch (error) {
+    if (error?.code === 'email_not_confirmed') {
+      showConfirmEmail(email, false);
+      return;
+    }
     console.error('Sign-in error:', error);
     setLoginError('Unable to sign in. Check your email and password, then try again.');
   } finally {
@@ -465,10 +548,20 @@ document.addEventListener('click', (event) => {
   }
 });
 
+document.getElementById('resendConfirmBtn')?.addEventListener('click', handleResendConfirmation);
+
 document.addEventListener('DOMContentLoaded', async () => {
-  const reason = new URLSearchParams(window.location.search).get('reason');
-  if (reason === 'session-expired') {
+  const params = new URLSearchParams(window.location.search);
+  const linkError = params.get('error_code') || params.get('error')
+    || new URLSearchParams(window.location.hash.slice(1)).get('error_code');
+
+  if (params.get('reason') === 'session-expired') {
     setLoginError('Your session expired or you are not signed in. Please sign in to continue.');
+  } else if (linkError && params.has('confirmed')) {
+    // Some email systems open links first, so the email may already be confirmed.
+    setLoginError('This link has expired or was already used. Try signing in. If your email still needs confirming, we will offer you a new link.');
+  } else if (params.has('confirmed')) {
+    setLoginNotice('Thank you. Please sign in to continue.');
   }
 
   try {
@@ -477,6 +570,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (data.user) window.location.replace('home.html');
   } catch (error) {
     console.error('Unable to check the current sign-in state:', error);
+  }
+
+  // Remove the one-time link details once Supabase has read them
+  if (params.has('confirmed')) {
+    window.history.replaceState({}, '', window.location.pathname);
   }
 });
 

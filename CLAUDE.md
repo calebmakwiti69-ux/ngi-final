@@ -18,19 +18,21 @@ Technical rules shared with Copilot: @.github/copilot-instructions.md
 
 - `ngi-brand`: any page, style, layout or customer-facing wording. It overrides general design plugins.
 - `ngi-security`: login, roles, database, file uploads, payments, or personal data.
+- `ngi-accounts`: who staff, brokers and customers are, KYC, entities, referral codes, and who may see which records.
 - `supabase` and `supabase-postgres-best-practices`: together with `ngi-security` for backend work.
 
 ## Roadmap
 
-1. KYC (customer identity details and documents)
-2. Accounts
-3. Save quotes to the database
-4. Buy cover, with uploaded proof of payment confirmed by staff
-5. Staff processing and live status
-6. Claims
-7. Other insurance classes
+1. Sign-in and roles (staff, broker or customer, with their real name)
+2. KYC (customer identity details and documents)
+3. Accounts and account management
+4. Save quotes to the database
+5. Buy cover, with uploaded proof of payment confirmed by staff
+6. Staff processing and live status
+7. Claims
+8. Other insurance classes
 
-Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Page design only, with sample data and no login check or saving yet: KYC, accounts, account management. Only login has been migrated to the backend; the premium calculator and email run as Supabase functions whose code is not in this repository.
+Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Page design and login check only, with sample data and no saving yet: KYC, accounts, account management. Only login has been migrated to the backend; the premium calculator and email run as Supabase functions whose code is not in this repository.
 
 Linked but not built: profile, transactions, receipts, claims, claims history, subclasses.
 

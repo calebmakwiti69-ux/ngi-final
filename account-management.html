@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="styles/accounts.css" />
   <link rel="stylesheet" href="styles/theme.css" />
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase/auth.js" defer></script>
   <script src="scripts/home.js" defer></script>
   <script src="scripts/account-management.js" defer></script>
 </head>
-<body>
+<body data-auth-required="true" hidden>
 
   <!-- Top Header -->
   <header class="headingContainer">

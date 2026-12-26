@@ -14,11 +14,13 @@
   <link rel="stylesheet" href="styles/kyc.css" />
   <link rel="stylesheet" href="styles/theme.css" />
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase/auth.js" defer></script>
   <script src="scripts/home.js" defer></script>
   <script src="scripts/kyc.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
-<body>
+<body data-auth-required="true" hidden>
 
     
 

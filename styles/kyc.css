@@ -1,0 +1,677 @@
+/* ==========================================================================
+   KYC Page — Liquid Glass Layout & Attachment Previews
+   ========================================================================== */
+
+.kycSectionCard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--glass-shadow);
+}
+
+.kycSectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-navy);
+  margin-bottom: 14px;
+}
+
+.kycGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.kycSpan2 {
+  grid-column: span 2;
+}
+
+.kycField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kycLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kycControl {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+
+.kycControl[readonly] {
+  background: rgba(241, 245, 249, 0.9);
+  color: var(--text-secondary);
+}
+
+.kycControl:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.18);
+  background: #ffffff;
+}
+
+.kycChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kycChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.kycChip:has(input:checked) {
+  border-color: var(--brand-blue);
+  background: rgba(11, 92, 171, 0.12);
+  color: var(--brand-navy);
+}
+
+.kycError {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+  min-height: 16px;
+}
+
+/* Drag-and-Drop ID Attachment + Preview */
+.kycDropZone {
+  border: 1.5px dashed rgba(11, 92, 171, 0.45);
+  border-radius: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.kycDropZone.is-dragover {
+  border-color: var(--brand-blue-accent);
+  background: rgba(40, 170, 225, 0.12);
+}
+
+.kycDropIcon {
+  font-size: 24px;
+  color: var(--brand-blue);
+}
+
+.kycDropTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-navy);
+  margin-top: 6px;
+}
+
+.kycDropHint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.kycDropAction {
+  margin-top: 10px;
+}
+
+.kycPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.kycPreviewCard {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kycPreviewThumb {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-navy);
+  font-size: 26px;
+}
+
+.kycPreviewName {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kycRemoveFileBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.kycMiniBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--brand-navy);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kycSubmitBar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 780px) {
+  .kycGrid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .kycSpan2 {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+   Individual Details — Scoped Section Styling
+   ========================================================================== */
+
+#individualDetlContainer .kycGrid2 {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 18px 28px;
+  align-items: start;
+}
+
+#individualDetlContainer .kycField {
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+#individualDetlContainer .kycLabel {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+#individualDetlContainer .kycChipRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  width: 100%;
+}
+
+#individualDetlContainer #genderContainer,
+#individualDetlContainer #nationality,
+#individualDetlContainer #residency {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#individualDetlContainer #maritalStatus,
+#individualDetlContainer #occupation {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#individualDetlContainer .kycChip {
+  justify-content: center;
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 36, 125, 0.16);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#individualDetlContainer .kycChip:has(input:checked) {
+  border-color: var(--brand-blue);
+  background: linear-gradient(135deg, rgba(0, 36, 125, 0.1), rgba(40, 170, 225, 0.18));
+  color: var(--brand-navy);
+}
+
+#individualDetlContainer .kycControl[type="date"],
+#individualDetlContainer .kycControl[type="text"] {
+  margin-top: 2px;
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  #individualDetlContainer .kycGrid2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  #individualDetlContainer #maritalStatus,
+  #individualDetlContainer #occupation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Declaration & Signature — Strict Column Alignment
+   ========================================================================== */
+
+#declarationContainer .kycDeclarationList {
+  list-style-type: lower-alpha;
+  list-style-position: outside;
+  padding-left: 22px;
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  text-align: justify;
+  gap: 10px;
+}
+
+#declarationContainer .kycSignatoryRow {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1.35fr) 74px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+#declarationContainer .kycInlineField,
+#declarationContainer .kycSigDateCol {
+  display: contents;
+}
+
+#declarationContainer .kycInlineLabel {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#declarationContainer .kycSignatureRow {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1.35fr) 74px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 12px;
+  align-items: end;
+}
+
+#declarationContainer .kycSigControlsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  justify-content: center;
+}
+
+#declarationContainer .kycSigTools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#declarationContainer .kycMiniBtn {
+  width: 100%;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 11.5px;
+}
+
+#declarationContainer .kycSigPadCol {
+  min-width: 0;
+}
+
+#declarationContainer #signaturePad {
+  width: 100%;
+  height: 112px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  touch-action: none;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  #declarationContainer .kycSignatoryRow,
+  #declarationContainer .kycSignatureRow {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  #declarationContainer .kycSigTools {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #declarationContainer .kycMiniBtn {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   KYC ID Attachments — PDF.js Thumbnails, Reordering & Preview Modal
+   ========================================================================== */
+
+.kycAttachHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kycAttachToolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kycDropZone.is-dragover {
+  border-color: var(--brand-blue);
+  background: rgba(40, 170, 225, 0.12);
+}
+
+.kycPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.kycDocCard {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  padding: 8px;
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.kycDocCard:hover {
+  border-color: var(--brand-blue);
+  box-shadow: 0 8px 20px rgba(0, 36, 125, 0.08);
+}
+
+.kycDocCard.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+
+.kycDocCard.drag-left {
+  box-shadow: -3px 0 0 0 var(--brand-blue);
+}
+
+.kycDocCard.drag-right {
+  box-shadow: 3px 0 0 0 var(--brand-blue);
+}
+
+.kycDocThumbWrap {
+  position: relative;
+  height: 122px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kycDocThumbWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.kycDocOrderBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kycDocName {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kycDocMeta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.kycPreviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.kycDocRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  cursor: grab;
+}
+
+.kycDocRow.drag-top {
+  border-top: 3px solid var(--brand-blue);
+}
+
+.kycDocRow.drag-bottom {
+  border-bottom: 3px solid var(--brand-blue);
+}
+
+/* Preview Modal */
+.kycDocModal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.kycDocModal[hidden] {
+  display: none;
+}
+
+.kycDocModalCard {
+  width: min(980px, 100%);
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+}
+
+.kycDocModalHeader,
+.kycDocModalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kycDocModalFooter {
+  justify-content: center;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: none;
+}
+
+.kycDocModalMeta,
+.kycDocModalActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kycDocBadge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(11, 92, 171, 0.12);
+  color: var(--brand-navy);
+}
+
+.kycDocZoomLabel {
+  min-width: 46px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kycDocModalBody {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.kycDocModalBody img,
+.kycDocModalBody canvas {
+  max-width: 100%;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  transform-origin: top center;
+}
+
+.kycDocRowThumb {
+  width: 34px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.kycDocRowIcon {
+  width: 34px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-navy);
+  flex-shrink: 0;
+}
+
+.kycDocRowMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.kycDocModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kycDocModalMeta {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kycDocModalActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.kycModalClose {
+  position: static;
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+}

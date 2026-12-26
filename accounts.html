@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accounts | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/accounts.css" />
+
+  <script src="scripts/home.js" defer></script>
+  <script src="scripts/accounts.js" defer></script>
+  
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://xtrttzrhfzrkndwersll.supabase.co/storage/v1/object/public/System%20Files/ngi%20logo.png" alt="NICO General Insurance" />
+      </a>
+    </div>
+
+    <!-- Top-Right User Profile Trigger -->
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar (collapsed by default on desktop) -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <a href="accounts.html" id="accountsListBtn" class="navItem active" data-tooltip="Accounts — Manage entities & KYC details">
+          <i class="fa-solid fa-user-group"></i>
+          <span class="navLabel">Accounts</span>
+        </a>
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Accounts Content -->
+    <main class="homeContentContainer accountsPage" id="homeContentContainer">
+      <!-- Page Header -->
+      <header class="accountsHeader">
+        <div class="accountsTitleGroup">
+          <h1 class="welcomeHeading">Accounts</h1>
+          <p class="welcomeSub">View and Manage Accounts</p>
+        </div>
+        <div class="accountsHeaderActions">
+          <button type="button" class="rowActionBtn primaryOutlineBtn" id="addChannelBtn" data-role="direct_admin">
+            <i class="fa-solid fa-plus"></i> Channel
+          </button>
+
+          <a href="kyc.html" class="rowActionBtn primaryOutlineBtn" id="addAccountBtn" data-action="kyc">
+            <i class="fa-solid fa-plus"></i> Account
+          </a>
+        </div>
+      </header>
+
+      <!-- Accounts & Lookup -->
+      <section id="recentAccountsPanel" class="accountsSection">
+        <!-- Search Bar with Criteria Picker -->
+        <div class="accountsToolbar">
+          <div class="searchCriteriaWrap">
+            <label for="searchCriteriaSelect" class="srOnly">Search criteria</label>
+            <i class="fa-solid fa-sliders criteriaIcon" aria-hidden="true"></i>
+            <select id="searchCriteriaSelect" class="criteriaSelect" aria-label="Search criteria">
+              <option value="account_name" selected>Account Name</option>
+              <option value="account_number">Account No.</option>
+            </select>
+          </div>
+
+          <div class="searchInputWrap">
+            <i class="fa-solid fa-magnifying-glass searchIcon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="accountSearchInput"
+              placeholder="Search by account name"
+              aria-label="Search accounts"
+            />
+          </div>
+        </div>
+
+        <!-- Recent Accounts List (5 samples) -->
+        <div class="accountsList" id="accountsList">
+          <!-- 1. Personal - Complete -->
+          <article
+            class="accountCard type-personal"
+            data-entity-id="ent-001"
+            data-type="personal"
+            data-kyc="complete"
+            data-name="Chisomo Mwale"
+            data-number="ACC-10042"
+            data-referral-code="direct"
+            tabindex="0"
+          >
+            <div class="accountCardMain">
+              <div class="accountAvatarWrap">
+                <div class="accountIcon personalIcon" aria-hidden="true">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="typeMiniTag personalTag">Personal</span>
+              </div>
+              <div class="accountMeta">
+                <h2 class="accountName">Chisomo Mwale</h2>
+                <div class="accountSub">
+                  <span class="accountNumber">ACC-10042</span>
+                </div>
+              </div>
+            </div>
+            <div class="accountCardRight">
+              <span class="statusBadge complete">
+                <i class="fa-solid fa-circle-check"></i> KYC Complete
+              </span>
+            </div>
+          </article>
+
+          <!-- 2. Business - Pending -->
+          <article
+            class="accountCard type-business"
+            data-entity-id="ent-002"
+            data-type="business"
+            data-kyc="pending"
+            data-name="Limbe Logistics Ltd"
+            data-number="ACC-20815"
+            data-referral-code="direct"
+            tabindex="0"
+          >
+            <div class="accountCardMain">
+              <div class="accountAvatarWrap">
+                <div class="accountIcon businessIcon" aria-hidden="true">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+                <span class="typeMiniTag businessTag">Business</span>
+              </div>
+              <div class="accountMeta">
+                <h2 class="accountName">Limbe Logistics Ltd</h2>
+                <div class="accountSub">
+                  <span class="accountNumber">ACC-20815</span>
+                </div>
+              </div>
+            </div>
+            <div class="accountCardRight">
+              <span class="statusBadge pending">
+                <i class="fa-solid fa-clock"></i> KYC Pending
+              </span>
+            </div>
+          </article>
+
+          <!-- 3. Channel (Broker) - Complete -->
+          <article
+            class="accountCard type-channel"
+            data-entity-id="ent-003"
+            data-type="channel"
+            data-kyc="complete"
+            data-name="Apex Insurance Brokers"
+            data-number="BR-100"
+            data-referral-code="BR-100"
+            tabindex="0"
+          >
+            <div class="accountCardMain">
+              <div class="accountAvatarWrap">
+                <div class="accountIcon channelIcon" aria-hidden="true">
+                  <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <span class="typeMiniTag channelTag">Channel</span>
+              </div>
+              <div class="accountMeta">
+                <h2 class="accountName">Apex Insurance Brokers</h2>
+                <div class="accountSub">
+                  <span class="accountNumber">BR-100</span>
+                </div>
+              </div>
+            </div>
+            <div class="accountCardRight">
+              <span class="statusBadge complete">
+                <i class="fa-solid fa-circle-check"></i> KYC Complete
+              </span>
+            </div>
+          </article>
+
+          <!-- 4. Personal - Pending -->
+          <article
+            class="accountCard type-personal"
+            data-entity-id="ent-004"
+            data-type="personal"
+            data-kyc="pending"
+            data-name="Thoko Phiri"
+            data-number="ACC-10988"
+            data-referral-code="direct"
+            tabindex="0"
+          >
+            <div class="accountCardMain">
+              <div class="accountAvatarWrap">
+                <div class="accountIcon personalIcon" aria-hidden="true">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="typeMiniTag personalTag">Personal</span>
+              </div>
+              <div class="accountMeta">
+                <h2 class="accountName">Thoko Phiri</h2>
+                <div class="accountSub">
+                  <span class="accountNumber">ACC-10988</span>
+                </div>
+              </div>
+            </div>
+            <div class="accountCardRight">
+              <span class="statusBadge pending">
+                <i class="fa-solid fa-clock"></i> KYC Pending
+              </span>
+            </div>
+          </article>
+
+          <!-- 5. Business - Complete -->
+          <article
+            class="accountCard type-business"
+            data-entity-id="ent-005"
+            data-type="business"
+            data-kyc="complete"
+            data-name="Shire Valley Hardware"
+            data-number="ACC-20901"
+            data-referral-code="direct"
+            tabindex="0"
+          >
+            <div class="accountCardMain">
+              <div class="accountAvatarWrap">
+                <div class="accountIcon businessIcon" aria-hidden="true">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+                <span class="typeMiniTag businessTag">Business</span>
+              </div>
+              <div class="accountMeta">
+                <h2 class="accountName">Shire Valley Hardware</h2>
+                <div class="accountSub">
+                  <span class="accountNumber">ACC-20901</span>
+                </div>
+              </div>
+            </div>
+            <div class="accountCardRight">
+              <span class="statusBadge complete">
+                <i class="fa-solid fa-circle-check"></i> KYC Complete
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div class="emptyState" id="accountsEmptyState" hidden>
+          <i class="fa-regular fa-folder-open"></i>
+          <p>No accounts match your search criteria.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Account Detail Drawer / Modal -->
+  <div class="drawerBackdrop" id="accountDrawerBackdrop" hidden>
+    <aside class="accountDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerAccountName">
+      <div class="drawerHeader">
+        <div class="drawerIdentity">
+          <div class="accountIcon businessIcon" id="drawerIcon" aria-hidden="true">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div>
+            <h2 id="drawerAccountName">Limbe Logistics Ltd</h2>
+            <div class="accountSub">
+              <span class="accountNumber" id="drawerAccountNumber">ACC-20815</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="iconCloseBtn" id="closeDrawerBtn" aria-label="Close account details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Account Details View (existing) -->
+      <div class="drawerBody" id="accountSummaryView">
+        <div class="summaryGrid">
+          <div class="summaryItem">
+            <span class="summaryLabel">Account Type</span>
+            <strong id="drawerAccountType">Business</strong>
+          </div>
+          <div class="summaryItem">
+            <span class="summaryLabel">Referral Code</span>
+            <strong id="drawerReferralCode">direct</strong>
+          </div>
+        </div>
+
+        <div class="actionSection" data-role="account_representative direct_staff">
+          <h3 class="actionSectionTitle">Account Management</h3>
+          <div class="actionButtonGrid">
+            <a href="kyc.html" class="rowActionBtn" id="updateKycBtn" data-action="kyc">
+              <i class="fa-solid fa-id-card"></i> KYC
+            </a>
+            <button type="button" class="rowActionBtn" id="changeReferralBtn" data-action="code">
+              <i class="fa-solid fa-tag"></i>Ref. Code
+            </button>
+            <button type="button" class="rowActionBtn" id="requestKycUpdateBtn" data-action="request_update" data-role="direct_staff">
+              <i class="fa-solid fa-paper-plane"></i> Update
+            </button>
+            <a href="account-management.html?tab=access" class="rowActionBtn" id="manageAccountBtn" data-action="Manage Account">
+              <i class="fa-solid fa-gear"></i> Manage
+            </a>
+          </div>
+        </div>
+
+        <!-- Update Referral Code Panel (hidden by default) -->
+        <div class="drawerActionPanel" id="referralCodePanel" hidden>
+          <label for="newReferralCode" class="summaryLabel">Change Referral Code</label>
+          <div class="inlineInputAction">
+            <input
+              type="text"
+              id="newReferralCode"
+              class="drawerInput"
+              placeholder="Enter new referral code"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="inlineSaveIconBtn"
+              id="saveReferralBtn"
+              aria-label="Save referral code"
+              title="Save referral code"
+            >
+              <i class="fa-solid fa-floppy-disk"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Distribution Channel View (hidden by default) -->
+      <div class="drawerBody" id="addChannelView" hidden>
+        <form id="addChannelForm" class="drawerForm" novalidate>
+          <div class="drawerFieldRow">
+            <label for="newChannelName" class="drawerFieldLabel">Name</label>
+            <input
+              type="text"
+              id="newChannelName"
+              name="channelName"
+              class="drawerInput"
+              placeholder="Enter distribution channel name"
+              required
+            />
+          </div>
+
+          <div class="drawerFieldRow">
+            <label for="newChannelReferralCode" class="drawerFieldLabel">Referral Code</label>
+            <input
+              type="text"
+              id="newChannelReferralCode"
+              name="referralCode"
+              class="drawerInput"
+              placeholder="e.g. DC100002"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="drawerFormActions">
+            <button type="submit" class="genQuoteBtn" id="saveChannelBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    </aside>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loadingAnimation" id="loadingAnimation">
+    <div class="general">
+      <span>N</span><span>I</span><span>C</span><span>O</span>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="customAlert" class="alertBox">
+    <div class="alertcard">
+      <div class="systemName">NGI Client Self Service</div>
+      <div class="actualMessage" id="alertText">Message</div>
+      <div class="alertActions">
+        <button type="button" class="cancelChanges" id="cancelChanges">NO</button>
+        <button type="button" class="closeAlertBtn" id="confirmAlertBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

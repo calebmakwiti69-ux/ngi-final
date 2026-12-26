@@ -1,0 +1,837 @@
+/* ==========================================================================
+   Accounts Section — Apple-Inspired Liquid Glass (Scoped to home.css shell)
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-hover: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-stroke: rgba(15, 23, 42, 0.07);
+  --glass-shadow:
+    0 10px 30px rgba(0, 36, 125, 0.07),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(20px) saturate(180%);
+  --ngi-navy: #00247d;
+  --ngi-blue: #0b5cab;
+  --ngi-sky: #28aae1;
+  --radius-glass: 18px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Page wrapper inside home.css .homeContentContainer */
+.accountsPage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Soft ambient backdrop so frosted glass catches light */
+.accountsPage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px circle at 85% 22%, rgba(0, 36, 125, 0.09), transparent 60%),
+    radial-gradient(500px circle at 50% 90%, rgba(11, 92, 171, 0.08), transparent 65%);
+}
+
+/* Header */
+.accountsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.accountsHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.accountsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Glass Toolbar (Criteria Picker + Search Input) */
+.accountsToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--glass-shadow);
+}
+
+.searchCriteriaWrap {
+  position: relative;
+  flex: 0 0 185px;
+}
+
+.criteriaIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ngi-navy);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.criteriaSelect {
+  width: 100%;
+  height: 44px;
+  padding: 0 28px 0 36px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-stroke);
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--ngi-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.criteriaSelect:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.22);
+}
+
+.searchInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 300px;
+  min-width: 220px;
+}
+
+.searchInputWrap .searchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  pointer-events: none;
+}
+
+.searchInputWrap input {
+  width: 100%;
+  height: 44px;
+  padding: 0 132px 0 40px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-stroke);
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.searchInputWrap input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.22);
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 102px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.inlineSearchBtn {
+  position: absolute;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 36, 125, 0.22);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.inlineSearchBtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-0.5px);
+}
+
+/* Liquid Glass Account Cards */
+.accountsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.accountCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.accountCard:hover,
+.accountCard:focus-visible {
+  outline: none;
+  background: var(--glass-bg-hover);
+  border-color: rgba(40, 170, 225, 0.55);
+  box-shadow:
+    0 14px 34px rgba(0, 36, 125, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+.accountCardMain {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.accountAvatarWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.accountIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.personalIcon {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.9), rgba(191, 219, 254, 0.75));
+  color: var(--ngi-blue);
+}
+
+.businessIcon {
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.95), rgba(199, 210, 254, 0.78));
+  color: var(--ngi-navy);
+}
+
+.channelIcon {
+  background: linear-gradient(135deg, rgba(207, 250, 254, 0.95), rgba(186, 230, 253, 0.8));
+  color: #0369a1;
+}
+
+.typeMiniTag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.personalTag { background: rgba(239, 246, 255, 0.9); color: var(--ngi-blue); }
+.businessTag { background: rgba(238, 242, 255, 0.9); color: var(--ngi-navy); }
+.channelTag  { background: rgba(224, 247, 255, 0.9); color: #0369a1; }
+
+.accountMeta {
+  min-width: 0;
+}
+
+.accountName {
+  margin-bottom: 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.accountSub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.accountNumber {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ngi-navy);
+  background: rgba(241, 245, 249, 0.82);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.accountCardRight {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.statusBadge.complete {
+  background: rgba(220, 252, 231, 0.78);
+  color: #166534;
+  border: 1px solid rgba(22, 101, 52, 0.16);
+}
+
+.statusBadge.pending {
+  background: rgba(254, 243, 199, 0.82);
+  color: #92400e;
+  border: 1px solid rgba(146, 64, 14, 0.18);
+}
+
+/* Liquid Glass Buttons */
+.rowActionBtn,
+.genQuoteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.rowActionBtn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.rowActionBtn:hover {
+  background: #ffffff;
+  border-color: var(--ngi-navy);
+  transform: translateY(-1px);
+}
+
+.primaryOutlineBtn {
+  color: var(--ngi-navy);
+  border-color: rgba(11, 92, 171, 0.35);
+}
+
+.genQuoteBtn {
+  border: none;
+  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.genQuoteBtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Empty State */
+.emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  border-radius: var(--radius-glass);
+  color: var(--text-muted);
+}
+
+.emptyState i {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+/* Liquid Glass Drawer */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+}
+
+.drawerBackdrop[hidden] {
+  display: none;
+}
+
+.accountDrawer {
+  width: min(460px, 100%);
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-left: 1px solid rgba(255, 255, 255, 0.78);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -14px 0 40px rgba(0, 36, 125, 0.14);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.drawerIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawerIdentity h2 {
+  margin-bottom: 4px;
+  font-size: 17px;
+  color: var(--ngi-navy);
+}
+
+.iconCloseBtn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.iconCloseBtn:hover {
+  background: #ffffff;
+  color: var(--ngi-navy);
+}
+
+.drawerBody {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summaryGrid {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summaryLabel {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.actionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actionSectionTitle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ngi-navy);
+  letter-spacing: 0.03em;
+}
+
+/* 3-column grid — left-aligned icons */
+.actionButtonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.actionButtonGrid .genQuoteBtn,
+.actionButtonGrid .rowActionBtn {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.actionButtonGrid .genQuoteBtn i,
+.actionButtonGrid .rowActionBtn i {
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .searchCriteriaWrap {
+    flex: 1 1 100%;
+  }
+
+  .accountCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .actionButtonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Drawer Inline Action Panel (e.g., Update Referral Code) */
+.drawerActionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.inlineInputAction {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inlineInputAction .drawerInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 46px 0 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.inlineInputAction .drawerInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--ngi-blue);
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+}
+
+.inlineSaveIconBtn {
+  position: absolute;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 36, 125, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.inlineSaveIconBtn:hover {
+  filter: brightness(1.08);
+  transform: scale(1.03);
+}
+
+.inlineSaveIconBtn:active {
+  transform: scale(0.96);
+}
+
+
+/* Keep <a> action buttons visually identical to <button> action buttons */
+a.rowActionBtn {
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Ensure drawer stays above any ambient/shell layers and receives pointer events */
+.drawerBackdrop,
+.accountDrawer {
+  pointer-events: auto;
+}
+
+
+/* styles for manage section */
+
+/* Distribution List (Email) Icon */
+.distributionIcon {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(186, 230, 253, 0.78));
+  color: #0369a1;
+}
+
+/* Remove Button (replaces KYC status badge on cards) */
+.removeItemBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  background: rgba(254, 242, 242, 0.78);
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.removeItemBtn:hover {
+  background: rgba(254, 226, 226, 0.95);
+  border-color: #ef4444;
+  transform: translateY(-1px);
+}
+
+/* Segmented Switcher: Access / Handlers / D-List */
+.mgmtTabSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.mgmtTabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mgmtTabBtn:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ngi-navy);
+}
+
+.mgmtTabBtn.is-active {
+  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 36, 125, 0.22);
+}
+
+@media (max-width: 640px) {
+  .accountsHeaderActions {
+    width: 100%;
+  }
+
+  .accountsHeaderActions #addNewBtn {
+    margin-left: auto;
+  }
+
+  .accountCardRight {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+
+
+
+/* Drawer Entry Form (Access / Handlers / D-List) */
+.drawerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawerFieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.drawerFieldLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ngi-navy);
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+}
+
+.drawerInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.drawerInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--ngi-blue);
+  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+}
+
+.drawerInput.hasInlineAddon {
+  padding-right: 92px;
+}
+
+.inlineCheckboxAddon {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ngi-navy);
+  cursor: pointer;
+}
+
+.inlineCheckboxAddon input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--ngi-navy);
+}
+
+.checkboxChipGroup {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.glassCheckChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.glassCheckChip:has(input:checked) {
+  background: rgba(11, 92, 171, 0.12);
+  border-color: var(--ngi-blue);
+  color: var(--ngi-navy);
+}
+
+.glassCheckChip input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--ngi-navy);
+}
+
+.drawerFormActions {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}

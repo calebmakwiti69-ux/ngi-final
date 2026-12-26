@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Management | NGI Client Self Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/accounts.css" />
+
+  <script src="scripts/home.js" defer></script>
+  <script src="scripts/account-management.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="headingContainer">
+    <div class="headerLeft">
+      <button type="button" class="mobileMenuToggle" id="mobileMenuToggle" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="home.html" class="logoContainer">
+        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance" />
+      </a>
+    </div>
+
+    <!-- Top-Right User Profile Trigger -->
+    <div class="headerRight">
+      <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebarBackdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main Shell -->
+  <div class="bodyContainer">
+
+    <!-- Left Navigation Sidebar (collapsed by default on desktop) -->
+    <aside class="menuBar collapsed" id="menuBar">
+      <div class="sidebarTop">
+        <button type="button" class="sidebarCollapseBtn" id="sidebarToggleBtn" aria-label="Toggle sidebar" data-tooltip="Expand or collapse menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="navLabel">Menu</span>
+        </button>
+      </div>
+
+      <nav class="mainMenuItems" aria-label="Primary Navigation">
+        <a href="home.html" class="navItem" data-tooltip="Home — Dashboard & recent activity">
+          <i class="fa-solid fa-house"></i>
+          <span class="navLabel">Home</span>
+        </a>
+
+        <a href="cover-classes.html?mode=new" id="newCoverBtn" class="navItem" data-tooltip="New Cover — Purchase a new insurance policy">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="navLabel">New Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=renew" id="renewCoverBtn" class="navItem" data-tooltip="Renew Cover — Renew an existing policy">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="navLabel">Renew Cover</span>
+        </a>
+
+        <a href="cover-classes.html?mode=keyfacts" id="keyFactsBtn" class="navItem" data-tooltip="Key Facts — View policy summaries & terms">
+          <i class="fa-solid fa-book-open"></i>
+          <span class="navLabel">Key Facts</span>
+        </a>
+
+        <a href="transactions.html" id="transactionListBtn" class="navItem" data-tooltip="Transactions — View proposals & payment status">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span class="navLabel">Transactions</span>
+        </a>
+
+        <a href="receipts.html" id="receiptsListBtn" class="navItem" data-tooltip="Receipts — Download payment receipts">
+          <i class="fa-solid fa-receipt"></i>
+          <span class="navLabel">Receipts</span>
+        </a>
+
+        <a href="accounts.html" id="accountsListBtn" class="navItem active" data-tooltip="Accounts — Manage entities & KYC details">
+          <i class="fa-solid fa-user-group"></i>
+          <span class="navLabel">Accounts</span>
+        </a>
+        
+
+        <!-- Claims Dropdown -->
+        <div class="navGroup">
+          <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span class="navLabel">Claims</span>
+            <i class="fa-solid fa-chevron-down navChevron"></i>
+          </button>
+          <div class="menuDropdown" id="claimsSubmenu">
+            <a href="cover-classes.html?mode=claim" class="subNavItem">
+              <i class="fa-solid fa-file-circle-plus"></i>
+              <span>Register</span>
+            </a>
+            <a href="claims-history.html" class="subNavItem">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom Sidebar Logout -->
+      <div class="sidebarFooter">
+        <button type="button" class="navItem sidebarLogoutBtn" id="sidebarLogoutBtn" aria-label="Log out" data-tooltip="Log out of your account">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="navLabel">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Account Management Content -->
+    <main class="homeContentContainer accountsPage" id="homeContentContainer">
+      <!-- Page Header -->
+      <header class="accountsHeader">
+        <div class="accountsTitleGroup">
+          <h1 class="welcomeHeading" id="mgmtPageTitle">Account Management</h1>
+          <p class="welcomeSub" id="mgmtPageSubtitle">Manage account records</p>
+        </div>
+        <div class="accountsHeaderActions">
+          <div class="mgmtTabSwitch" id="mgmtTabSwitch" role="tablist" aria-label="Management section">
+            <button type="button" class="mgmtTabBtn is-active" data-tab="access" role="tab" aria-selected="true">
+              <i class="fa-solid fa-user-shield"></i> Access
+            </button>
+            <button type="button" class="mgmtTabBtn" data-tab="handlers" role="tab" aria-selected="false">
+              <i class="fa-solid fa-users-gear"></i> Handlers
+            </button>
+            <button type="button" class="mgmtTabBtn" data-tab="d_list" role="tab" aria-selected="false">
+              <i class="fa-solid fa-envelope"></i> D-List
+            </button>
+          </div>
+
+          <button type="button" class="rowActionBtn primaryOutlineBtn" id="addNewBtn">
+            <i class="fa-solid fa-plus"></i> New
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter & List -->
+      <section id="recentAccountsPanel" class="accountsSection">
+        <div class="accountsToolbar">
+          <div class="searchInputWrap">
+            <i class="fa-solid fa-magnifying-glass searchIcon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="SearchInput"
+              placeholder="Type to filter"
+              aria-label="Filter items"
+            />
+          </div>
+        </div>
+
+        <!-- Populated dynamically by account-management.js -->
+        <div class="accountsList" id="accountsList"></div>
+
+        <!-- Empty State -->
+        <div class="emptyState" id="accountsEmptyState" hidden>
+          <i class="fa-regular fa-folder-open"></i>
+          <p>No records match your filter.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add New Drawer (elements to be added next) -->
+  <div class="drawerBackdrop" id="accountDrawerBackdrop" hidden>
+    <aside class="accountDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawerHeader">
+        <div class="drawerIdentity">
+          <div class="accountIcon personalIcon" id="drawerIcon" aria-hidden="true">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div>
+            <h2 id="drawerTitle">Add New</h2>
+            <div class="accountSub">
+              <span class="accountNumber" id="drawerAccountNumber">—</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="iconCloseBtn" id="closeDrawerBtn" aria-label="Close drawer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="drawerBody" id="drawerBody">
+        <form id="addMgmtEntryForm" class="drawerForm" novalidate>
+          <!-- Distribution Name (D-List) -->
+          <div class="drawerFieldRow" id="distRow">
+            <label for="NewDistributionName" class="drawerFieldLabel">Distr. Name</label>
+            <input
+              type="text"
+              id="NewDistributionName"
+              name="distributionName"
+              class="drawerInput"
+              placeholder="Enter distribution list name"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="drawerFieldRow" id="emailRow">
+            <label for="newEmail" class="drawerFieldLabel">Email</label>
+            <input
+              type="email"
+              id="newEmail"
+              name="email"
+              class="drawerInput"
+              placeholder="name@example.com"
+              data-no-uppercase="true"
+              required
+            />
+          </div>
+
+          <!-- Role (plain input backed by DB search results; server enforces authorization) -->
+          <div class="drawerFieldRow rolePickerRow" id="roleRow">
+            <label for="newOfficerRole" class="drawerFieldLabel">Role</label>
+            <div class="rolePickerWrap">
+              <input
+                type="text"
+                id="newOfficerRole"
+                name="officerRole"
+                class="drawerInput"
+                placeholder="Type to search roles"
+                autocomplete="on"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="roleOptionsMenu"
+                required
+              />
+              <div class="roleOptionsMenu" id="roleOptionsMenu" role="listbox" hidden></div>
+            </div>
+          </div>
+
+          <!-- Departments (Multi-select checkboxes: Finance, Claims, Underwriting) -->
+          <fieldset class="drawerFieldRow drawerFieldset" id="departmentRow">
+            <legend class="drawerFieldLabel">Department</legend>
+            <div class="checkboxChipGroup" role="group" aria-label="Departments">
+              <label class="glassCheckChip">
+                <input type="checkbox" name="departments" id="deptFinance" value="FINANCE" />
+                <span>Finance</span>
+              </label>
+              <label class="glassCheckChip">
+                <input type="checkbox" name="departments" id="deptClaims" value="CLAIMS" />
+                <span>Claims</span>
+              </label>
+              <label class="glassCheckChip">
+                <input type="checkbox" name="departments" id="deptUnderwriting" value="UNDERWRITING" />
+                <span>Underwriting</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Branch -->
+          <div class="drawerFieldRow" id="branchRow">
+            <label for="officerBranch" class="drawerFieldLabel">Branch</label>
+            <select id="officerBranch" name="officerBranch" class="drawerInput">
+              <option value="" selected disabled>Select branch</option>
+              <option value="Blantyre">Blantyre</option>
+              <option value="Chichiri">Chichiri</option>
+              <option value="Lilongwe">Lilongwe</option>
+              <option value="Mzuzu">Mzuzu</option>
+              <option value="Songwe">Songwe</option>
+            </select>
+          </div>
+
+          <div class="drawerFormActions">
+            <button type="submit" class="genQuoteBtn" id="saveMgmtEntryBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- User Profile Popover -->
+  <div id="userPanel" class="userPanel">
+    <div class="userPanelHeader">
+      <div class="userName" id="username">Caleb Makwiti</div>
+      <div class="userRole" id="role">Admin</div>
+    </div>
+
+    <div class="userPanelActions" id="userProfileCtn">
+      <a href="profile.html" class="panelBtn" id="userProfile">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile</span>
+      </a>
+      <button type="button" class="panelBtn logoutBtn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loadingAnimation" id="loadingAnimation">
+    <div class="general">
+      <span>N</span><span>I</span><span>C</span><span>O</span>
+    </div>
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="customAlert" class="alertBox">
+    <div class="alertcard">
+      <div class="systemName">NGI Client Self Service</div>
+      <div class="actualMessage" id="alertText">Message</div>
+      <div class="alertActions">
+        <button type="button" class="cancelChanges" id="cancelChanges">NO</button>
+        <button type="button" class="closeAlertBtn" id="confirmAlertBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

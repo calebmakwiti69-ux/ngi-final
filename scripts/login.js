@@ -14,12 +14,16 @@ const RESEND_WAIT_SECONDS = 60;
 const EMAIL_LIMIT_CODES = ['over_email_send_rate_limit', 'over_request_rate_limit'];
 
 function showView(activeKey) {
+  // Never hide everything: a browser may still hold an older copy of the page
+  if (!document.getElementById(VIEWS[activeKey])) return false;
+
   Object.entries(VIEWS).forEach(([key, id]) => {
     const el = document.getElementById(id);
     if (el) {
       el.style.display = key === activeKey ? 'block' : 'none';
     }
   });
+  return true;
 }
 
 function showLoader() {
@@ -335,7 +339,11 @@ function showConfirmEmail(email, justSent) {
 
   setConfirmStatus('');
   startResendWait(justSent ? RESEND_WAIT_SECONDS : 0);
-  showView('confirm');
+  if (!showView('confirm')) {
+    showView('login');
+    setLoginError('Check your email for a confirmation link, then sign in.');
+    return;
+  }
   document.getElementById('confirmEmailTitle')?.focus();
 }
 

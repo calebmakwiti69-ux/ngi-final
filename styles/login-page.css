@@ -197,12 +197,6 @@ body {
   padding: 4px;
 }
 
-/* Hide Microsoft Edge's own show-password button; ours works in every browser */
-input[type="password"]::-ms-reveal,
-input[type="password"]::-ms-clear {
-  display: none;
-}
-
 .toggle-password:hover {
   color: var(--nico-navy);
 }

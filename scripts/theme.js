@@ -48,32 +48,42 @@
     buyCoverBtn: 'Continue to purchase this cover',
     googleSignInBtn: 'Continue with your Google account',
     googleSignUpBtn: 'Create an account with Google',
+    addChannelBtn: 'Add a new distribution channel',
+    addAccountBtn: 'Add a new account and complete its KYC',
+    updateKycBtn: 'View or update KYC details',
+    changeReferralBtn: 'Change the referral code',
+    requestKycUpdateBtn: 'Ask the customer to update their KYC',
+    manageAccountBtn: 'Manage access, handlers and email list',
+    saveReferralBtn: 'Save the referral code',
+    saveChannelBtn: 'Save this distribution channel',
+    addNewBtn: 'Add a new entry to this list',
+    saveMgmtEntryBtn: 'Save this entry',
+    photosBtn: 'Attach ID documents',
+    kycClearFilesBtn: 'Remove all attached files',
+    undoSigBtn: 'Undo the last signature stroke',
+    clearSigBtn: 'Clear the signature',
+    uploadSigBtn: 'Upload an image of your signature',
+    submitBtn: 'Submit your KYC details',
+    kycZoomOutBtn: 'Zoom out',
+    kycZoomInBtn: 'Zoom in',
+    kycPrevPageBtn: 'Previous page',
+    kycNextPageBtn: 'Next page',
   };
   const modeButtonTips = {
     'get-quote': 'Open the vehicle quote form',
     'request-quote': 'Request a quotation',
     'register-transaction': 'Register a transaction',
   };
-  const tooltipDismissalBound = new WeakSet();
-
-  function bindTooltipDismissal(button) {
-    if (tooltipDismissalBound.has(button)) return;
-    tooltipDismissalBound.add(button);
-
-    button.addEventListener('pointerleave', () => {
-      delete button.dataset.tooltipDismissed;
-    });
-    button.addEventListener('blur', () => {
-      if (!button.matches(':hover')) {
-        delete button.dataset.tooltipDismissed;
-      }
-    });
-  }
-
+  const managementTabTips = {
+    access: 'People who can access this account',
+    handlers: 'Staff who look after this account',
+    d_list: 'People copied on emails for this account',
+  };
+  // Buttons, plus links that look and act like buttons
+  const tooltipTargets = 'button, a.navItem, a.rowActionBtn, a.primaryCtaBtn, a.accountsLinkBtn';
   function syncButtonTooltip(button) {
     if (button.closest('.workspaceToast, #customAlert, .workspaceConfirmDialog')) {
       delete button.dataset.appTooltip;
-      delete button.dataset.tooltipPlacement;
       button.removeAttribute('title');
       return;
     }
@@ -83,43 +93,106 @@
       || button.getAttribute('data-tooltip')
       || button.getAttribute('aria-label')
       || modeButtonTips[button.dataset.mode]
+      || managementTabTips[button.dataset.tab]
       || button.dataset.appTooltip
       || (button.classList.contains('pagination') && text ? `Go to page ${text}` : text);
 
-    if (tooltip) {
-      button.dataset.appTooltip = tooltip;
-      bindTooltipDismissal(button);
-    }
-    if (
-      button.classList.contains('themeToggleFloating') ||
-      button.closest('.headingContainer, .workspaceTopBar, .quotePreviewHeader')
-    ) {
-      button.dataset.tooltipPlacement = 'bottom';
-    } else {
-      delete button.dataset.tooltipPlacement;
-    }
+    if (tooltip) button.dataset.appTooltip = tooltip;
     button.removeAttribute('title');
   }
 
   function syncButtonTooltips(root) {
     if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
-    if (root.matches?.('button')) syncButtonTooltip(root);
-    root.querySelectorAll?.('button').forEach(syncButtonTooltip);
+    if (root.matches?.(tooltipTargets)) syncButtonTooltip(root);
+    root.querySelectorAll?.(tooltipTargets).forEach(syncButtonTooltip);
+  }
+
+  // One shared tooltip: shows on hover or keyboard focus, and hides as soon as the
+  // button is used. It stays hidden until the pointer leaves that button.
+  function initializeTooltip() {
+    const tip = document.createElement('div');
+    tip.className = 'appTooltip';
+    tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+
+    let current = null;
+    let usedButton = null;
+
+    const findButton = (event) => (
+      event.target instanceof Element ? event.target.closest('[data-app-tooltip]') : null
+    );
+
+    function hide() {
+      current = null;
+      tip.classList.remove('visible');
+    }
+
+    function show(button) {
+      const sidebar = button.closest('.menuBar');
+      // An open sidebar already shows each button's name
+      if (sidebar && !sidebar.classList.contains('collapsed')) return;
+
+      current = button;
+      tip.textContent = button.dataset.appTooltip;
+
+      const gap = 9;
+      const edge = 8;
+      const box = button.getBoundingClientRect();
+      const { width, height } = tip.getBoundingClientRect();
+      let left = box.left + (box.width - width) / 2;
+      let top = box.top - height - gap;
+
+      if (sidebar) {
+        left = box.right + gap;
+        top = box.top + (box.height - height) / 2;
+      } else if (
+        top < edge || button.closest('.headingContainer, .workspaceTopBar, .quotePreviewHeader')
+      ) {
+        top = box.bottom + gap;
+      }
+
+      left = Math.max(edge, Math.min(left, window.innerWidth - width - edge));
+      top = Math.max(edge, Math.min(top, window.innerHeight - height - edge));
+      tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+      tip.classList.add('visible');
+    }
+
+    function markUsed(event) {
+      usedButton = findButton(event);
+      hide();
+    }
+
+    document.addEventListener('pointerover', (event) => {
+      if (event.pointerType === 'touch') return;
+      const button = findButton(event);
+      if (button !== usedButton) usedButton = null;
+      if (button === current) return;
+      hide();
+      if (button && button !== usedButton) show(button);
+    });
+    document.documentElement.addEventListener('pointerleave', () => {
+      usedButton = null;
+      hide();
+    });
+    document.addEventListener('pointerdown', markUsed, true);
+    document.addEventListener('click', markUsed, true);
+    document.addEventListener('focusin', (event) => {
+      const button = findButton(event);
+      if (button && button !== usedButton && button.matches(':focus-visible')) show(button);
+    });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') hide();
+    });
   }
 
   function initializeControls() {
     applyTheme(document.documentElement.dataset.theme || initialTheme);
     syncButtonTooltips(document);
 
-    const dismissTooltip = (event) => {
-      if (event.type === 'pointerdown' && event.button !== 0) return;
-
-      const target = event.target instanceof Element ? event.target : null;
-      const button = target?.closest('button[data-app-tooltip]');
-      if (button) button.dataset.tooltipDismissed = 'true';
-    };
-    document.addEventListener('pointerdown', dismissTooltip, true);
-    document.addEventListener('click', dismissTooltip, true);
+    initializeTooltip();
 
     document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
       toggle.addEventListener('click', () => {
@@ -136,7 +209,7 @@
     const observer = new MutationObserver((records) => {
       records.forEach((record) => {
         if (record.type === 'attributes') {
-          syncButtonTooltip(record.target);
+          if (record.target.matches(tooltipTargets)) syncButtonTooltip(record.target);
           return;
         }
 

@@ -30,7 +30,7 @@
 .quotationPreviewTopBar h1 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: var(--fs-xl);
   text-align: center;
 }
 
@@ -117,7 +117,7 @@
   padding: 2px 8px;
   background: rgba(15, 23, 42, 0.72);
   color: #ffffff;
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 .quotationPdfEmpty {
@@ -131,26 +131,26 @@
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
   padding: 32px;
-  background: #ffffff;
-  color: #64748b;
+  background: var(--control-bg);
+  color: var(--text-secondary);
   text-align: center;
 }
 
 .quotationPdfEmpty > i {
   margin-bottom: 12px;
   color: #e11d48;
-  font-size: 30px;
+  font-size: var(--fs-display);
 }
 
 .quotationPdfEmpty h2 {
   margin: 0;
-  color: #0f172a;
-  font-size: 16px;
+  color: var(--text-primary);
+  font-size: var(--fs-lg);
 }
 
 .quotationPdfEmpty p {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -167,7 +167,7 @@
   border-radius: 8px;
   border: none;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   white-space: nowrap;
   transition: background var(--transition), color var(--transition);
@@ -194,7 +194,7 @@
 
 .accountBar:focus-within {
   border-color: var(--brand-blue-accent);
-  box-shadow: 0 0 0 3px rgba(46, 163, 242, 0.12);
+  box-shadow: var(--focus-ring);
 }
 
 .accountLookupGroup {
@@ -209,20 +209,20 @@
   min-width: 0;
   padding: 8px 20px 0;
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: var(--fs-lg);
 }
 
 .lookupStatusLabel {
   flex-shrink: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .lookupStatus strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 15px;
+  font-size: var(--fs-lg);
 }
 
 .lookupInput {
@@ -233,7 +233,7 @@
   border: 0;
   border-radius: 0;
   outline: none;
-  font-size: 17px;
+  font-size: var(--fs-xl);
   color: var(--text-primary);
   background: transparent;
 }
@@ -259,12 +259,12 @@
   background: transparent;
   color: var(--brand-navy);
   border: 0;
-  font-size: 18px;
+  font-size: var(--fs-xl);
   transition: background var(--transition), color var(--transition);
 }
 
 .accountsLinkBtn:hover {
-  background: rgba(0, 36, 125, 0.07);
+  background: var(--row-hover);
   color: var(--brand-navy-dark);
 }
 
@@ -290,7 +290,7 @@
   border-radius: 9px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -299,7 +299,7 @@
 
 .modeBtn:hover {
   color: var(--brand-navy);
-  background: rgba(0, 36, 125, 0.06);
+  background: var(--row-hover);
 }
 
 .modeBtn.active {
@@ -348,7 +348,7 @@
   color: var(--brand-navy);
   cursor: pointer;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -372,7 +372,7 @@
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--brand-navy);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   transition: background var(--transition), border-color var(--transition);
@@ -385,7 +385,7 @@
 }
 
 .guideChevron {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   transition: transform 0.2s ease;
 }
 
@@ -422,7 +422,7 @@
   border-radius: 8px;
   background: var(--bg-canvas);
   border-left: 3px solid var(--brand-navy);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-primary);
   line-height: 1.4;
 }
@@ -441,14 +441,14 @@
 }
 
 .guideCategoryCard h3 {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--brand-navy);
   margin-bottom: 3px;
 }
 
 .guideCategoryCard p {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-primary);
   line-height: 1.45;
 }
@@ -482,7 +482,7 @@
 }
 
 .quotationDiv label {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--brand-navy);
 }
@@ -494,7 +494,7 @@
   padding: 0 12px;
   border: 1.5px solid var(--border-strong);
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   color: var(--text-primary);
   background: var(--bg-surface);
   transition: border-color var(--transition), box-shadow var(--transition);
@@ -504,7 +504,7 @@
 .quotationDiv select:focus {
   outline: none;
   border-color: var(--brand-navy);
-  box-shadow: 0 0 0 3px rgba(46, 163, 242, 0.16);
+  box-shadow: var(--focus-ring);
 }
 
 .toggleCustom {
@@ -519,7 +519,7 @@
 }
 
 .toggleLabel {
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--brand-navy);
   cursor: pointer;
@@ -544,7 +544,7 @@
 
 .sectionHint {
   font-style: italic;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
 
@@ -567,7 +567,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--bg-surface);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-primary);
   cursor: pointer;
@@ -597,93 +597,35 @@
   flex-wrap: wrap;
 }
 
-.rowActionBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  transition: background var(--transition), border-color var(--transition);
-}
-
-.rowActionBtn:hover {
-  background: var(--bg-canvas);
-  border-color: var(--brand-navy);
-}
-
-/* Keep vehicle actions visibly unavailable when the quote reaches its limit. */
-.rowActionBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.dangerBtn {
-  color: #b91c1c;
-  border-color: #fecaca;
-}
-
-.dangerBtn:hover {
-  background: #fef2f2;
-  border-color: #ef4444;
-}
-
-.genQuoteBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 22px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg-surface);
-  color: var(--brand-navy);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--transition), border-color var(--transition);
-}
-
-.genQuoteBtn:hover {
-  border-color: var(--brand-navy);
-}
-
-
 /* Validation error states (works on native controls, wrappers, or containers) */
 .quotationDiv input.fieldError,
 .quotationDiv select.fieldError,
 .quotationDiv [aria-invalid="true"] {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
-  background: #fffafa;
+  border-color: var(--danger-text);
+  box-shadow: 0 0 0 3px var(--danger-border);
+  background: var(--danger-bg);
 }
 
 .quotationDiv .customSelect.fieldError .customSelectTrigger,
 .quotationDiv .customSelect [aria-invalid="true"] ~ .customSelectTrigger {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
-  background: #fffafa;
+  border-color: var(--danger-text);
+  box-shadow: 0 0 0 3px var(--danger-border);
+  background: var(--danger-bg);
 }
 
 .quotationDiv.fieldError input,
 .quotationDiv.fieldError select {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  border-color: var(--danger-text);
+  box-shadow: 0 0 0 3px var(--danger-border);
 }
 
 .quotationDiv .fieldErrorText {
   display: block;
   margin-top: 2px;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.25;
-  color: #dc2626;
+  color: var(--danger-text);
 }
 
 
@@ -719,7 +661,7 @@
   min-width: 20px;
   height: 20px;
   padding: 0 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1;
   color: var(--text-primary);
@@ -756,7 +698,7 @@
   justify-content: center;
   min-width: 14px;
   height: 25px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   user-select: none;
 }
@@ -770,7 +712,7 @@
     min-width: 28px;
     height: 28px;
     padding: 0 7px;
-    font-size: 11px;
+    font-size: var(--fs-xs);
   }
 
   .pagination .pageEllipsis {
@@ -843,21 +785,21 @@
   height: 42px;
   margin: 0 auto 11px;
   border-radius: 13px;
-  background: #fef2f2;
-  color: #b91c1c;
-  font-size: 17px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: var(--fs-xl);
 }
 
 .workspaceConfirmContent h2 {
   margin-bottom: 6px;
   color: var(--text-primary);
-  font-size: 17px;
+  font-size: var(--fs-xl);
   font-weight: 700;
 }
 
 .workspaceConfirmContent p {
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.45;
 }
 
@@ -874,7 +816,7 @@
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 650;
   cursor: pointer;
   transition: background var(--transition), border-color var(--transition), transform var(--transition);
@@ -989,7 +931,7 @@
   }
 
   .lookupInput {
-    font-size: 16px;
+    font-size: var(--fs-lg);
   }
 
   .modeSwitchGroup {
@@ -1002,7 +944,7 @@
     min-width: max-content;
     height: 38px;
     padding: 0 10px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   .workspaceScroll,
@@ -1039,25 +981,3 @@
   }
 
 }
-
-
-.rowActionBtn {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  color: var(--text-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
-}
-
-.rowActionBtn:hover {
-  background: #ffffff;
-  border-color: var(--ngi-navy);
-  transform: translateY(-1px);
-}
-
-.primaryOutlineBtn {
-  color: var(--ngi-navy);
-  border-color: rgba(11, 92, 171, 0.35);
-}
-
-

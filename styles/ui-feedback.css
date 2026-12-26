@@ -5,7 +5,7 @@
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--loader-bg);
   backdrop-filter: blur(2px);
 }
 
@@ -14,7 +14,7 @@
 }
 
 .loadingAnimation .general {
-  font-size: 28px;
+  font-size: var(--fs-display);
   font-weight: 700;
   letter-spacing: 3px;
 }
@@ -27,12 +27,12 @@
 
 .loadingAnimation .general span:nth-child(1) {
   animation-delay: 0s;
-  color: var(--nico-navy, #12376a);
+  color: var(--nico-navy, #00247d);
 }
 
 .loadingAnimation .general span:nth-child(2) {
   animation-delay: 0.2s;
-  color: var(--nico-blue, #28527e);
+  color: var(--nico-blue, #0b5cab);
 }
 
 .loadingAnimation .general span:nth-child(3) {
@@ -42,7 +42,7 @@
 
 .loadingAnimation .general span:nth-child(4) {
   animation-delay: 0.4s;
-  color: var(--nico-navy, #12376a);
+  color: var(--nico-navy, #00247d);
 }
 
 .workspaceToast {
@@ -79,13 +79,13 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(46, 163, 242, 0.12);
-  color: var(--brand-navy, #12376a);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
 }
 
 .workspaceToast.isError .workspaceToastIcon {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .workspaceToastContent {
@@ -97,13 +97,13 @@
 .workspaceToastTitle {
   display: block;
   margin-bottom: 3px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
 .workspaceToastMessage {
   color: var(--text-secondary, #53627b);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }

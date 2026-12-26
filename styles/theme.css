@@ -9,9 +9,9 @@
   --bg-muted: rgba(241, 245, 249, 0.78);
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #56657a;
   --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.22);
   --glass-bg: rgba(255, 255, 255, 0.64);
   --glass-bg-hover: rgba(255, 255, 255, 0.84);
   --glass-border: rgba(255, 255, 255, 0.76);
@@ -31,6 +31,49 @@
   --nico-navy: #00247d;
   --nico-blue: #0b5cab;
   --nico-cyan: #28aae1;
+
+  /* Type scale: use these, never raw pixel sizes */
+  --font-sans: 'Roboto', Arial, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 24px;
+  --fs-display: 28px;
+
+  /* Main buttons */
+  --action-bg: linear-gradient(135deg, #00247d 0%, #0b5cab 100%);
+  --action-text: #ffffff;
+
+  /* Inputs, secondary buttons and chips */
+  --control-bg: rgba(255, 255, 255, 0.86);
+  --control-bg-hover: #ffffff;
+  --control-border: rgba(15, 23, 42, 0.22);
+  --focus-ring: 0 0 0 3px rgba(11, 92, 171, 0.28);
+
+  /* Tinted areas: icon tiles, selected chips, small tags */
+  --accent-soft: #e3effb;
+  --accent-soft-text: #00247d;
+  --row-hover: rgba(11, 92, 171, 0.06);
+  --overlay-bg: rgba(15, 23, 42, 0.42);
+  --loader-bg: rgba(244, 246, 251, 0.8);
+
+  /* Status colours: always shown with words */
+  --success-text: #166534;
+  --success-bg: #dcfce7;
+  --success-border: rgba(22, 101, 52, 0.28);
+  --warning-text: #92400e;
+  --warning-bg: #fef3c7;
+  --warning-border: rgba(146, 64, 14, 0.28);
+  --danger-text: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-bg-hover: #fee2e2;
+  --danger-border: rgba(185, 28, 28, 0.36);
+
+  /* Printed quotation: stays the same in both themes */
+  --doc-navy: #00247d;
+  --doc-blue: #0b5cab;
 }
 
 :root[data-theme="dark"] {
@@ -64,11 +107,40 @@
   --nico-navy: #9bc4ff;
   --nico-blue: #6ea8f7;
   --nico-cyan: #58c8e8;
+  --action-bg: linear-gradient(135deg, #315c99, #235680);
+  --control-bg: #161618;
+  --control-bg-hover: #242428;
+  --control-border: rgba(255, 255, 255, 0.24);
+  --focus-ring: 0 0 0 3px rgba(110, 168, 247, 0.4);
+  --accent-soft: #16263d;
+  --accent-soft-text: #9bc4ff;
+  --row-hover: rgba(255, 255, 255, 0.06);
+  --overlay-bg: rgba(0, 0, 0, 0.66);
+  --loader-bg: rgba(0, 0, 0, 0.78);
+  --success-text: #86e0a9;
+  --success-bg: #0f2a1b;
+  --success-border: rgba(134, 224, 169, 0.34);
+  --warning-text: #ffc18b;
+  --warning-bg: #33200f;
+  --warning-border: rgba(255, 193, 139, 0.34);
+  --danger-text: #ff9a9a;
+  --danger-bg: #331516;
+  --danger-bg-hover: #471b1d;
+  --danger-border: rgba(255, 154, 154, 0.36);
 }
 
 :root {
   color: var(--text-primary);
   background: var(--bg-canvas);
+  font-family: var(--font-sans);
+}
+
+/* Browsers give form controls their own font unless told otherwise */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 html {
@@ -77,6 +149,8 @@ html {
 }
 
 body {
+  font-family: var(--font-sans);
+  line-height: 1.45;
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   background-image:
@@ -104,7 +178,6 @@ body {
 .activityList,
 .motorQuoteForm,
 .guideBanner,
-.quotationDiv,
 .customSection,
 .optionTile,
 .auth-card,
@@ -122,6 +195,22 @@ body {
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   box-shadow: var(--glass-shadow);
+}
+
+/* Messages sit on top of other content, so they need a solid background */
+.alertcard,
+.workspaceConfirmDialog,
+.workspaceToast {
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.workspaceToast {
+  border-left: 4px solid var(--brand-blue-accent);
+}
+
+.workspaceToast.isError {
+  border-left-color: var(--danger-text);
 }
 
 .themeToggle {
@@ -155,8 +244,8 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(40, 170, 225, 0.45);
-  outline-offset: 3px;
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 2px;
 }
 
 .headerRight {
@@ -207,81 +296,106 @@ textarea:focus-visible {
   stroke: currentColor;
 }
 
-button[data-app-tooltip]::after {
-  content: attr(data-app-tooltip);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 9px);
-  z-index: 2000;
+/* One tooltip for the whole page. scripts/theme.js fills and positions it. */
+.appTooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5000;
   width: max-content;
-  max-width: min(260px, calc(100vw - 24px));
+  max-width: min(260px, calc(100vw - 16px));
   padding: 7px 10px;
   border: 1px solid var(--tooltip-border);
   border-radius: 9px;
   color: var(--tooltip-text);
   background: var(--tooltip-bg);
   box-shadow: var(--tooltip-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   line-height: 1.35;
   text-align: center;
-  white-space: normal;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 4px);
-  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
 }
 
-button[data-app-tooltip][data-tooltip-placement="bottom"]::after {
-  top: calc(100% + 9px);
-  right: 0;
-  bottom: auto;
-  left: auto;
-  transform: translateY(-4px);
-}
-
-button[data-app-tooltip]:hover:not([data-tooltip-dismissed])::after,
-button[data-app-tooltip]:focus:not([data-tooltip-dismissed])::after {
+.appTooltip.visible {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, 0);
+  transition: opacity 140ms ease;
 }
 
-button[data-app-tooltip][data-tooltip-placement="bottom"]:hover:not([data-tooltip-dismissed])::after,
-button[data-app-tooltip][data-tooltip-placement="bottom"]:focus:not([data-tooltip-dismissed])::after {
-  transform: translateY(0);
+/* ==================== SHARED BUTTONS ==================== */
+.rowActionBtn,
+.genQuoteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-button[data-app-tooltip]:hover:not(.themeToggleFloating),
-button[data-app-tooltip]:focus:not(.themeToggleFloating) {
-  z-index: 20;
+.rowActionBtn {
+  border: 1px solid var(--control-border);
+  color: var(--text-primary);
+  background: var(--control-bg);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
-.menuBar.collapsed button[data-tooltip]:focus:not([data-tooltip-dismissed])::after,
-.menuBar.collapsed button[data-tooltip]:focus:not([data-tooltip-dismissed])::before {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0);
+.rowActionBtn:hover:not(:disabled) {
+  border-color: var(--brand-blue);
+  background: var(--control-bg-hover);
+  transform: translateY(-1px);
 }
 
-.menuBar.collapsed [data-tooltip]::after {
-  color: var(--tooltip-text);
-  background: var(--tooltip-bg);
-  border-color: var(--tooltip-border);
-  box-shadow: var(--tooltip-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+.rowActionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.menuBar.collapsed [data-tooltip]::before {
-  border-right-color: var(--tooltip-bg);
+.primaryOutlineBtn {
+  border-color: var(--brand-blue);
+  color: var(--brand-navy);
 }
 
-button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.workspaceConfirmClose):not(.downloadQuoteBtn):not(.themeToggle) {
-  position: relative;
+.dangerBtn {
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+.dangerBtn:hover:not(:disabled) {
+  border-color: var(--danger-text);
+  background: var(--danger-bg-hover);
+}
+
+.genQuoteBtn {
+  padding: 0 22px;
+  border: none;
+  color: var(--action-text);
+  background: var(--action-bg);
+  box-shadow: 0 6px 16px rgba(0, 36, 125, 0.22);
+}
+
+/* ==================== STATUS BADGES ==================== */
+.statusPending,
+.statusBadge.pending {
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+  background: var(--warning-bg);
+}
+
+.statusProcessed,
+.statusBadge.complete {
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  background: var(--success-bg);
 }
 
 .themeToggle:not(.themeToggleFloating) {
@@ -330,13 +444,11 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
   color: #101014;
 }
 
-:root[data-theme="dark"] .menuBar.collapsed [data-tooltip]::after {
-  background: var(--tooltip-bg);
-  border-color: var(--tooltip-border);
-}
-
-:root[data-theme="dark"] .menuBar.collapsed [data-tooltip]::before {
-  border-right-color: var(--tooltip-bg);
+/* The logo is navy, so it needs a white backing on dark pages */
+:root[data-theme="dark"] .logoContainer,
+:root[data-theme="dark"] .quotation:not(.pdfExport) .quotelogoContainer img {
+  border-radius: 10px;
+  background: #ffffff;
 }
 
 :root[data-theme="dark"] .userPanel {
@@ -376,10 +488,6 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
   color: var(--text-secondary);
 }
 
-:root[data-theme="dark"] .actionIcon {
-  color: #9bc4ff;
-}
-
 :root[data-theme="dark"] .profileTrigger,
 :root[data-theme="dark"] .mobileMenuToggle {
   color: #9bc4ff;
@@ -396,10 +504,6 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
 :root[data-theme="dark"] .quotationDiv input,
 :root[data-theme="dark"] .quotationDiv select,
 :root[data-theme="dark"] .customSelectTrigger,
-:root[data-theme="dark"] .guideToggleBtn,
-:root[data-theme="dark"] .optionTile,
-:root[data-theme="dark"] .rowActionBtn,
-:root[data-theme="dark"] .pagination button,
 :root[data-theme="dark"] .workspaceConfirmButton.secondary {
   color: var(--text-primary);
   background: var(--glass-bg);
@@ -424,7 +528,6 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
 :root[data-theme="dark"] .guideNoticeItem,
 :root[data-theme="dark"] .guideCategoryCard,
 :root[data-theme="dark"] .customSection,
-:root[data-theme="dark"] .quotationDiv,
 :root[data-theme="dark"] .activityList,
 :root[data-theme="dark"] .motorQuoteForm {
   color: var(--text-primary);
@@ -446,30 +549,9 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
   color: var(--text-secondary);
 }
 
-:root[data-theme="dark"] .primaryCtaBtn,
-:root[data-theme="dark"] .primary-btn,
-:root[data-theme="dark"] .closeAlertBtn,
-:root[data-theme="dark"] .genQuoteBtn,
-:root[data-theme="dark"] .dockNext,
-:root[data-theme="dark"] .modeBtn.active,
-:root[data-theme="dark"] .pagination button.active {
-  color: #ffffff;
-  background: linear-gradient(135deg, #315c99, #235680);
-}
-
-:root[data-theme="dark"] .statusProcessed {
-  color: #86e0a9;
-  background: rgba(22, 101, 52, 0.26);
-}
-
-:root[data-theme="dark"] .statusPending {
-  color: #ffc18b;
-  background: rgba(154, 52, 18, 0.26);
-}
-
-:root[data-theme="dark"] .dangerBtn {
-  color: #ff9a9a;
-  background: rgba(127, 29, 29, 0.26);
+:root[data-theme="dark"] .primary-btn {
+  color: var(--action-text);
+  background: var(--action-bg);
 }
 
 :root[data-theme="dark"] .quotationPreview,
@@ -548,6 +630,13 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
     border-radius: 12px;
   }
 
+  /* Phones zoom the page in when a focused field is smaller than 16px */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
   .themeToggleFloating {
     top: 12px;
     right: 12px;
@@ -593,12 +682,4 @@ button[data-app-tooltip]:not(.toggle-password):not(.themeToggleFloating):not(.wo
   :root[data-theme="dark"] .quotation:not(.pdfExport) .quotationNote {
     color: #475569;
   }
-}
-
-button[data-app-tooltip][data-tooltip-dismissed]::after,
-.menuBar.collapsed button[data-tooltip][data-tooltip-dismissed]::after,
-.menuBar.collapsed button[data-tooltip][data-tooltip-dismissed]::before {
-  display: none;
-  opacity: 0;
-  visibility: hidden;
 }

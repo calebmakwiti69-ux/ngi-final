@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Account Management | NGI Client Self Service</title>
+  <script src="scripts/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="styles/home.css" />
   <link rel="stylesheet" href="styles/accounts.css" />
+  <link rel="stylesheet" href="styles/theme.css" />
 
   <script src="scripts/home.js" defer></script>
   <script src="scripts/account-management.js" defer></script>
@@ -20,12 +25,15 @@
         <i class="fa-solid fa-bars"></i>
       </button>
       <a href="home.html" class="logoContainer">
-        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance" />
+        <img class="logoImg" src="storage/ngi%20logo.png" alt="NICO General Insurance" />
       </a>
     </div>
 
     <!-- Top-Right User Profile Trigger -->
     <div class="headerRight">
+      <button type="button" class="themeToggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
       <button type="button" class="profileTrigger" id="profilePic" aria-label="Open account menu">
         <i class="fa-solid fa-circle-user"></i>
       </button>
@@ -87,7 +95,7 @@
         <!-- Claims Dropdown -->
         <div class="navGroup">
           <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
-            <i class="fa-solid fa-triangle-exclamation"></i>
+            <i class="fa-solid fa-file-circle-exclamation"></i>
             <span class="navLabel">Claims</span>
             <i class="fa-solid fa-chevron-down navChevron"></i>
           </button>

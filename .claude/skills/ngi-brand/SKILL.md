@@ -18,14 +18,21 @@ Use the variables in `styles/theme.css`; do not hardcode new colours. They switc
 | Accent only | `--brand-blue-accent` | `#28aae1` |
 | Text | `--text-primary`, `--text-secondary` | |
 | Surfaces | `--bg-canvas`, `--bg-surface`, `--glass-bg` | |
+| Main button fill | `--action-bg`, `--action-text` | navy to blue |
+| Inputs, secondary buttons | `--control-bg`, `--control-bg-hover`, `--control-border` | |
+| Icon tiles, selected chips | `--accent-soft`, `--accent-soft-text` | |
+| Status | `--success-*`, `--warning-*`, `--danger-*` | |
 
 - Text needs a contrast of at least 4.5:1 in both themes.
 - Never use cyan for text on a light background (2.65:1).
-- On light backgrounds, `#16a34a` green and `#d97706` amber are too pale for text. Use darker shades, defined once as variables in `styles/theme.css`.
+- On light backgrounds, `#16a34a` green and `#d97706` amber are too pale for text. Use the status variables above.
+- Never put white text on `--brand-navy` or `--brand-blue`: they turn pale in dark theme. Use `--action-bg`.
 
 ## Look
 
-- Font: Roboto, with Arial as fallback. Older pages use other fonts; align them when working on them.
+- Font: Roboto (`--font-sans`), with Arial as fallback.
+- Text sizes: only the `--fs-*` variables (12, 13, 14, 16, 18, 24, 28px). Nothing smaller than 12px on screen.
+- Every page loads `scripts/theme.js` in the head and `styles/theme.css` as its last stylesheet.
 - Logo: use the files in `storage/`, never the Google Drive link. Do not recolour, stretch or crop it. Keep it legible in dark theme.
 - Keep the frosted cards, soft shadows and existing radius variables (`--radius-md`, `--radius-lg` in `styles/home.css`).
 - Use solid `--bg-surface` behind long forms, tables and documents.
@@ -35,7 +42,8 @@ Use the variables in `styles/theme.css`; do not hardcode new colours. They switc
 
 - Header, sidebar and account menu: match `home.html`.
 - Loading and notices: `showLoader()`, `hideLoader()`, `showInfo()` in `scripts/ui-feedback.js`.
-- Theme and button tooltips: `scripts/theme.js`.
+- Theme and button tooltips: `scripts/theme.js`. Tooltips show on hover or keyboard focus and hide on click. Add wording to `buttonTips` by button id.
+- Buttons and status badges: `.rowActionBtn`, `.genQuoteBtn`, `.dangerBtn`, `.statusBadge` in `styles/theme.css`. Do not redefine them per page.
 
 ## Every page
 

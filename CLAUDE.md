@@ -30,9 +30,9 @@ Technical rules shared with Copilot: @.github/copilot-instructions.md
 6. Claims
 7. Other insurance classes
 
-Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Only login has been migrated to the backend; the premium calculator and email run as Supabase functions whose code is not in this repository.
+Built: sign-in and sign-up, home, cover classes, motor quote, preview and PDF. Page design only, with sample data and no login check or saving yet: KYC, accounts, account management. Only login has been migrated to the backend; the premium calculator and email run as Supabase functions whose code is not in this repository.
 
-Linked but not built: accounts, profile, transactions, receipts, claims, claims history, subclasses.
+Linked but not built: profile, transactions, receipts, claims, claims history, subclasses.
 
 ## Known issues (fix when we reach that part)
 

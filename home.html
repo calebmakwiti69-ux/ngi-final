@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | NGI Client Self Service</title>
   <script src="scripts/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/theme.css">
@@ -21,7 +24,7 @@
         <i class="fa-solid fa-bars"></i>
       </button>
       <a href="home.html" class="logoContainer">
-        <img class="logoImg" src="https://drive.google.com/thumbnail?id=12H5t-llCtNwSERRx7VtWA6DoCuHAkjns" alt="NICO General Insurance">
+        <img class="logoImg" src="storage/ngi%20logo.png" alt="NICO General Insurance">
       </a>
     </div>
 
@@ -82,6 +85,11 @@
           <span class="navLabel">Receipts</span>
         </a>
 
+        <a href="accounts.html" id="accountsListBtn" class="navItem" data-tooltip="Accounts — Manage entities & KYC details">
+          <i class="fa-solid fa-user-group"></i>
+          <span class="navLabel">Accounts</span>
+        </a>
+
         <!-- Claims Dropdown -->
         <div class="navGroup">
           <button type="button" class="navItem menuBtn" id="claimsBtn" data-menu="claimsSubmenu" aria-expanded="false" data-tooltip="Claims — Register a claim or view history">
@@ -136,7 +144,7 @@
               <i class="fa-solid fa-circle-plus"></i>
             </div>
             <div class="actionBody">
-              <h3>Purchase new cover</h3>
+              <h3>Purchase New Cover</h3>
               <p>Start a new insurance proposal.</p>
             </div>
             <i class="fa-solid fa-arrow-right actionArrow"></i>
@@ -147,7 +155,7 @@
               <i class="fa-solid fa-arrows-rotate"></i>
             </div>
             <div class="actionBody">
-              <h3>Renew cover</h3>
+              <h3>Renew Cover</h3>
               <p>Renew an existing policy.</p>
             </div>
             <i class="fa-solid fa-arrow-right actionArrow"></i>
@@ -158,7 +166,7 @@
               <i class="fa-solid fa-file-circle-plus"></i>
             </div>
             <div class="actionBody">
-              <h3>Register a claim</h3>
+              <h3>Register a Claim</h3>
               <p>Report an incident or loss.</p>
             </div>
             <i class="fa-solid fa-arrow-right actionArrow"></i>
@@ -180,8 +188,8 @@
       <!-- Recent Activity Feed -->
       <section class="dashboardSection">
         <div class="sectionHeaderRow">
-          <h2 class="sectionTitle">Recent activity</h2>
-          <a href="transactions.html" class="viewAllLink">View all</a>
+          <h2 class="sectionTitle">Recent Activity</h2>
+          <a href="transactions.html" class="viewAllLink">View All</a>
         </div>
 
         <div class="activityList" id="recentActivityList">

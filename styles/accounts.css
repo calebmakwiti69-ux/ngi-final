@@ -5,22 +5,6 @@
   display: none !important;
 }
 
-:root {
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  --glass-bg-hover: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-stroke: rgba(15, 23, 42, 0.07);
-  --glass-shadow:
-    0 10px 30px rgba(0, 36, 125, 0.07),
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --glass-blur: blur(20px) saturate(180%);
-  --ngi-navy: #00247d;
-  --ngi-blue: #0b5cab;
-  --ngi-sky: #28aae1;
-  --radius-glass: 18px;
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -39,18 +23,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-/* Soft ambient backdrop so frosted glass catches light */
-.accountsPage::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(520px circle at 85% 22%, rgba(0, 36, 125, 0.09), transparent 60%),
-    radial-gradient(500px circle at 50% 90%, rgba(11, 92, 171, 0.08), transparent 65%);
 }
 
 /* Header */
@@ -86,7 +58,7 @@
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-glass);
+  border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
 }
 
@@ -100,8 +72,8 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--ngi-navy);
-  font-size: 13px;
+  color: var(--brand-navy);
+  font-size: var(--fs-sm);
   pointer-events: none;
 }
 
@@ -110,10 +82,10 @@
   height: 44px;
   padding: 0 28px 0 36px;
   border-radius: 12px;
-  border: 1px solid var(--glass-stroke);
-  background: rgba(255, 255, 255, 0.68);
-  color: var(--ngi-navy);
-  font-size: 13.5px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--brand-navy);
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.18s ease, box-shadow 0.18s ease;
@@ -121,8 +93,8 @@
 
 .criteriaSelect:focus {
   outline: none;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.22);
+  background: var(--control-bg-hover);
+  box-shadow: var(--focus-ring);
 }
 
 .searchInputWrap {
@@ -137,7 +109,7 @@
   position: absolute;
   left: 14px;
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   pointer-events: none;
 }
 
@@ -146,17 +118,17 @@
   height: 44px;
   padding: 0 132px 0 40px;
   border-radius: 12px;
-  border: 1px solid var(--glass-stroke);
-  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   transition: background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .searchInputWrap input:focus {
   outline: none;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.22);
+  background: var(--control-bg-hover);
+  box-shadow: var(--focus-ring);
 }
 
 .clearSearchBtn {
@@ -179,9 +151,9 @@
   padding: 0 14px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
-  color: #ffffff;
-  font-size: 13px;
+  background: var(--action-bg);
+  color: var(--action-text);
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 36, 125, 0.22);
@@ -210,7 +182,7 @@
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-glass);
+  border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
   cursor: pointer;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -218,12 +190,11 @@
 
 .accountCard:hover,
 .accountCard:focus-visible {
-  outline: none;
   background: var(--glass-bg-hover);
   border-color: rgba(40, 170, 225, 0.55);
   box-shadow:
     0 14px 34px rgba(0, 36, 125, 0.11),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 1));
   transform: translateY(-2px);
 }
 
@@ -239,6 +210,7 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  min-width: 68px;
   flex-shrink: 0;
 }
 
@@ -248,36 +220,20 @@
   border-radius: 13px;
   display: grid;
   place-items: center;
-  font-size: 17px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-
-.personalIcon {
-  background: linear-gradient(135deg, rgba(219, 234, 254, 0.9), rgba(191, 219, 254, 0.75));
-  color: var(--ngi-blue);
-}
-
-.businessIcon {
-  background: linear-gradient(135deg, rgba(224, 231, 255, 0.95), rgba(199, 210, 254, 0.78));
-  color: var(--ngi-navy);
-}
-
-.channelIcon {
-  background: linear-gradient(135deg, rgba(207, 250, 254, 0.95), rgba(186, 230, 253, 0.8));
-  color: #0369a1;
+  font-size: var(--fs-xl);
+  color: var(--accent-soft-text);
+  background: var(--accent-soft);
 }
 
 .typeMiniTag {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 2px 7px;
   border-radius: 999px;
+  color: var(--accent-soft-text);
+  background: var(--accent-soft);
 }
-
-.personalTag { background: rgba(239, 246, 255, 0.9); color: var(--ngi-blue); }
-.businessTag { background: rgba(238, 242, 255, 0.9); color: var(--ngi-navy); }
-.channelTag  { background: rgba(224, 247, 255, 0.9); color: #0369a1; }
 
 .accountMeta {
   min-width: 0;
@@ -285,7 +241,7 @@
 
 .accountName {
   margin-bottom: 4px;
-  font-size: 15.5px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
@@ -300,11 +256,12 @@
 }
 
 .accountNumber {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 700;
-  font-size: 12px;
-  color: var(--ngi-navy);
-  background: rgba(241, 245, 249, 0.82);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  color: var(--brand-navy);
+  background: var(--bg-muted);
+  overflow-wrap: anywhere;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -321,67 +278,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   backdrop-filter: blur(8px);
-}
-
-.statusBadge.complete {
-  background: rgba(220, 252, 231, 0.78);
-  color: #166534;
-  border: 1px solid rgba(22, 101, 52, 0.16);
-}
-
-.statusBadge.pending {
-  background: rgba(254, 243, 199, 0.82);
-  color: #92400e;
-  border: 1px solid rgba(146, 64, 14, 0.18);
-}
-
-/* Liquid Glass Buttons */
-.rowActionBtn,
-.genQuoteBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-}
-
-.rowActionBtn {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  color: var(--text-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.rowActionBtn:hover {
-  background: #ffffff;
-  border-color: var(--ngi-navy);
-  transform: translateY(-1px);
-}
-
-.primaryOutlineBtn {
-  color: var(--ngi-navy);
-  border-color: rgba(11, 92, 171, 0.35);
-}
-
-.genQuoteBtn {
-  border: none;
-  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.genQuoteBtn:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
 }
 
 /* Empty State */
@@ -390,21 +289,26 @@
   text-align: center;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
-  border: 1px dashed rgba(15, 23, 42, 0.18);
-  border-radius: var(--radius-glass);
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius-lg);
   color: var(--text-muted);
 }
 
 .emptyState i {
-  font-size: 28px;
+  font-size: var(--fs-display);
   margin-bottom: 8px;
 }
 
-/* Liquid Glass Drawer */
+.accountCard:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Drawer */
 .drawerBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.28);
+  background: var(--overlay-bg);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -419,10 +323,8 @@
 .accountDrawer {
   width: min(460px, 100%);
   height: 100%;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border-left: 1px solid rgba(255, 255, 255, 0.78);
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   box-shadow: -14px 0 40px rgba(0, 36, 125, 0.14);
@@ -434,7 +336,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 20px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .drawerIdentity {
@@ -445,23 +347,23 @@
 
 .drawerIdentity h2 {
   margin-bottom: 4px;
-  font-size: 17px;
-  color: var(--ngi-navy);
+  font-size: var(--fs-xl);
+  color: var(--brand-navy);
 }
 
 .iconCloseBtn {
   width: 34px;
   height: 34px;
-  border: 1px solid var(--glass-stroke);
+  border: 1px solid var(--control-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--control-bg);
   color: var(--text-secondary);
   cursor: pointer;
 }
 
 .iconCloseBtn:hover {
-  background: #ffffff;
-  color: var(--ngi-navy);
+  background: var(--control-bg-hover);
+  color: var(--brand-navy);
 }
 
 .drawerBody {
@@ -477,10 +379,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid var(--glass-border);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
 }
 
 .summaryItem {
@@ -490,7 +392,7 @@
 }
 
 .summaryLabel {
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
@@ -501,9 +403,9 @@
 }
 
 .actionSectionTitle {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--ngi-navy);
+  color: var(--brand-navy);
   letter-spacing: 0.03em;
 }
 
@@ -555,12 +457,12 @@
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--bg-muted);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
 }
 
 .inlineInputAction {
@@ -575,19 +477,19 @@
   height: 42px;
   padding: 0 46px 0 13px;
   border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
   color: var(--text-primary);
-  font-size: 13.5px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: var(--fs-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.95));
   transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .inlineInputAction .drawerInput:focus {
   outline: none;
-  background: #ffffff;
-  border-color: var(--ngi-blue);
-  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+  background: var(--control-bg-hover);
+  border-color: var(--brand-blue);
+  box-shadow: var(--focus-ring);
 }
 
 .inlineSaveIconBtn {
@@ -599,11 +501,11 @@
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
-  color: #ffffff;
-  font-size: 13px;
+  background: var(--action-bg);
+  color: var(--action-text);
+  font-size: var(--fs-sm);
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 36, 125, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 10px rgba(0, 36, 125, 0.24), inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.28));
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -633,11 +535,6 @@ a.rowActionBtn {
 /* styles for manage section */
 
 /* Distribution List (Email) Icon */
-.distributionIcon {
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(186, 230, 253, 0.78));
-  color: #0369a1;
-}
-
 /* Remove Button (replaces KYC status badge on cards) */
 .removeItemBtn {
   display: inline-flex;
@@ -646,10 +543,10 @@ a.rowActionBtn {
   height: 34px;
   padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid rgba(239, 68, 68, 0.28);
-  background: rgba(254, 242, 242, 0.78);
-  color: #b91c1c;
-  font-size: 12.5px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   backdrop-filter: blur(8px);
@@ -657,8 +554,8 @@ a.rowActionBtn {
 }
 
 .removeItemBtn:hover {
-  background: rgba(254, 226, 226, 0.95);
-  border-color: #ef4444;
+  background: var(--danger-bg-hover);
+  border-color: var(--danger-text);
   transform: translateY(-1px);
 }
 
@@ -685,8 +582,8 @@ a.rowActionBtn {
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: var(--text-secondary, #475569);
-  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -694,13 +591,13 @@ a.rowActionBtn {
 }
 
 .mgmtTabBtn:hover:not(.is-active) {
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--ngi-navy);
+  background: var(--row-hover);
+  color: var(--brand-navy);
 }
 
 .mgmtTabBtn.is-active {
-  background: linear-gradient(135deg, var(--ngi-navy) 0%, var(--ngi-blue) 100%);
-  color: #ffffff;
+  background: var(--action-bg);
+  color: var(--action-text);
   box-shadow: 0 4px 12px rgba(0, 36, 125, 0.22);
 }
 
@@ -739,9 +636,9 @@ a.rowActionBtn {
 }
 
 .drawerFieldLabel {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--ngi-navy);
+  color: var(--brand-navy);
   letter-spacing: 0.02em;
   margin-bottom: 5px;
 }
@@ -751,19 +648,19 @@ a.rowActionBtn {
   height: 42px;
   padding: 0 13px;
   border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
   color: var(--text-primary);
-  font-size: 13.5px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: var(--fs-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.95));
   transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .drawerInput:focus {
   outline: none;
-  background: #ffffff;
-  border-color: var(--ngi-blue);
-  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.2);
+  background: var(--control-bg-hover);
+  border-color: var(--brand-blue);
+  box-shadow: var(--focus-ring);
 }
 
 .drawerInput.hasInlineAddon {
@@ -778,11 +675,11 @@ a.rowActionBtn {
   gap: 6px;
   padding: 4px 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  font-size: 12px;
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--ngi-navy);
+  color: var(--brand-navy);
   cursor: pointer;
 }
 
@@ -791,7 +688,7 @@ a.rowActionBtn {
   height: 15px;
   margin: 0;
   cursor: pointer;
-  accent-color: var(--ngi-navy);
+  accent-color: var(--brand-navy);
 }
 
 .checkboxChipGroup {
@@ -807,19 +704,19 @@ a.rowActionBtn {
   gap: 7px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .glassCheckChip:has(input:checked) {
-  background: rgba(11, 92, 171, 0.12);
-  border-color: var(--ngi-blue);
-  color: var(--ngi-navy);
+  background: var(--accent-soft);
+  border-color: var(--brand-blue);
+  color: var(--accent-soft-text);
 }
 
 .glassCheckChip input[type="checkbox"] {
@@ -827,11 +724,60 @@ a.rowActionBtn {
   height: 14px;
   margin: 0;
   cursor: pointer;
-  accent-color: var(--ngi-navy);
+  accent-color: var(--brand-navy);
 }
 
 .drawerFormActions {
   display: flex;
   justify-content: center;
   padding-top: 4px;
+}
+
+/* Role search list */
+.rolePickerWrap {
+  position: relative;
+}
+
+.roleOptionsMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 240px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+}
+
+.roleOptionBtn {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.roleOptionBtn:hover,
+.roleOptionBtn.is-highlighted {
+  background: var(--accent-soft);
+}
+
+.roleOptionLabel {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.roleOptionCode {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
 }

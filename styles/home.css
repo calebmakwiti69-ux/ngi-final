@@ -8,27 +8,8 @@
   padding: 0;
 }
 
+/* Colours, fonts and text sizes live in styles/theme.css */
 :root {
-  --brand-navy: #00247d;
-  --brand-navy-dark: #001959;
-  --brand-blue: #0b5cab;
-  --brand-blue-accent: #28aae1;
-  --bg-canvas: #f4f6fb;
-  --bg-surface: #ffffff;
-  --bg-muted: rgba(241, 245, 249, 0.78);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.64);
-  --glass-bg-hover: rgba(255, 255, 255, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.76);
-  --glass-blur: blur(20px) saturate(180%);
-  --glass-shadow:
-    0 10px 30px rgba(0, 36, 125, 0.07),
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.92));
   --sidebar-width: 248px;
   --sidebar-collapsed: 72px;
   --header-height: 68px;
@@ -38,12 +19,6 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(560px circle at 88% 18%, rgba(0, 36, 125, 0.08), transparent 60%),
-    radial-gradient(520px circle at 52% 95%, rgba(11, 92, 171, 0.07), transparent 65%);
-  color: var(--text-primary);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -60,7 +35,7 @@ a {
   top: 0;
   z-index: 40;
   height: var(--header-height);
-  background: rgba(255, 255, 255, 0.76);
+  background: var(--control-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--glass-border);
@@ -80,27 +55,33 @@ a {
 
 .mobileMenuToggle {
   display: none;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--control-bg);
   border: 1px solid var(--border-subtle);
   color: var(--brand-navy);
   width: 38px;
   height: 38px;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--fs-lg);
   align-items: center;
   justify-content: center;
 }
 
+/* The logo file has wide empty margins; only that empty space is hidden here */
 .logoContainer {
-  display: flex;
-  align-items: center;
+  display: block;
+  flex-shrink: 0;
+  width: 148px;
+  height: 56px;
+  overflow: hidden;
 }
 
 .logoImg {
-  height: 44px;
+  display: block;
   width: auto;
-  object-fit: contain;
+  height: 80px;
+  max-width: none;
+  margin: -12px 0 0 -38px;
 }
 
 /* Top-Right User Profile Trigger */
@@ -117,17 +98,17 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--control-bg);
   border: 1px solid var(--glass-border);
   color: var(--brand-navy);
-  font-size: 28px;
+  font-size: var(--fs-display);
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.9));
   transition: transform var(--transition), background var(--transition), color var(--transition);
 }
 
 .profileTrigger:hover {
-  background: #ffffff;
+  background: var(--control-bg-hover);
   color: var(--brand-navy-dark);
   transform: translateY(-1px);
 }
@@ -162,7 +143,7 @@ a {
 .menuBar.collapsed {
   width: var(--sidebar-collapsed);
   padding: 16px 10px;
-  overflow: visible;
+  overflow-x: hidden;
 }
 
 .menuBar.collapsed .navLabel,
@@ -180,59 +161,7 @@ a {
 
 .menuBar.collapsed .navItem i:first-child {
   width: auto;
-  font-size: 16px;
-}
-
-/* Custom Branded Tooltips (shown only when sidebar is collapsed) */
-.menuBar.collapsed .navItem[data-tooltip],
-.menuBar.collapsed .sidebarCollapseBtn[data-tooltip] {
-  position: relative;
-}
-
-.menuBar.collapsed [data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: calc(100% + 14px);
-  top: 50%;
-  transform: translateY(-50%) translateX(-4px);
-  background: rgba(0, 25, 89, 0.94);
-  backdrop-filter: blur(12px);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(40, 170, 225, 0.35);
-  box-shadow: 0 10px 24px rgba(0, 25, 89, 0.3);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 80;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.menuBar.collapsed [data-tooltip]::before {
-  content: '';
-  position: absolute;
-  left: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%) translateX(-4px);
-  border: 6px solid transparent;
-  border-right-color: rgba(0, 25, 89, 0.94);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 80;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.menuBar.collapsed [data-tooltip]:hover:not([data-tooltip-dismissed])::after,
-.menuBar.collapsed [data-tooltip]:hover:not([data-tooltip-dismissed])::before {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0);
+  font-size: var(--fs-lg);
 }
 
 .sidebarTop {
@@ -251,7 +180,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-md);
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.16));
@@ -279,7 +208,7 @@ a {
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.86);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 500;
   cursor: pointer;
   text-align: left;
@@ -289,7 +218,7 @@ a {
 .navItem i:first-child {
   width: 18px;
   text-align: center;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   flex-shrink: 0;
 }
 
@@ -307,7 +236,7 @@ a {
 
 .navChevron {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   transition: transform var(--transition);
 }
 
@@ -332,7 +261,7 @@ a {
   gap: 10px;
   padding: 8px 12px;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   color: rgba(255, 255, 255, 0.82);
   transition: background var(--transition), color var(--transition);
 }
@@ -366,7 +295,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 16px;
@@ -387,14 +316,14 @@ a {
 }
 
 .welcomeHeading {
-  font-size: 24px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--brand-navy);
   letter-spacing: -0.02em;
 }
 
 .welcomeSub {
-  font-size: 14px;
+  font-size: var(--fs-md);
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -403,11 +332,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  background: var(--action-bg);
   color: #ffffff;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(0, 36, 125, 0.22), inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.28));
   transition: filter var(--transition), transform var(--transition);
@@ -431,7 +360,7 @@ a {
 }
 
 .sectionTitle {
-  font-size: 17px;
+  font-size: var(--fs-xl);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 14px;
@@ -442,7 +371,7 @@ a {
 }
 
 .viewAllLink {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--brand-navy);
 }
@@ -488,24 +417,24 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(219, 234, 254, 0.78));
-  color: var(--brand-navy);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--fs-lg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--inset-highlight-alpha, 0.85));
 }
 
 .actionBody h3 {
-  font-size: 16px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .actionBody p {
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   color: var(--text-muted);
 }
 
@@ -513,7 +442,7 @@ a {
   position: absolute;
   top: 22px;
   right: 22px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   transition: transform var(--transition), color var(--transition);
 }
@@ -540,7 +469,7 @@ a {
   justify-content: space-between;
   gap: 16px;
   padding: 16px 20px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
   transition: background var(--transition);
 }
 
@@ -549,17 +478,17 @@ a {
 }
 
 .activityRow:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--row-hover);
 }
 
 .activityTitle {
-  font-size: 15px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .activityMeta {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   margin-top: 3px;
 }
@@ -570,22 +499,10 @@ a {
   align-items: center;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   backdrop-filter: blur(8px);
   white-space: nowrap;
-}
-
-.statusPending {
-  color: #9a3412;
-  background: rgba(254, 243, 199, 0.78);
-  border: 1px solid rgba(251, 146, 60, 0.45);
-}
-
-.statusProcessed {
-  color: #166534;
-  background: rgba(220, 252, 231, 0.78);
-  border: 1px solid rgba(74, 222, 128, 0.45);
 }
 
 /* ==================== USER POPOVER (TOP-RIGHT) ==================== */
@@ -617,13 +534,13 @@ a {
 }
 
 .userName {
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: #ffffff;
 }
 
 .userRole {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: rgba(255, 255, 255, 0.74);
   margin-top: 2px;
 }
@@ -644,7 +561,7 @@ a {
   border: none;
   border-radius: 10px;
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   cursor: pointer;
   text-align: left;
   transition: background var(--transition);
@@ -664,7 +581,7 @@ a {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(244, 246, 251, 0.72);
+  background: var(--loader-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   z-index: 100;
@@ -675,7 +592,7 @@ a {
 .general {
   display: flex;
   gap: 8px;
-  font-size: 28px;
+  font-size: var(--fs-display);
   font-weight: 800;
   color: var(--brand-navy);
   letter-spacing: 4px;
@@ -708,7 +625,7 @@ a {
 }
 
 .alertcard {
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--control-bg);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid var(--glass-border);
@@ -721,14 +638,14 @@ a {
 }
 
 .systemName {
-  font-size: 15px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--brand-navy);
   margin-bottom: 10px;
 }
 
 .actualMessage {
-  font-size: 14px;
+  font-size: var(--fs-md);
   color: var(--text-secondary);
   margin-bottom: 20px;
 }
@@ -743,32 +660,32 @@ a {
 .cancelChanges {
   padding: 8px 20px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
 }
 
 .closeAlertBtn {
-  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+  background: var(--action-bg);
   color: #ffffff;
   border: none;
   box-shadow: 0 6px 14px rgba(0, 36, 125, 0.22);
 }
 
 .cancelChanges {
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--control-bg);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
 }
 
 /* ==================== FOOTER ==================== */
 .mainFooter {
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--control-bg);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--glass-border);
   padding: 14px 24px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 
@@ -824,7 +741,7 @@ a {
   }
 
   .welcomeHeading {
-    font-size: 20px;
+    font-size: var(--fs-xl);
   }
 
   .profileMeta,
@@ -834,6 +751,10 @@ a {
 
   .profileTrigger {
     padding: 4px;
+  }
+
+  .headingContainer {
+    padding: 0 12px;
   }
 
   .userPanel {

@@ -6,8 +6,8 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--glass-border);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
   margin-bottom: 18px;
@@ -15,7 +15,7 @@
 }
 
 .kycSectionTitle {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -41,7 +41,7 @@
 }
 
 .kycLabel {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -52,21 +52,21 @@
   padding: 0 12px;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--control-bg);
   color: var(--text-primary);
-  font-size: 13.5px;
+  font-size: var(--fs-md);
 }
 
 .kycControl[readonly] {
-  background: rgba(241, 245, 249, 0.9);
+  background: var(--bg-muted);
   color: var(--text-secondary);
 }
 
 .kycControl:focus {
   outline: none;
   border-color: var(--brand-blue);
-  box-shadow: 0 0 0 3px rgba(40, 170, 225, 0.18);
-  background: #ffffff;
+  box-shadow: var(--focus-ring);
+  background: var(--control-bg-hover);
 }
 
 .kycChipRow {
@@ -82,8 +82,8 @@
   padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.72);
-  font-size: 13px;
+  background: var(--control-bg);
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
@@ -91,23 +91,23 @@
 
 .kycChip:has(input:checked) {
   border-color: var(--brand-blue);
-  background: rgba(11, 92, 171, 0.12);
-  color: var(--brand-navy);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
 }
 
 .kycError {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
-  color: #b91c1c;
+  color: var(--danger-text);
   min-height: 16px;
 }
 
 /* Drag-and-Drop ID Attachment + Preview */
 .kycDropZone {
-  border: 1.5px dashed rgba(11, 92, 171, 0.45);
+  border: 1.5px dashed var(--brand-blue);
   border-radius: 14px;
   padding: 18px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--control-bg);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
@@ -115,23 +115,23 @@
 
 .kycDropZone.is-dragover {
   border-color: var(--brand-blue-accent);
-  background: rgba(40, 170, 225, 0.12);
+  background: var(--accent-soft);
 }
 
 .kycDropIcon {
-  font-size: 24px;
+  font-size: var(--fs-2xl);
   color: var(--brand-blue);
 }
 
 .kycDropTitle {
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--brand-navy);
   margin-top: 6px;
 }
 
 .kycDropHint {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -151,7 +151,7 @@
   position: relative;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: #ffffff;
+  background: var(--control-bg);
   padding: 8px;
   display: flex;
   flex-direction: column;
@@ -163,16 +163,16 @@
   height: 104px;
   object-fit: cover;
   border-radius: 8px;
-  background: #f1f5f9;
+  background: var(--bg-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--brand-navy);
-  font-size: 26px;
+  font-size: var(--fs-2xl);
 }
 
 .kycPreviewName {
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -190,7 +190,7 @@
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.72);
   color: #ffffff;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 
@@ -201,9 +201,9 @@
   padding: 7px 11px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--control-bg);
   color: var(--brand-navy);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -239,11 +239,11 @@
   gap: 8px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--bg-muted);
 }
 
 #individualDetlContainer .kycLabel {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.02em;
 }
 
@@ -268,21 +268,21 @@
   justify-content: center;
   width: 100%;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(0, 36, 125, 0.16);
+  background: var(--control-bg);
+  border-color: var(--control-border);
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 #individualDetlContainer .kycChip:has(input:checked) {
   border-color: var(--brand-blue);
-  background: linear-gradient(135deg, rgba(0, 36, 125, 0.1), rgba(40, 170, 225, 0.18));
-  color: var(--brand-navy);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
 }
 
 #individualDetlContainer .kycControl[type="date"],
 #individualDetlContainer .kycControl[type="text"] {
   margin-top: 2px;
-  background: #ffffff;
+  background: var(--control-bg);
 }
 
 @media (max-width: 900px) {
@@ -308,12 +308,11 @@
   list-style-position: outside;
   padding-left: 22px;
   margin: 0 0 24px;
-  font-size: 13.5px;
+  font-size: var(--fs-md);
   line-height: 1.55;
   color: var(--text-secondary);
   display: flex;
   flex-direction: column;
-  text-align: justify;
   gap: 10px;
 }
 
@@ -332,7 +331,9 @@
 }
 
 #declarationContainer .kycInlineLabel {
-  font-size: 13px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -362,7 +363,7 @@
   width: 100%;
   justify-content: center;
   padding: 6px 8px;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 
 #declarationContainer .kycSigPadCol {
@@ -417,7 +418,7 @@
 
 .kycDropZone.is-dragover {
   border-color: var(--brand-blue);
-  background: rgba(40, 170, 225, 0.12);
+  background: var(--accent-soft);
 }
 
 .kycPreviewGrid {
@@ -432,7 +433,7 @@
   position: relative;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: #ffffff;
+  background: var(--control-bg);
   padding: 8px;
   cursor: grab;
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
@@ -460,7 +461,7 @@
   position: relative;
   height: 122px;
   border-radius: 8px;
-  background: #f1f5f9;
+  background: var(--bg-muted);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -482,9 +483,9 @@
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--brand-navy);
-  color: #ffffff;
-  font-size: 11px;
+  background: var(--action-bg);
+  color: var(--action-text);
+  font-size: var(--fs-xs);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -493,7 +494,7 @@
 
 .kycDocName {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -502,7 +503,7 @@
 }
 
 .kycDocMeta {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
@@ -521,8 +522,13 @@
   padding: 9px 12px;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: #ffffff;
+  background: var(--control-bg);
   cursor: grab;
+}
+
+.kycDocRow .kycDocOrderBadge {
+  position: static;
+  flex-shrink: 0;
 }
 
 .kycDocRow.drag-top {
@@ -542,7 +548,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--overlay-bg);
 }
 
 .kycDocModal[hidden] {
@@ -556,7 +562,7 @@
   flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--bg-surface);
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
 }
 
@@ -567,7 +573,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
-  background: #f8fafc;
+  background: var(--bg-muted);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -588,16 +594,16 @@
 .kycDocBadge {
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  background: rgba(11, 92, 171, 0.12);
-  color: var(--brand-navy);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
 }
 
 .kycDocZoomLabel {
   min-width: 46px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
@@ -605,7 +611,7 @@
   flex: 1;
   overflow: auto;
   padding: 24px;
-  background: #e2e8f0;
+  background: var(--bg-canvas);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -650,7 +656,7 @@
   justify-content: flex-end;
   gap: 14px;
   padding: 12px 18px;
-  background: #f8fafc;
+  background: var(--bg-muted);
   border-bottom: 1px solid var(--border-subtle);
 }
 
